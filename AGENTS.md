@@ -100,7 +100,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
   empty system turn `<|im_start|>system\n<|im_end|>\n`), so **no BOS anywhere** (D16).
 - **T4 has no native BF16** (compute capability 7.5) and 17.6 GB does not fit in one
   T4 (~15 GB usable) → the original runs in **FP16 split over both GPUs**. Must be stated
-  in the methodology. Marlin kernels need sm80 → AWQ on T4 uses slower kernels.
+  in the methodology. vLLM 0.34 builds Marlin for sm75 (see §10), so AWQ may use Marlin on T4.
 - Kaggle limits: 12 h max per session, `/kaggle/working` output ≤ 20 GB (use `/tmp`
   for big intermediates, e.g. the BF16 GGUF), ~29 GB RAM, 4 CPU cores.
 
@@ -155,7 +155,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
-| 4 | Pilot on T4×2 (~0.5 h): toolchain, engines, throughput, quota accounting | pending |
+| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress — approved by owner 2026-12-07; see §10** |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
@@ -202,3 +202,71 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 - Per-token data as compressed Parquet; no file > ~50 MB in git.
 - Kaggle notebooks run code from this public repo **at a pinned commit** (recorded in the run folder).
 - Commits end with the attribution trailer required by the session.
+
+## 10. Step 4 (pilot) — state for resuming after context compression
+
+**Approved by the owner: "Go with step 4" (2026-12-07).** Pilot = one Kaggle T4×2 run,
+hard cap `--timeout 3600`, internal deadline ~52 min, purpose: verify toolchain and measure
+real speeds/timings to fix the final plan & GPU budget. Then report + propose Step 5.
+
+### Research findings (verified from sources, 2026-12-07)
+- **vLLM 0.34.0** (2026-11-16; docs cloned from GitHub tag v0.34.0 because docs.vllm.ai is
+  blocked): supports **compute capability ≥ 7.5 (T4)**; CUDA arch list includes 7.5;
+  Marlin built for sm75 (`MARLIN_SM75_ARCHS`; Turing lacks only Marlin MXFP4). Hardware
+  table: AWQ ✅ Turing, GGUF ✅ Turing. Default wheel variant **cu129**:
+  `pip install vllm --extra-index-url https://download.pytorch.org/whl/cu129` or
+  `uv pip install vllm --torch-backend=cu129`. Pins: torch==2.14.0,
+  transformers>=5.16.1,<5.23, compressed-tensors==0.17.0, flashinfer-python==0.7.3.
+  PyPI torch 2.14.0 default = **CUDA 13 (needs driver R580+)** → use cu129 index.
+- **GGUF in vLLM moved to plugin** `vllm-gguf-plugin==0.0.5` ("highly experimental");
+  use base-model tokenizer (`tokenizer=`) and if needed `hf_config_path=`.
+- **llmcompressor 0.15.0**: torch>=2.10,<=2.14.1, transformers>=5.15,<=5.21,
+  compressed-tensors==0.20.1, datasets>=4.8.4, accelerate>=1.15 → **conflicts with vLLM**
+  (compressed-tensors 0.17 vs 0.20.1) → **two separate venvs** (quant / eval), built with
+  `uv` 0.13.13. Must verify vLLM (ct 0.17) loads an AWQ checkpoint written with ct 0.20.1.
+  New API: `from llmcompressor.modifiers.transform.awq import AWQModifier`;
+  `from llmcompressor.modifiers.quantization import QuantizationModifier`;
+  recipe `[AWQModifier(duo_scaling=True), QuantizationModifier(ignore=["lm_head"],
+  scheme="W4A16_ASYM", targets=["Linear"])]`; `GraniteForCausalLM` is in the default AWQ
+  mapping registry. `oneshot(model=..., dataset=HF Dataset with input_ids, recipe=...,
+  max_seq_length=..., num_calibration_samples=..., pipeline="independent")`.
+- **lm-eval 0.4.13**: `lm_eval.models.vllm_causallms.VLLM(pretrained=..., dtype="half",
+  tensor_parallel_size=2, enable_thinking=False, ...)` (model is `lm.model`, a vllm.LLM);
+  `lm_eval.simple_evaluate(model=<LM instance>, tasks=[...], num_fewshot=..., samples={task:
+  [idx]}, apply_chat_template=..., fewshot_as_multiturn=..., gen_kwargs=..., log_samples=True)`
+  — load the model once, call per task group. `samples` and `limit` are exclusive.
+  Tasks: `mmlu_<subject>` (cais/mmlu, test, 5-shot from dev with first_n),
+  `hellaswag` (Rowan/hellaswag validation), `gsm8k_cot` (openai/gsm8k main test,
+  8-shot, until ["Q:", "</s>", "<|im_end|>"], greedy). Our manifest indices match these.
+- **ibm-granite/granite-4.2-3b** exists, rev `4e9c275e232f10211ec88644d106a1f6a1b60e06`,
+  same arch (granite, 40 layers, hidden 2560, MLP 8192, vocab 100352, untied) → used as a
+  cheap stand-in in the pilot for AWQ / GGUF / vLLM-quant tests.
+- llama.cpp `convert_hf_to_gguf.py` requirements: transformers==4.57.6, torch (CPU ok),
+  numpy, sentencepiece, protobuf<5, gguf (from `gguf-py`).
+
+### Open design issue (to decide with the owner after the pilot)
+KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
+model is dequantized to FP16 in HF (17.6 + 17.6 GB > 30 GB). Plan: compute PPL/KLD for
+all three models with the **same engine (HF transformers, FP16 compute, dequantized
+weights)** in one session: reference pass writes FP16 logits to local disk (~58 GB for
+288,627 tokens × 100,352) → quantized passes read them. Needs enough disk; the pilot
+measures free disk and write speed. Fallback: store top-K reference log-probs + tail mass
+(K≈1024, near-exact, bounded error). Also run llama.cpp `llama-perplexity` (with its own
+`--kl-divergence`) on F16/Q4_K_M GGUF as an engine-level cross-check.
+
+### Pilot design (files being written)
+- `src/quantlab/gpumon.py` (done): nvidia-smi sampler at 10 Hz → CSV + marks + energy.
+- `src/quantlab/probes/` (to write): `vllm_probe.py` (venv-eval: load via lm-eval VLLM,
+  chat check w/o thinking, speed cases b1/b8 × prompt 512 × gen 128 with prefix caching
+  off, lm-eval smoke: MMLU 1/subject=57, HellaSwag 50, GSM8K 10 with chat template +
+  multiturn + max_gen_toks=500), `hf_ppl_probe.py` (venv-quant: FP16 device_map over 2
+  GPUs, 4 windows, NaN check, time, VRAM, disk write speed of FP16 logits),
+  `awq_probe.py` (venv-quant: AWQ on granite-4.2-3b with 32×512 calibration tokens from
+  data/calibration, FP16, time/VRAM/RAM), GGUF probe (convert 3B → F16 → Q4_K_M with
+  cached CPU tools; llama-bench + llama-perplexity with CUDA build; vLLM GGUF plugin load).
+- `src/quantlab/steps/pilot_gpu.py` orchestrates (Runner tasks, deadline guard),
+  starts llama.cpp CUDA (sm_75) build in background at start (GPU image has nvcc? check),
+  copies CUDA binaries to `/kaggle/working/cache/llama.cpp-cuda/` for reuse.
+- `kaggle/04_pilot_gpu/` (kernel_sources: jint3x/qc-03-prep-cpu; push with
+  `--accelerator NvidiaTeslaT4 --timeout 3600`). Locate the mounted cache by globbing
+  `/kaggle/input/**/granite-4.2-8b-bf16/config.json`.
