@@ -25,5 +25,7 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 3600,
   "push_output": "Kernel version 13 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
-  "kernel_version": 13
+  "kernel_version": 13,
+  "outcome": "not_started",
+  "note": "Push reported success (version 13, kernels list lastRunTime 18:13:11 UTC), but the owner saw no session, not even queued; status API rate-limited (429). Re-pushed as attempt 13."
 }
