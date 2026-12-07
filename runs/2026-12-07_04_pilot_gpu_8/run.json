@@ -25,5 +25,8 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 3600,
   "push_output": "Kernel version 8 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
-  "kernel_version": 8
+  "kernel_version": 8,
+  "final_status": "CANCEL_ACKNOWLEDGED",
+  "started": false,
+  "note": "Queued >3 min, cancelled by the owner while queued. No output, 0 s GPU quota."
 }
