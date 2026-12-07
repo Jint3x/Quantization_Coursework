@@ -25,5 +25,16 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 3600,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
-  "kernel_version": 1
+  "kernel_version": 1,
+  "final_status": "CANCEL_ACKNOWLEDGED",
+  "finished_seen_utc": "2026-12-07T14:46:51+00:00",
+  "started": false,
+  "note": "Queued ~4 min waiting for a T4x2 machine, then cancelled from the Kaggle side before it started. No output; GPU quota used 0 s (checked 2026-12-07T14:47Z). Wait log: QUEUED x4 -> CANCEL_ACKNOWLEDGED.",
+  "quota_after": {
+    "queried_utc": "2026-12-07T14:47:30+00:00",
+    "gpuQuota": {
+      "timeUsed": "0s",
+      "totalTimeAllowed": "21600s"
+    }
+  }
 }
