@@ -1,0 +1,103 @@
+{
+  "step": "03_prep_cpu",
+  "started_utc": "2026-12-07T13:56:19+00:00",
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-07T13:56:19+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "7f816153b8a6129d960db3ae0b6b0d68e6c7c0e9",
+        "gpus": [],
+        "torch": "2.11.0+cpu"
+      },
+      "end_utc": "2026-12-07T13:56:25+00:00",
+      "seconds": 5.9
+    },
+    "tokenizer": {
+      "start_utc": "2026-12-07T13:56:25+00:00",
+      "state": "ok",
+      "result": "GPT2TokenizerFast(name_or_path='ibm-granite/granite-4.2-8b', vocab_size=100352, model_max_length=1000000000000000019884624838656, is_fast=True, padding_side='left', truncation_side='right', special_tokens={'bos_token': '<s>', 'eos_token': '<|im_end|>', 'unk_token': '<unk>', 'pad_token': '<|im_end|>'}, clean_up_tokenization_spaces=False, added_tokens_decoder={\n\t100256: AddedToken(\"<|im_start|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100257: AddedToken(\"<|im_end|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100258: AddedToken(\"<|fim_prefix|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100259: AddedToken(\"<|fim_middle|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100260: AddedToken(\"<|fim_suffix|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100261: AddedToken(\"<|fim_pad|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100262: AddedToken(\"<|filename|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100263: AddedToken(\"<|reponame|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100264: AddedToken(\"<|unused_11|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100265: AddedToken(\"<|unused_12|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100266: AddedToken(\"<|unused_13|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100267: AddedToken(\"<|unused_14|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100268: AddedToken(\"<|unused_15|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100269: AddedToken(\"<unk>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100270: AddedToken(\"<tool_call>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100271: AddedToken(\"</tool_call>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100272: AddedToken(\"<tool_response>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100273: AddedToken(\"</tool_response>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100274: AddedToken(\"<think>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100275: AddedToken(\"</think>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),\n\t100276: AddedToken(\"[INST]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100277: AddedToken(\"[/INST]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100278: AddedToken(\"[AVAILABLE_TOOLS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100279: AddedToken(\"[/AVAILABLE_TOOLS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100280: AddedToken(\"[TOOL_RESULTS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100281: AddedToken(\"[/TOOL_RESULTS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100282: AddedToken(\"[TOOL_CALLS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100283: AddedToken(\"<s>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100284: AddedToken(\"</s>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100285: AddedToken(\"<|unused_16|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100286: AddedToken(\"<|unused_17|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100287: AddedToken(\"<|unused_18|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100288: AddedToken(\"<|unused_19|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100289: AddedToken(\"<|unused_20|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100290: AddedToken(\"<|unused_21|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100291: AddedToken(\"<|unused_22|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100292: AddedToken(\"<|unused_23|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100293: AddedToken(\"<|unused_24|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100294: AddedToken(\"<|unused_25|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100295: AddedToken(\"<|unused_26|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100296: AddedToken(\"<|unused_27|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100297: AddedToken(\"<|unused_28|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100298: AddedToken(\"<|unused_29|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100299: AddedToken(\"<|unused_30|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100300: AddedToken(\"<|unused_31|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100301: AddedToken(\"<|unused_32|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100302: AddedToken(\"<|unused_33|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100303: AddedToken(\"<|unused_34|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100304: AddedToken(\"<|unused_35|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100305: AddedToken(\"<|unused_36|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100306: AddedToken(\"<|unused_37|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100307: AddedToken(\"<|unused_38|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100308: AddedToken(\"<|unused_39|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100309: AddedToken(\"<|unused_40|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100310: AddedToken(\"<|unused_41|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100311: AddedToken(\"<|unused_42|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100312: AddedToken(\"<|unused_43|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100313: AddedToken(\"<|unused_44|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100314: AddedToken(\"<|unused_45|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100315: AddedToken(\"<|unused_46|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100316: AddedToken(\"<|unused_47|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100317: AddedToken(\"<|unused_48|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100318: AddedToken(\"<|unused_49|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100319: AddedToken(\"<|unused_50|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100320: AddedToken(\"<|unused_51|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100321: AddedToken(\"<|unused_52|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100322: AddedToken(\"<|unused_53|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100323: AddedToken(\"<|unused_54|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100324: AddedToken(\"<|unused_55|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100325: AddedToken(\"<|unused_56|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100326: AddedToken(\"<|unused_57|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100327: AddedToken(\"<|unused_58|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100328: AddedToken(\"<|unused_59|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100329: AddedToken(\"<|unused_60|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100330: AddedToken(\"<|unused_61|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100331: AddedToken(\"<|unused_62|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100332: AddedToken(\"<|unused_63|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100333: AddedToken(\"<|unused_64|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100334: AddedToken(\"<|unused_65|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100335: AddedToken(\"<|unused_66|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100336: AddedToken(\"<|unused_67|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100337: AddedToken(\"<|unused_68|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100338: AddedToken(\"<|unused_69|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100339: AddedToken(\"<|unused_70|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100340: AddedToken(\"<|unused_71|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100341: AddedToken(\"<|unused_72|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100342: AddedToken(\"<|unused_73|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100343: AddedToken(\"<|unused_74|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100344: AddedToken(\"<|unused_75|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100345: AddedToken(\"<|unused_76|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100346: AddedToken(\"<|unused_77|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100347: AddedToken(\"<|unused_78|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100348: AddedToken(\"<|unused_79|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100349: AddedToken(\"<|unused_80|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100350: AddedToken(\"<|unused_81|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n\t100351: AddedToken(\"<|unused_82|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),\n}\n)",
+      "end_utc": "2026-12-07T13:56:41+00:00",
+      "seconds": 16.0
+    },
+    "wikitext": {
+      "start_utc": "2026-12-07T13:56:41+00:00",
+      "state": "ok",
+      "result": {
+        "n_tokens": 289409,
+        "n_windows": 141,
+        "scored_tokens": 288627
+      },
+      "end_utc": "2026-12-07T13:56:44+00:00",
+      "seconds": 3.1
+    },
+    "benchmarks": {
+      "start_utc": "2026-12-07T13:56:44+00:00",
+      "state": "ok",
+      "result": {
+        "mmlu_subjects": 57,
+        "mmlu_questions": 1140,
+        "mmlu_dev_examples": 285,
+        "hellaswag": 1000,
+        "gsm8k": 250,
+        "seed": 1234
+      },
+      "end_utc": "2026-12-07T13:57:36+00:00",
+      "seconds": 51.6
+    },
+    "eval_ngrams": {
+      "start_utc": "2026-12-07T13:57:36+00:00",
+      "state": "ok",
+      "result": {
+        "summary": "13-gram sets per evaluation split; sizes are logged in data/calibration/overlap_report.json",
+        "eval_ngram_set_sizes": {
+          "wikitext2_test": 206132,
+          "mmlu_test_dev": 776424,
+          "hellaswag_validation": 1307721,
+          "gsm8k_test": 127455
+        }
+      },
+      "end_utc": "2026-12-07T13:57:53+00:00",
+      "seconds": 17.4,
+      "result_edited_by_agent": "The original field held str() of the full n-gram sets (272,233,513 characters, ~260 MB) because of a bug in runlog.Runner (fixed afterwards). It was replaced by this summary so the file fits in git; nothing else was changed."
+    },
+    "calibration": {
+      "start_utc": "2026-12-07T13:57:57+00:00",
+      "state": "ok",
+      "result": {
+        "num_samples": 256,
+        "total_tokens": 161606,
+        "tokens_mean": 631.3,
+        "truncated": 73
+      },
+      "end_utc": "2026-12-07T13:58:41+00:00",
+      "seconds": 39.8
+    },
+    "bf16_weights": {
+      "start_utc": "2026-12-07T13:58:44+00:00",
+      "state": "ok",
+      "result": {
+        "total_gb": 17.59,
+        "verified": true,
+        "path": "/kaggle/working/cache/granite-4.2-8b-bf16"
+      },
+      "end_utc": "2026-12-07T14:00:52+00:00",
+      "seconds": 123.5
+    },
+    "llama_cpp": {
+      "start_utc": "2026-12-07T14:00:55+00:00",
+      "state": "ok",
+      "result": {
+        "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+        "variants": [
+          "cpu"
+        ],
+        "nvcc": false
+      },
+      "end_utc": "2026-12-07T14:11:53+00:00",
+      "seconds": 653.4
+    }
+  },
+  "finished_utc": "2026-12-07T14:11:58+00:00",
+  "overall": "ok"
+}

@@ -1,0 +1,72 @@
+{
+  "ngram_words": 13,
+  "eval_ngram_set_sizes": {
+    "wikitext2_test": 206132,
+    "mmlu_test_dev": 776424,
+    "hellaswag_validation": 1307721,
+    "gsm8k_test": 127455
+  },
+  "per_source": {
+    "chat": {
+      "candidates": 7000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 77
+    },
+    "math_reasoning": {
+      "candidates": 6936,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 51
+    },
+    "code": {
+      "candidates": 5661,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 38
+    },
+    "english_web": {
+      "candidates": 8000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 51
+    },
+    "multilingual_web/bul_Cyrl": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 7
+    },
+    "multilingual_web/deu_Latn": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 7
+    },
+    "multilingual_web/fra_Latn": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 7
+    },
+    "multilingual_web/spa_Latn": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 6
+    },
+    "multilingual_web/jpn_Jpan": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 6
+    },
+    "multilingual_web/cmn_Hani": {
+      "candidates": 3000,
+      "too_short": 0,
+      "overlap": [],
+      "taken": 6
+    }
+  },
+  "note": "candidates sharing any 13-word sequence with an evaluation split were skipped"
+}

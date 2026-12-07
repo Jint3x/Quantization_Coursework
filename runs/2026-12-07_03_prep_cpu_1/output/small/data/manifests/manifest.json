@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "mmlu_subjects": 57,
+    "mmlu_questions": 1140,
+    "mmlu_dev_examples": 285,
+    "hellaswag": 1000,
+    "gsm8k": 250,
+    "seed": 1234
+  },
+  "files_sha256": {
+    "mmlu_subset.jsonl": "164c4abc039d32d48c794cf9046529705c74d5f8f172360c7c3ca5222828f8f6",
+    "mmlu_dev_fewshot.jsonl": "2646df75bc9d977fc3d26cc1c6f01b8a36b65f1cbc2dab2a72b69b8c5d96b6c8",
+    "hellaswag_subset.jsonl": "9dff4d2969f8ffe67432711d5bca8e29dfce2d20bb37bcbde5e8f1eddfcfe20c",
+    "gsm8k_subset.jsonl": "39f8cc7450f87a12c375b7aa2edae7a3b05d92640909fe867f4de387570c39de",
+    "lm_eval_samples.json": "48dc505510692efb3c4000b038bc3fed89ceb41609532e616e87e1e9abc692a7"
+  },
+  "revisions": {
+    "mmlu": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866"
+  },
+  "note": "indices are row positions in the pinned parquet files (per-subject test file for MMLU)"
+}

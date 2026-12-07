@@ -73,7 +73,7 @@ class Runner:
         t = time.time()
         try:
             result = fn(*args, **kwargs)
-            rec.update(state="ok", result=result if _jsonable(result) else str(result))
+            rec.update(state="ok", result=_summarize(result))
             return result
         except Exception as e:  # noqa: BLE001 - we want to record everything
             rec.update(state="failed", error=repr(e), traceback=traceback.format_exc())
@@ -91,6 +91,17 @@ class Runner:
         states = [t["state"] for t in self.status["tasks"].values()]
         self.status["overall"] = "ok" if all(s == "ok" for s in states) else "partial"
         self._save()
+
+
+def _summarize(x):
+    """Keep JSON-able results; describe anything else briefly (never dump big objects)."""
+    if _jsonable(x):
+        return x
+    if isinstance(x, dict):
+        return {str(k): (_summarize(v) if _jsonable(v) else f"<{type(v).__name__} len={len(v) if hasattr(v, '__len__') else '?'}>")
+                for k, v in x.items()}
+    text = repr(x)
+    return text if len(text) <= 300 else text[:300] + f"... <{type(x).__name__}, truncated>"
 
 
 def _jsonable(x) -> bool:

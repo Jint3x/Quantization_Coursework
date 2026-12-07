@@ -1,0 +1,105 @@
+{
+  "repo": "ibm-granite/granite-4.2-8b",
+  "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+  "total_bytes": 17593025016,
+  "all_lfs_verified": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "size": 1519,
+      "present": true
+    },
+    {
+      "file": "README.md",
+      "size": 38624,
+      "present": true
+    },
+    {
+      "file": "chat_template.jinja",
+      "size": 9013,
+      "present": true
+    },
+    {
+      "file": "config.json",
+      "size": 907,
+      "present": true
+    },
+    {
+      "file": "generation_config.json",
+      "size": 207,
+      "present": true
+    },
+    {
+      "file": "granite_thinking_parser.py",
+      "size": 4649,
+      "present": true
+    },
+    {
+      "file": "merges.txt",
+      "size": 916646,
+      "present": true
+    },
+    {
+      "file": "model-00001-of-00004.safetensors",
+      "size": 5335320208,
+      "present": true,
+      "sha256_expected": "baed4f3128d1f2e3792ad896ac5621124929bb4f658722f132e614108751e96c",
+      "sha256": "baed4f3128d1f2e3792ad896ac5621124929bb4f658722f132e614108751e96c",
+      "verified": true
+    },
+    {
+      "file": "model-00002-of-00004.safetensors",
+      "size": 5285049768,
+      "present": true,
+      "sha256_expected": "69e7a59b810f4c029339b7a208b4dac0c1eee6b88a66e830e74882cbd191803c",
+      "sha256": "69e7a59b810f4c029339b7a208b4dac0c1eee6b88a66e830e74882cbd191803c",
+      "verified": true
+    },
+    {
+      "file": "model-00003-of-00004.safetensors",
+      "size": 5360555872,
+      "present": true,
+      "sha256_expected": "c2c52fd2baa6ec5003d3ac9842bfd782c0a5a80fc9a1b406a007cae6af008a89",
+      "sha256": "c2c52fd2baa6ec5003d3ac9842bfd782c0a5a80fc9a1b406a007cae6af008a89",
+      "verified": true
+    },
+    {
+      "file": "model-00004-of-00004.safetensors",
+      "size": 1602302184,
+      "present": true,
+      "sha256_expected": "0dfcc074193c1cb81270fd6e99cace27d4b0461e8739691c2a347b657c030ffc",
+      "sha256": "0dfcc074193c1cb81270fd6e99cace27d4b0461e8739691c2a347b657c030ffc",
+      "verified": true
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "size": 29894,
+      "present": true
+    },
+    {
+      "file": "model.sig",
+      "size": 11177,
+      "present": true
+    },
+    {
+      "file": "special_tokens_map.json",
+      "size": 563,
+      "present": true
+    },
+    {
+      "file": "tokenizer.json",
+      "size": 7153414,
+      "present": true
+    },
+    {
+      "file": "tokenizer_config.json",
+      "size": 17677,
+      "present": true
+    },
+    {
+      "file": "vocab.json",
+      "size": 1612694,
+      "present": true
+    }
+  ]
+}

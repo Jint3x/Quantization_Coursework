@@ -1,0 +1,197 @@
+[{"stream_name":"stdout","time":1.401465565,"data":"$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo \u0026\u0026 git -C /tmp/repo checkout -q 7f816153b8a6129d960db3ae0b6b0d68e6c7c0e9\n"}
+,{"stream_name":"stdout","time":2.388272052,"data":"$ /usr/bin/python3 -m pip install -q \"transformers==4.57.1\" \"hf_xet\"\n"}
+,{"stream_name":"stderr","time":27.346452749,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":27.346489463,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":27.346496144,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":27.346501102,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":27.346506578,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":30.227865169,"data":"2026-12-07T13:56:19 INFO === task environment: start\n"}
+,{"stream_name":"stdout","time":30.228451995,"data":"2026-12-07T13:56:19 INFO $ /usr/bin/python3 -m pip freeze\n"}
+,{"stream_name":"stdout","time":31.580036681,"data":"2026-12-07T13:56:20 INFO   [exit 0, 1.4s]\n"}
+,{"stream_name":"stdout","time":31.580447738,"data":"2026-12-07T13:56:20 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv\n"}
+,{"stream_name":"stdout","time":31.582897561,"data":"2026-12-07T13:56:20 INFO   [exit 127, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.583177676,"data":"2026-12-07T13:56:20 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc\n"}
+,{"stream_name":"stdout","time":31.595917782,"data":"2026-12-07T13:56:20 INFO   [exit 2, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.596057678,"data":"2026-12-07T13:56:20 INFO $ lscpu\n"}
+,{"stream_name":"stdout","time":31.609055999,"data":"2026-12-07T13:56:20 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.609402471,"data":"2026-12-07T13:56:20 INFO $ free -m\n"}
+,{"stream_name":"stdout","time":31.635345052,"data":"2026-12-07T13:56:21 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.636013054,"data":"2026-12-07T13:56:21 INFO $ df -h\n"}
+,{"stream_name":"stdout","time":31.649608957,"data":"2026-12-07T13:56:21 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.64995455,"data":"2026-12-07T13:56:21 INFO $ cat /etc/os-release; uname -a\n"}
+,{"stream_name":"stdout","time":31.659304359,"data":"2026-12-07T13:56:21 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":31.662065007,"data":"2026-12-07T13:56:21 INFO $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":31.672347305,"data":"2026-12-07T13:56:21 INFO   7f816153b8a6129d960db3ae0b6b0d68e6c7c0e9\n"}
+,{"stream_name":"stdout","time":31.672398817,"data":"2026-12-07T13:56:21 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":36.101893498,"data":"2026-12-07T13:56:25 INFO === task environment: ok (5.9s)\n"}
+,{"stream_name":"stdout","time":36.102169573,"data":"2026-12-07T13:56:25 INFO === task tokenizer: start\n"}
+,{"stream_name":"stdout","time":47.943313896,"data":"2026-12-07T13:56:37 INFO NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stdout","time":52.067770529,"data":"2026-12-07T13:56:41 INFO === task tokenizer: ok (16.0s)\n"}
+,{"stream_name":"stdout","time":52.068168533,"data":"2026-12-07T13:56:41 INFO === task wikitext: start\n"}
+,{"stream_name":"stdout","time":53.252907128,"data":"2026-12-07T13:56:42 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)\n"}
+,{"stream_name":"stdout","time":55.131645726,"data":"2026-12-07T13:56:44 INFO === task wikitext: ok (3.1s)\n"}
+,{"stream_name":"stdout","time":55.131683075,"data":"2026-12-07T13:56:44 INFO === task benchmarks: start\n"}
+,{"stream_name":"stdout","time":55.768490467,"data":"2026-12-07T13:56:45 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/abstract_algebra/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":56.126591095,"data":"2026-12-07T13:56:45 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/abstract_algebra/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":56.561658919,"data":"2026-12-07T13:56:45 INFO read 135 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":56.996411301,"data":"2026-12-07T13:56:46 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/anatomy/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":57.520140785,"data":"2026-12-07T13:56:46 INFO read 152 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/astronomy/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":57.876488457,"data":"2026-12-07T13:56:47 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/astronomy/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":58.307598254,"data":"2026-12-07T13:56:47 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/business_ethics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":58.699943792,"data":"2026-12-07T13:56:48 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/business_ethics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":59.124346407,"data":"2026-12-07T13:56:48 INFO read 265 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/clinical_knowledge/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":59.468935265,"data":"2026-12-07T13:56:48 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/clinical_knowledge/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":59.923802512,"data":"2026-12-07T13:56:49 INFO read 144 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_biology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":60.251780146,"data":"2026-12-07T13:56:49 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_biology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":60.752196555,"data":"2026-12-07T13:56:50 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_chemistry/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":61.091156718,"data":"2026-12-07T13:56:50 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_chemistry/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":61.535527674,"data":"2026-12-07T13:56:50 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_computer_science/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":61.926531742,"data":"2026-12-07T13:56:51 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_computer_science/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":62.357759199,"data":"2026-12-07T13:56:51 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_mathematics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":62.705942903,"data":"2026-12-07T13:56:52 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_mathematics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":63.138676189,"data":"2026-12-07T13:56:52 INFO read 173 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_medicine/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":63.456567049,"data":"2026-12-07T13:56:52 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_medicine/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":63.875058711,"data":"2026-12-07T13:56:53 INFO read 102 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_physics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":64.208170645,"data":"2026-12-07T13:56:53 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_physics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":64.63157769,"data":"2026-12-07T13:56:54 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/computer_security/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":64.965969108,"data":"2026-12-07T13:56:54 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/computer_security/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":65.401183611,"data":"2026-12-07T13:56:54 INFO read 235 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/conceptual_physics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":65.732645973,"data":"2026-12-07T13:56:55 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/conceptual_physics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":66.145433466,"data":"2026-12-07T13:56:55 INFO read 114 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/econometrics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":66.459808921,"data":"2026-12-07T13:56:55 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/econometrics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":66.889483887,"data":"2026-12-07T13:56:56 INFO read 145 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/electrical_engineering/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":67.225284595,"data":"2026-12-07T13:56:56 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/electrical_engineering/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":67.627797145,"data":"2026-12-07T13:56:56 INFO read 378 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/elementary_mathematics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":67.988726948,"data":"2026-12-07T13:56:57 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/elementary_mathematics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":68.410343582,"data":"2026-12-07T13:56:57 INFO read 126 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/formal_logic/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":68.764358721,"data":"2026-12-07T13:56:58 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/formal_logic/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":69.201141806,"data":"2026-12-07T13:56:58 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/global_facts/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":69.536794333,"data":"2026-12-07T13:56:58 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/global_facts/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":69.949452986,"data":"2026-12-07T13:56:59 INFO read 310 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_biology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":70.274789325,"data":"2026-12-07T13:56:59 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_biology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":70.6712204,"data":"2026-12-07T13:57:00 INFO read 203 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_chemistry/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":71.019074966,"data":"2026-12-07T13:57:00 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_chemistry/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":71.526642567,"data":"2026-12-07T13:57:00 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_computer_science/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":71.873528687,"data":"2026-12-07T13:57:01 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_computer_science/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":72.598191497,"data":"2026-12-07T13:57:01 INFO read 165 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_european_history/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":72.954399038,"data":"2026-12-07T13:57:02 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_european_history/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":73.36430552,"data":"2026-12-07T13:57:02 INFO read 198 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_geography/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":73.719096245,"data":"2026-12-07T13:57:03 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_geography/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":74.139416048,"data":"2026-12-07T13:57:03 INFO read 193 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_government_and_politics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":74.606361301,"data":"2026-12-07T13:57:03 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_government_and_politics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":75.049196763,"data":"2026-12-07T13:57:04 INFO read 390 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_macroeconomics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":75.375694926,"data":"2026-12-07T13:57:04 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_macroeconomics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":75.916068741,"data":"2026-12-07T13:57:05 INFO read 270 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_mathematics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":76.298837621,"data":"2026-12-07T13:57:05 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_mathematics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":76.765724476,"data":"2026-12-07T13:57:06 INFO read 238 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_microeconomics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":77.111703975,"data":"2026-12-07T13:57:06 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_microeconomics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":77.728862736,"data":"2026-12-07T13:57:07 INFO read 151 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_physics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":78.094480901,"data":"2026-12-07T13:57:07 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_physics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":78.847424037,"data":"2026-12-07T13:57:08 INFO read 545 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_psychology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":79.199186435,"data":"2026-12-07T13:57:08 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_psychology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":79.64492534,"data":"2026-12-07T13:57:09 INFO read 216 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_statistics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":79.97525066,"data":"2026-12-07T13:57:09 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_statistics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":80.746514755,"data":"2026-12-07T13:57:10 INFO read 204 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_us_history/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":81.138605622,"data":"2026-12-07T13:57:10 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_us_history/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":81.893661619,"data":"2026-12-07T13:57:11 INFO read 237 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_world_history/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":82.259612516,"data":"2026-12-07T13:57:11 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_world_history/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":82.681931552,"data":"2026-12-07T13:57:12 INFO read 223 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_aging/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":83.052253496,"data":"2026-12-07T13:57:12 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_aging/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":83.479257368,"data":"2026-12-07T13:57:12 INFO read 131 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_sexuality/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":83.812126215,"data":"2026-12-07T13:57:13 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_sexuality/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":84.299781895,"data":"2026-12-07T13:57:13 INFO read 121 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/international_law/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":84.731046175,"data":"2026-12-07T13:57:14 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/international_law/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":85.195107116,"data":"2026-12-07T13:57:14 INFO read 108 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/jurisprudence/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":85.559082807,"data":"2026-12-07T13:57:14 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/jurisprudence/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":86.025816894,"data":"2026-12-07T13:57:15 INFO read 163 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/logical_fallacies/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":86.371493209,"data":"2026-12-07T13:57:15 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/logical_fallacies/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":86.786234878,"data":"2026-12-07T13:57:16 INFO read 112 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/machine_learning/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":87.136616361,"data":"2026-12-07T13:57:16 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/machine_learning/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":87.579815628,"data":"2026-12-07T13:57:16 INFO read 103 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/management/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":87.928260956,"data":"2026-12-07T13:57:17 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/management/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":88.382898615,"data":"2026-12-07T13:57:17 INFO read 234 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/marketing/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":88.722170731,"data":"2026-12-07T13:57:18 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/marketing/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":89.140988971,"data":"2026-12-07T13:57:18 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/medical_genetics/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":89.504123994,"data":"2026-12-07T13:57:18 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/medical_genetics/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":90.280067385,"data":"2026-12-07T13:57:19 INFO read 783 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/miscellaneous/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":90.611799492,"data":"2026-12-07T13:57:19 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/miscellaneous/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":91.091070139,"data":"2026-12-07T13:57:20 INFO read 346 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_disputes/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":91.439750648,"data":"2026-12-07T13:57:20 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_disputes/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":92.190932758,"data":"2026-12-07T13:57:21 INFO read 895 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_scenarios/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":92.577842737,"data":"2026-12-07T13:57:21 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_scenarios/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":93.046430891,"data":"2026-12-07T13:57:22 INFO read 306 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/nutrition/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":93.364469379,"data":"2026-12-07T13:57:22 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/nutrition/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":93.838214406,"data":"2026-12-07T13:57:23 INFO read 311 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/philosophy/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":94.172260517,"data":"2026-12-07T13:57:23 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/philosophy/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":94.642499499,"data":"2026-12-07T13:57:24 INFO read 324 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/prehistory/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":94.978502865,"data":"2026-12-07T13:57:24 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/prehistory/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":95.666941201,"data":"2026-12-07T13:57:25 INFO read 282 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_accounting/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":95.977184489,"data":"2026-12-07T13:57:25 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_accounting/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":96.832658222,"data":"2026-12-07T13:57:26 INFO read 1534 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_law/test-00000-of-00001.parquet (row groups all of 2)\n"}
+,{"stream_name":"stdout","time":97.161515885,"data":"2026-12-07T13:57:26 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_law/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":97.89282523,"data":"2026-12-07T13:57:27 INFO read 272 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_medicine/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":98.203799882,"data":"2026-12-07T13:57:27 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_medicine/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":98.955024275,"data":"2026-12-07T13:57:28 INFO read 612 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_psychology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":99.295335927,"data":"2026-12-07T13:57:28 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_psychology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":99.73849301999999,"data":"2026-12-07T13:57:29 INFO read 110 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/public_relations/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":100.060808101,"data":"2026-12-07T13:57:29 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/public_relations/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":100.998161186,"data":"2026-12-07T13:57:30 INFO read 245 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/security_studies/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":101.408660269,"data":"2026-12-07T13:57:30 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/security_studies/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":101.849626513,"data":"2026-12-07T13:57:31 INFO read 201 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/sociology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":102.211067423,"data":"2026-12-07T13:57:31 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/sociology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":102.644736601,"data":"2026-12-07T13:57:32 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/us_foreign_policy/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":102.983102232,"data":"2026-12-07T13:57:32 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/us_foreign_policy/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":103.438306376,"data":"2026-12-07T13:57:32 INFO read 166 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/virology/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":103.822539789,"data":"2026-12-07T13:57:33 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/virology/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":104.234183261,"data":"2026-12-07T13:57:33 INFO read 171 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/world_religions/test-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":104.604804028,"data":"2026-12-07T13:57:33 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/world_religions/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":105.835491977,"data":"2026-12-07T13:57:35 INFO read 10042 rows from datasets/Rowan/hellaswag@218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet (row groups all of 11)\n"}
+,{"stream_name":"stdout","time":106.717408522,"data":"2026-12-07T13:57:36 INFO read 1319 rows from datasets/openai/gsm8k@740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet (row groups all of 2)\n"}
+,{"stream_name":"stdout","time":106.738248111,"data":"2026-12-07T13:57:36 INFO === task benchmarks: ok (51.6s)\n"}
+,{"stream_name":"stdout","time":106.738296047,"data":"2026-12-07T13:57:36 INFO === task eval_ngrams: start\n"}
+,{"stream_name":"stdout","time":107.445945988,"data":"2026-12-07T13:57:36 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)\n"}
+,{"stream_name":"stdout","time":109.023653938,"data":"2026-12-07T13:57:38 INFO read 14042 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet (row groups all of 15)\n"}
+,{"stream_name":"stdout","time":110.949219741,"data":"2026-12-07T13:57:40 INFO read 285 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/all/dev-00000-of-00001.parquet (row groups all of 1)\n"}
+,{"stream_name":"stdout","time":111.9713036,"data":"2026-12-07T13:57:41 INFO read 10042 rows from datasets/Rowan/hellaswag@218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet (row groups all of 11)\n"}
+,{"stream_name":"stdout","time":114.318051978,"data":"2026-12-07T13:57:43 INFO read 1319 rows from datasets/openai/gsm8k@740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet (row groups all of 2)\n"}
+,{"stream_name":"stdout","time":114.46123674,"data":"2026-12-07T13:57:43 INFO eval n-gram sets: {'wikitext2_test': 206132, 'mmlu_test_dev': 776424, 'hellaswag_validation': 1307721, 'gsm8k_test': 127455}\n"}
+,{"stream_name":"stdout","time":127.890002357,"data":"2026-12-07T13:57:57 INFO === task eval_ngrams: ok (17.4s)\n"}
+,{"stream_name":"stdout","time":127.890134906,"data":"2026-12-07T13:57:57 INFO === task calibration: start\n"}
+,{"stream_name":"stdout","time":137.178402316,"data":"2026-12-07T13:58:06 INFO read 7000 rows from datasets/HuggingFaceH4/ultrachat_200k@8049631c405ae6576f93f445c6b8166f76f5505a/data/train_sft-00000-of-00003-a3ecf92756993583.parquet (row groups [0, 10, 20, 30, 40, 50, 60] of 70)\n"}
+,{"stream_name":"stdout","time":143.330536466,"data":"2026-12-07T13:58:12 INFO read 7000 rows from datasets/project-numina/NuminaMath-CoT@9d8d210c9f6a36c8f3cd84045668c9b7800ef517/data/train-00000-of-00005.parquet (row groups [0, 25, 50, 75, 100, 125, 150] of 172)\n"}
+,{"stream_name":"stdout","time":147.388433239,"data":"2026-12-07T13:58:16 INFO read 5661 rows from datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k@356bb069eee815daa6e23e9a282eeefe1490ad44/data/train-00000-of-00001.parquet (row groups [0, 10, 20, 30, 40, 50] of 51)\n"}
+,{"stream_name":"stdout","time":154.02099077,"data":"2026-12-07T13:58:23 INFO read 8000 rows from datasets/HuggingFaceFW/fineweb-edu@87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet (row groups [0, 100, 200, 300, 400, 500, 600, 700] of 726)\n"}
+,{"stream_name":"stdout","time":157.389486664,"data":"2026-12-07T13:58:26 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/bul_Cyrl/test/000_00000.parquet (row groups [0, 10, 20] of 37)\n"}
+,{"stream_name":"stdout","time":160.211562024,"data":"2026-12-07T13:58:29 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/deu_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 66)\n"}
+,{"stream_name":"stdout","time":162.964176176,"data":"2026-12-07T13:58:32 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/fra_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 45)\n"}
+,{"stream_name":"stdout","time":165.686300717,"data":"2026-12-07T13:58:35 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/spa_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 41)\n"}
+,{"stream_name":"stdout","time":168.525481087,"data":"2026-12-07T13:58:37 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/jpn_Jpan/test/000_00000.parquet (row groups [0, 10, 20] of 26)\n"}
+,{"stream_name":"stdout","time":171.573122022,"data":"2026-12-07T13:58:40 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/cmn_Hani/test/000_00000.parquet (row groups [0, 10, 20] of 34)\n"}
+,{"stream_name":"stdout","time":175.534651655,"data":"2026-12-07T13:58:44 INFO === task calibration: ok (39.8s)\n"}
+,{"stream_name":"stdout","time":175.534694525,"data":"2026-12-07T13:58:44 INFO === task bf16_weights: start\n"}
+,{"stream_name":"stderr","time":236.076758778,"data":"\rFetching 17 files:   0%|          | 0/17 [00:00\u003c?, ?it/s]\rFetching 17 files:   6%|▌         | 1/17 [00:00\u003c00:08,  1.83it/s]\rFetching 17 files:  47%|████▋     | 8/17 [00:56\u003c01:05,  7.33s/it]\rFetching 17 files: 100%|██████████| 17/17 [00:56\u003c00:00,  3.33s/it]\n"}
+,{"stream_name":"stdout","time":306.45272673,"data":"2026-12-07T14:00:55 INFO === task bf16_weights: ok (123.5s)\n"}
+,{"stream_name":"stdout","time":306.454027146,"data":"2026-12-07T14:00:55 INFO === task llama_cpp: start\n"}
+,{"stream_name":"stdout","time":310.327292833,"data":"2026-12-07T14:00:59 INFO $ git clone --depth 1 --branch v1.1.1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp\n"}
+,{"stream_name":"stdout","time":318.663567386,"data":"2026-12-07T14:01:08 INFO   [exit 0, 8.3s]\n"}
+,{"stream_name":"stdout","time":318.664210435,"data":"2026-12-07T14:01:08 INFO $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":318.67859027,"data":"2026-12-07T14:01:08 INFO   1579b02545274244eb159d204218d8dfab37baf0\n"}
+,{"stream_name":"stdout","time":318.67876108,"data":"2026-12-07T14:01:08 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":318.686945841,"data":"2026-12-07T14:01:08 INFO $ cmake -B /tmp/llama.cpp/build-cpu -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release\n"}
+,{"stream_name":"stdout","time":324.206850069,"data":"2026-12-07T14:01:13 INFO   [exit 0, 5.5s]\n"}
+,{"stream_name":"stdout","time":324.207042664,"data":"2026-12-07T14:01:13 INFO $ cmake --build /tmp/llama.cpp/build-cpu --config Release -j 4 --target llama-quantize llama-perplexity llama-bench llama-batched-bench llama-server llama-cli llama-gguf-split llama-tokenize\n"}
+,{"stream_name":"stdout","time":963.349931916,"data":"2026-12-07T14:11:52 INFO   [exit 0, 639.1s]\n"}
+,{"stream_name":"stdout","time":963.678985766,"data":"2026-12-07T14:11:53 INFO $ /kaggle/working/cache/llama.cpp/cpu/bin/llama-cli --version\n"}
+,{"stream_name":"stdout","time":963.703128502,"data":"2026-12-07T14:11:53 INFO   version: 1.1.1-dev (build 1, commit 1579b02)\n"}
+,{"stream_name":"stdout","time":963.703182738,"data":"2026-12-07T14:11:53 INFO   built with GNU 13.3.0 for Linux x86_64\n"}
+,{"stream_name":"stdout","time":963.703189815,"data":"2026-12-07T14:11:53 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":963.718856549,"data":"2026-12-07T14:11:53 WARNING nvcc not found: CUDA build of llama.cpp moves to the GPU pilot\n"}
+,{"stream_name":"stdout","time":969.246548807,"data":"2026-12-07T14:11:58 INFO === task llama_cpp: ok (653.4s)\n"}
+,{"stream_name":"stdout","time":973.784461732,"data":"2026-12-07T14:12:03 INFO done: ok\n"}
+,{"stream_name":"stderr","time":982.234284857,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":982.234339296,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":982.664078916,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":982.664152251,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":983.73907105,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":985.257352227,"data":"[NbConvertApp] Writing 276256 bytes to __results__.html\n"}
+]

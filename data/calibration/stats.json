@@ -1,0 +1,38 @@
+{
+  "num_samples": 256,
+  "max_seq_len": 1024,
+  "total_tokens": 161606,
+  "tokens_mean": 631.3,
+  "tokens_median": 601.0,
+  "tokens_min": 95,
+  "tokens_max": 1024,
+  "truncated": 73,
+  "by_source": {
+    "chat": {
+      "count": 77,
+      "tokens": 67238,
+      "truncated": 44
+    },
+    "math_reasoning": {
+      "count": 51,
+      "tokens": 25382,
+      "truncated": 4
+    },
+    "code": {
+      "count": 38,
+      "tokens": 11847,
+      "truncated": 0
+    },
+    "english_web": {
+      "count": 51,
+      "tokens": 30810,
+      "truncated": 10
+    },
+    "multilingual_web": {
+      "count": 39,
+      "tokens": 26329,
+      "truncated": 15
+    }
+  },
+  "calibration_sha256": "425cdf28737cebfa3656615842778d469ba738769fe021031c4cba384b6ad79f"
+}

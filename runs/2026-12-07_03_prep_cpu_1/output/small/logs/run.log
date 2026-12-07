@@ -1,0 +1,182 @@
+2026-12-07T13:56:19 INFO === task environment: start
+2026-12-07T13:56:19 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-07T13:56:20 INFO   [exit 0, 1.4s]
+2026-12-07T13:56:20 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-07T13:56:20 INFO   [exit 127, 0.0s]
+2026-12-07T13:56:20 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-07T13:56:20 INFO   [exit 2, 0.0s]
+2026-12-07T13:56:20 INFO $ lscpu
+2026-12-07T13:56:20 INFO   [exit 0, 0.0s]
+2026-12-07T13:56:20 INFO $ free -m
+2026-12-07T13:56:21 INFO   [exit 0, 0.0s]
+2026-12-07T13:56:21 INFO $ df -h
+2026-12-07T13:56:21 INFO   [exit 0, 0.0s]
+2026-12-07T13:56:21 INFO $ cat /etc/os-release; uname -a
+2026-12-07T13:56:21 INFO   [exit 0, 0.0s]
+2026-12-07T13:56:21 INFO $ git rev-parse HEAD
+2026-12-07T13:56:21 INFO   7f816153b8a6129d960db3ae0b6b0d68e6c7c0e9
+2026-12-07T13:56:21 INFO   [exit 0, 0.0s]
+2026-12-07T13:56:25 INFO === task environment: ok (5.9s)
+2026-12-07T13:56:25 INFO === task tokenizer: start
+2026-12-07T13:56:37 INFO NumExpr defaulting to 4 threads.
+2026-12-07T13:56:41 INFO === task tokenizer: ok (16.0s)
+2026-12-07T13:56:41 INFO === task wikitext: start
+2026-12-07T13:56:42 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)
+2026-12-07T13:56:44 INFO === task wikitext: ok (3.1s)
+2026-12-07T13:56:44 INFO === task benchmarks: start
+2026-12-07T13:56:45 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/abstract_algebra/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:45 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/abstract_algebra/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:45 INFO read 135 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/anatomy/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:46 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/anatomy/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:46 INFO read 152 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/astronomy/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:47 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/astronomy/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:47 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/business_ethics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:48 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/business_ethics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:48 INFO read 265 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/clinical_knowledge/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:48 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/clinical_knowledge/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:49 INFO read 144 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_biology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:49 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_biology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:50 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_chemistry/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:50 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_chemistry/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:50 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_computer_science/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:51 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_computer_science/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:51 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_mathematics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:52 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_mathematics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:52 INFO read 173 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_medicine/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:52 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_medicine/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:53 INFO read 102 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_physics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:53 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/college_physics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:54 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/computer_security/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:54 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/computer_security/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:54 INFO read 235 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/conceptual_physics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:55 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/conceptual_physics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:55 INFO read 114 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/econometrics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:55 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/econometrics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:56 INFO read 145 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/electrical_engineering/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:56 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/electrical_engineering/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:56 INFO read 378 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/elementary_mathematics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:57 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/elementary_mathematics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:57 INFO read 126 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/formal_logic/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:58 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/formal_logic/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:58 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/global_facts/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:58 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/global_facts/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:59 INFO read 310 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_biology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:56:59 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_biology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:00 INFO read 203 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_chemistry/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:00 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_chemistry/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:00 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_computer_science/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:01 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_computer_science/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:01 INFO read 165 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_european_history/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:02 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_european_history/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:02 INFO read 198 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_geography/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:03 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_geography/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:03 INFO read 193 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_government_and_politics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:03 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_government_and_politics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:04 INFO read 390 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_macroeconomics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:04 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_macroeconomics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:05 INFO read 270 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_mathematics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:05 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_mathematics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:06 INFO read 238 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_microeconomics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:06 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_microeconomics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:07 INFO read 151 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_physics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:07 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_physics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:08 INFO read 545 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_psychology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:08 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_psychology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:09 INFO read 216 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_statistics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:09 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_statistics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:10 INFO read 204 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_us_history/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:10 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_us_history/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:11 INFO read 237 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_world_history/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:11 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/high_school_world_history/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:12 INFO read 223 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_aging/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:12 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_aging/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:12 INFO read 131 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_sexuality/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:13 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/human_sexuality/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:13 INFO read 121 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/international_law/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:14 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/international_law/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:14 INFO read 108 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/jurisprudence/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:14 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/jurisprudence/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:15 INFO read 163 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/logical_fallacies/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:15 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/logical_fallacies/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:16 INFO read 112 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/machine_learning/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:16 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/machine_learning/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:16 INFO read 103 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/management/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:17 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/management/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:17 INFO read 234 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/marketing/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:18 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/marketing/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:18 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/medical_genetics/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:18 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/medical_genetics/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:19 INFO read 783 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/miscellaneous/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:19 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/miscellaneous/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:20 INFO read 346 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_disputes/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:20 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_disputes/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:21 INFO read 895 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_scenarios/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:21 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/moral_scenarios/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:22 INFO read 306 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/nutrition/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:22 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/nutrition/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:23 INFO read 311 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/philosophy/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:23 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/philosophy/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:24 INFO read 324 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/prehistory/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:24 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/prehistory/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:25 INFO read 282 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_accounting/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:25 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_accounting/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:26 INFO read 1534 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_law/test-00000-of-00001.parquet (row groups all of 2)
+2026-12-07T13:57:26 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_law/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:27 INFO read 272 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_medicine/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:27 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_medicine/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:28 INFO read 612 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_psychology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:28 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/professional_psychology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:29 INFO read 110 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/public_relations/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:29 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/public_relations/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:30 INFO read 245 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/security_studies/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:30 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/security_studies/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:31 INFO read 201 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/sociology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:31 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/sociology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:32 INFO read 100 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/us_foreign_policy/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:32 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/us_foreign_policy/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:32 INFO read 166 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/virology/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:33 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/virology/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:33 INFO read 171 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/world_religions/test-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:33 INFO read 5 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/world_religions/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:35 INFO read 10042 rows from datasets/Rowan/hellaswag@218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet (row groups all of 11)
+2026-12-07T13:57:36 INFO read 1319 rows from datasets/openai/gsm8k@740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet (row groups all of 2)
+2026-12-07T13:57:36 INFO === task benchmarks: ok (51.6s)
+2026-12-07T13:57:36 INFO === task eval_ngrams: start
+2026-12-07T13:57:36 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)
+2026-12-07T13:57:38 INFO read 14042 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet (row groups all of 15)
+2026-12-07T13:57:40 INFO read 285 rows from datasets/cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe/all/dev-00000-of-00001.parquet (row groups all of 1)
+2026-12-07T13:57:41 INFO read 10042 rows from datasets/Rowan/hellaswag@218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet (row groups all of 11)
+2026-12-07T13:57:43 INFO read 1319 rows from datasets/openai/gsm8k@740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet (row groups all of 2)
+2026-12-07T13:57:43 INFO eval n-gram sets: {'wikitext2_test': 206132, 'mmlu_test_dev': 776424, 'hellaswag_validation': 1307721, 'gsm8k_test': 127455}
+2026-12-07T13:57:57 INFO === task eval_ngrams: ok (17.4s)
+2026-12-07T13:57:57 INFO === task calibration: start
+2026-12-07T13:58:06 INFO read 7000 rows from datasets/HuggingFaceH4/ultrachat_200k@8049631c405ae6576f93f445c6b8166f76f5505a/data/train_sft-00000-of-00003-a3ecf92756993583.parquet (row groups [0, 10, 20, 30, 40, 50, 60] of 70)
+2026-12-07T13:58:12 INFO read 7000 rows from datasets/project-numina/NuminaMath-CoT@9d8d210c9f6a36c8f3cd84045668c9b7800ef517/data/train-00000-of-00005.parquet (row groups [0, 25, 50, 75, 100, 125, 150] of 172)
+2026-12-07T13:58:16 INFO read 5661 rows from datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k@356bb069eee815daa6e23e9a282eeefe1490ad44/data/train-00000-of-00001.parquet (row groups [0, 10, 20, 30, 40, 50] of 51)
+2026-12-07T13:58:23 INFO read 8000 rows from datasets/HuggingFaceFW/fineweb-edu@87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet (row groups [0, 100, 200, 300, 400, 500, 600, 700] of 726)
+2026-12-07T13:58:26 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/bul_Cyrl/test/000_00000.parquet (row groups [0, 10, 20] of 37)
+2026-12-07T13:58:29 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/deu_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 66)
+2026-12-07T13:58:32 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/fra_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 45)
+2026-12-07T13:58:35 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/spa_Latn/test/000_00000.parquet (row groups [0, 10, 20] of 41)
+2026-12-07T13:58:37 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/jpn_Jpan/test/000_00000.parquet (row groups [0, 10, 20] of 26)
+2026-12-07T13:58:40 INFO read 3000 rows from datasets/HuggingFaceFW/fineweb-2@af9c13333eb981300149d5ca60a8e9d659b276b9/data/cmn_Hani/test/000_00000.parquet (row groups [0, 10, 20] of 34)
+2026-12-07T13:58:44 INFO === task calibration: ok (39.8s)
+2026-12-07T13:58:44 INFO === task bf16_weights: start
+2026-12-07T14:00:55 INFO === task bf16_weights: ok (123.5s)
+2026-12-07T14:00:55 INFO === task llama_cpp: start
+2026-12-07T14:00:59 INFO $ git clone --depth 1 --branch v1.1.1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
+2026-12-07T14:01:08 INFO   [exit 0, 8.3s]
+2026-12-07T14:01:08 INFO $ git rev-parse HEAD
+2026-12-07T14:01:08 INFO   1579b02545274244eb159d204218d8dfab37baf0
+2026-12-07T14:01:08 INFO   [exit 0, 0.0s]
+2026-12-07T14:01:08 INFO $ cmake -B /tmp/llama.cpp/build-cpu -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release
+2026-12-07T14:01:13 INFO   [exit 0, 5.5s]
+2026-12-07T14:01:13 INFO $ cmake --build /tmp/llama.cpp/build-cpu --config Release -j 4 --target llama-quantize llama-perplexity llama-bench llama-batched-bench llama-server llama-cli llama-gguf-split llama-tokenize
+2026-12-07T14:11:52 INFO   [exit 0, 639.1s]
+2026-12-07T14:11:53 INFO $ /kaggle/working/cache/llama.cpp/cpu/bin/llama-cli --version
+2026-12-07T14:11:53 INFO   version: 1.1.1-dev (build 1, commit 1579b02)
+2026-12-07T14:11:53 INFO   built with GNU 13.3.0 for Linux x86_64
+2026-12-07T14:11:53 INFO   [exit 0, 0.0s]
+2026-12-07T14:11:53 WARNING nvcc not found: CUDA build of llama.cpp moves to the GPU pilot
+2026-12-07T14:11:58 INFO === task llama_cpp: ok (653.4s)
+2026-12-07T14:12:03 INFO done: ok

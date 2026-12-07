@@ -1,0 +1,73 @@
+$ git clone --depth 1 --branch v1.1.1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
+Cloning into '/tmp/llama.cpp'...
+Note: switching to '1579b02545274244eb159d204218d8dfab37baf0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  50% (2463/4895)
+Updating files:  51% (2497/4895)
+Updating files:  52% (2546/4895)
+Updating files:  53% (2595/4895)
+Updating files:  54% (2644/4895)
+Updating files:  55% (2693/4895)
+Updating files:  56% (2742/4895)
+Updating files:  57% (2791/4895)
+Updating files:  58% (2840/4895)
+Updating files:  59% (2889/4895)
+Updating files:  60% (2937/4895)
+Updating files:  61% (2986/4895)
+Updating files:  62% (3035/4895)
+Updating files:  63% (3084/4895)
+Updating files:  64% (3133/4895)
+Updating files:  65% (3182/4895)
+Updating files:  66% (3231/4895)
+Updating files:  67% (3280/4895)
+Updating files:  68% (3329/4895)
+Updating files:  69% (3378/4895)
+Updating files:  70% (3427/4895)
+Updating files:  71% (3476/4895)
+Updating files:  72% (3525/4895)
+Updating files:  73% (3574/4895)
+Updating files:  74% (3623/4895)
+Updating files:  75% (3672/4895)
+Updating files:  76% (3721/4895)
+Updating files:  77% (3770/4895)
+Updating files:  78% (3819/4895)
+Updating files:  79% (3868/4895)
+Updating files:  80% (3916/4895)
+Updating files:  81% (3965/4895)
+Updating files:  82% (4014/4895)
+Updating files:  83% (4063/4895)
+Updating files:  84% (4112/4895)
+Updating files:  85% (4161/4895)
+Updating files:  86% (4210/4895)
+Updating files:  87% (4259/4895)
+Updating files:  88% (4308/4895)
+Updating files:  89% (4357/4895)
+Updating files:  90% (4406/4895)
+Updating files:  91% (4455/4895)
+Updating files:  92% (4504/4895)
+Updating files:  93% (4553/4895)
+Updating files:  94% (4602/4895)
+Updating files:  95% (4651/4895)
+Updating files:  96% (4700/4895)
+Updating files:  97% (4749/4895)
+Updating files:  98% (4798/4895)
+Updating files:  99% (4847/4895)
+Updating files: 100% (4895/4895)
+Updating files: 100% (4895/4895), done.
+
+[exit 0, 8.3s]

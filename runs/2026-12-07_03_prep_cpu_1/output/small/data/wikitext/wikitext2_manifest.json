@@ -1,0 +1,19 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "rows": 4358,
+  "characters": 1294336,
+  "text_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+  "tokenizer": "ibm-granite/granite-4.2-8b",
+  "tokenizer_revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+  "n_tokens": 289409,
+  "window": 2048,
+  "n_windows": 141,
+  "prepend_bos": false,
+  "scored_tokens": 288627,
+  "dropped_tail_tokens": 641,
+  "window_layout": "window k = tokens[k*window:(k+1)*window]; token 0 of each window is context only",
+  "tokens_file": "wikitext2_test_tokens.npy",
+  "tokens_sha256": "a000fcb4cb61ccf4d1baab5a8aebbd0538293a6f1a3273f28b45252024e5771b"
+}

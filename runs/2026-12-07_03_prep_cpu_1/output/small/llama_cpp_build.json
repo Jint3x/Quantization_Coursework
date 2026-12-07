@@ -1,0 +1,29 @@
+{
+  "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+  "tag": "v1.1.1",
+  "builds": {
+    "cpu": {
+      "flags": [
+        "-DBUILD_SHARED_LIBS=OFF",
+        "-DLLAMA_CURL=OFF",
+        "-DGGML_NATIVE=OFF",
+        "-DGGML_AVX2=ON",
+        "-DGGML_FMA=ON",
+        "-DGGML_F16C=ON",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "binaries": [
+        "llama-quantize",
+        "llama-perplexity",
+        "llama-bench",
+        "llama-batched-bench",
+        "llama-server",
+        "llama-cli",
+        "llama-gguf-split",
+        "llama-tokenize"
+      ],
+      "version": "version: 1.1.1-dev (build 1, commit 1579b02)\nbuilt with GNU 13.3.0 for Linux x86_64"
+    }
+  },
+  "nvcc": null
+}

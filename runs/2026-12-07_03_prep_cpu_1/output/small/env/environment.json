@@ -1,0 +1,18 @@
+{
+  "captured_utc": "2026-12-07T13:56:21+00:00",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "env": {
+    "KAGGLE_URL_BASE": "https://api.kaggle.com",
+    "KAGGLE_DOCKER_IMAGE": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "KAGGLE_KERNEL_INTEGRATIONS": "",
+    "KAGGLE_KERNEL_RUN_TYPE": "Batch",
+    "KAGGLE_CONTAINER_NAME": "kaggle_vEGWpNM2ElXfL0n9XFYJggSyPj56RmismGKUU09TKU-379417343-webtier"
+  },
+  "git_commit": "7f816153b8a6129d960db3ae0b6b0d68e6c7c0e9",
+  "torch": "2.11.0+cpu",
+  "torch_cuda": null,
+  "cuda_available": false,
+  "gpus": []
+}

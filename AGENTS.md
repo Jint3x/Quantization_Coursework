@@ -148,7 +148,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 |---|---|---|
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
-| 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | in progress |
+| 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (~0.5 h): toolchain, engines, throughput, quota accounting | pending |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
@@ -171,6 +171,19 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 - Prep code: `src/quantlab/{data_prep,hfdata,artifacts,env,runlog,config}.py`,
   `src/quantlab/steps/prep_cpu.py`; Kaggle run tooling: `tools/kaggle_run.py`
   (`prepare` → `push` → `wait` → `fetch --pattern`), `tools/kaggle_cli.py`.
+
+- **Step 3 result (Kaggle):** all data files byte-identical to the local test; copied to
+  `data/`. Kaggle cache = output of kernel `jint3x/qc-03-prep-cpu` **version 1**:
+  `cache/granite-4.2-8b-bf16/` (17.59 GB, SHA-256 verified) and `cache/llama.cpp/`
+  (`cpu/bin/*` static CPU tools, `src/` convert_hf_to_gguf.py + gguf-py). Mount it in later
+  notebooks with `"kernel_sources": ["jint3x/qc-03-prep-cpu"]` (appears under
+  `/kaggle/input/qc-03-prep-cpu/` — verify the exact path in the pilot).
+- Kaggle CPU image has **no nvcc** → llama.cpp CUDA build must happen in a GPU session.
+- Kaggle base image ships newer transformers/huggingface_hub (hub ≥1.x); pinning
+  transformers 4.57.1 downgrades hub to 0.36.2 (harmless conflicts with gradio/diffusers).
+- CPU sessions consume **no GPU quota** (verified: 0 s before/after).
+- Fetching kernel outputs needs host `www.kaggleusercontent.com` (now allowed). Always
+  fetch with `--pattern '^(small/|<slug>\.log)'` so the big cache is not downloaded.
 
 ## 9. Repository conventions
 
