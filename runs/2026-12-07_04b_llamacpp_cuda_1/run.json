@@ -1,0 +1,29 @@
+{
+  "step": "04b_llamacpp_cuda",
+  "run": "2026-12-07_04b_llamacpp_cuda_1",
+  "kernel_id": "jint3x/qc-04b-llamacpp-cuda",
+  "code_commit": "d367371d4e46648deaf42d0584e5204391a71872",
+  "prepared_utc": "2026-12-07T17:16:14+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-07T17:16:18+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "4462.690.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-07T17:16:18+00:00",
+  "accelerator": null,
+  "timeout_s": 10800,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04b-llamacpp-cuda",
+  "kernel_version": 1
+}
