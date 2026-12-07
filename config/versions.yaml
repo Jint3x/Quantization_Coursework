@@ -5,6 +5,17 @@
 model:
   ibm-granite/granite-4.2-8b: a7042144125ce5ae64f89610e8289647fc000b9a
 
+datasets:                         # pinned Hugging Face dataset revisions
+  HuggingFaceH4/ultrachat_200k: 8049631c405ae6576f93f445c6b8166f76f5505a
+  project-numina/NuminaMath-CoT: 9d8d210c9f6a36c8f3cd84045668c9b7800ef517
+  bigcode/self-oss-instruct-sc2-exec-filter-50k: 356bb069eee815daa6e23e9a282eeefe1490ad44
+  HuggingFaceFW/fineweb-edu: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
+  HuggingFaceFW/fineweb-2: af9c13333eb981300149d5ca60a8e9d659b276b9
+  Salesforce/wikitext: b08601e04326c79dfdd32d625aee71d232d685c3
+  cais/mmlu: c30699e8356da336a370243923dbaf21066bb9fe
+  Rowan/hellaswag: 218ec52e09a7e7462a5400043bb9a69a41d06b76
+  openai/gsm8k: 740312add88f781978c0658806c59bc2815b9866
+
 kaggle:
   docker_image: TBD
   python: TBD
@@ -25,8 +36,9 @@ packages:
 
 llama_cpp:
   repo: https://github.com/ggml-org/llama.cpp
-  commit: TBD
-  build_flags: "-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75"
+  tag: v1.1.1
+  commit: 1579b02545274244eb159d204218d8dfab37baf0
+  build_flags: "see config/experiment.yaml prep.llama_cpp"
 
 agent_side:
   kaggle_cli: "2.2.5"   # used via tools/kaggle_cli.py from the agent container

@@ -91,8 +91,9 @@ Workflow: **get model → quantize → evaluate → save everything**.
 - Reasoning model: `<think>…</think>`, thinking **on by default** in the chat template;
   disabled by `enable_thinking=False` (prompt ends with `<|im_start|>assistant\n<think></think>`).
   Base model: Granite-4.1-8B-Base. Card recommends vLLM ≥ 0.20.
-- Tokenizer: GPT2Tokenizer, BOS `<s>` (id 100283), EOS/PAD `<|im_end|>` (id 100257),
-  `add_bos_token` unset → we add BOS explicitly where needed (decision in docs).
+- Tokenizer: GPT2Tokenizer, BOS `<s>` (id 100283), EOS/PAD `<|im_end|>` (id 100257).
+  Neither the tokenizer nor the chat template adds BOS (template output starts with an
+  empty system turn `<|im_start|>system\n<|im_end|>\n`), so **no BOS anywhere** (D16).
 - **T4 has no native BF16** (compute capability 7.5) and 17.6 GB does not fit in one
   T4 (~15 GB usable) → the original runs in **FP16 split over both GPUs**. Must be stated
   in the methodology. Marlin kernels need sm80 → AWQ on T4 uses slower kernels.
@@ -136,18 +137,18 @@ Workflow: **get model → quantize → evaluate → save everything**.
   (`HF_TOKEN=hf_proxy_injected`), the proxy overwrites the header.
 - Network hosts allowed in the agent environment: kaggle.com, www.kaggle.com,
   api.kaggle.com, storage.googleapis.com, huggingface.co and HF CDN/xet hosts.
-- GitHub: repo `Jint3x/quantization_coursework` (public). As of 2026-12-07 the session
-  could clone but **push was refused** (Claude GitHub App not installed / account not
-  connected). The owner must connect GitHub at https://claude.ai/connect-github.
-  Until then: commit locally.
+- GitHub: repo `Jint3x/Quantization_Coursework` (public, default branch `main`). Push
+  access works since 2026-12-07 (remote URL uses the mixed-case name). Push only as part
+  of a step the owner approved.
+- Agent environment also allows `us.aws.cdn.hf.co` (HF file CDN) for local testing.
 
 ## 7. Planned steps and status
 
 | # | Step | Status |
 |---|---|---|
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
-| 2 | Push to GitHub (needs access fixed) | blocked: GitHub access |
-| 3 | Kaggle CPU preparation session (data, calibration, wheels, weight cache) | pending |
+| 2 | Push to GitHub | done (3845196) |
+| 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | in progress |
 | 4 | Pilot on T4×2 (~0.5 h): toolchain, engines, throughput, quota accounting | pending |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
@@ -158,7 +159,20 @@ Open technical risks to check in the pilot: vLLM support on T4 (sm75) for this m
 running the GGUF model under the same benchmark harness (try vLLM GGUF loader first,
 fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions.
 
-## 8. Repository conventions
+## 8. Data facts (Step 3, verified locally and deterministic)
+
+- WikiText-2 test: 289,409 tokens → 141 windows of 2048, 288,627 scored tokens.
+- Benchmarks: MMLU 57 subjects × 20 = 1140 (+285 dev few-shot), HellaSwag 1000, GSM8K 250.
+  `data/manifests/lm_eval_samples.json` maps lm-eval task names → row indices
+  (GSM8K stored under key `gsm8k`; the lm-eval task variant is chosen in the pilot).
+- Calibration: 256 samples, 161,606 tokens (73 truncated at 1024), 0 overlaps.
+  Sources/decisions D16–D19 in `docs/decisions.md`.
+- llama.cpp pinned to tag v1.1.1 = commit 1579b02545274244eb159d204218d8dfab37baf0.
+- Prep code: `src/quantlab/{data_prep,hfdata,artifacts,env,runlog,config}.py`,
+  `src/quantlab/steps/prep_cpu.py`; Kaggle run tooling: `tools/kaggle_run.py`
+  (`prepare` → `push` → `wait` → `fetch --pattern`), `tools/kaggle_cli.py`.
+
+## 9. Repository conventions
 
 - `config/experiment.yaml` is the single source of truth for settings; code reads it.
 - Each Kaggle run → `runs/<YYYY-MM-DD>_<step>_<n>/` with logs, environment snapshot
