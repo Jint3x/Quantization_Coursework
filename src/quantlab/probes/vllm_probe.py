@@ -81,6 +81,7 @@ def main() -> None:
     ap.add_argument("--max-model-len", type=int, default=4096)
     ap.add_argument("--lm-eval", action="store_true")
     ap.add_argument("--batches", default="1,8")
+    ap.add_argument("--load-strategy", help="vLLM safetensors_load_strategy (e.g. eager for FUSE mounts)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -100,6 +101,8 @@ def main() -> None:
             kwargs["tokenizer"] = a.tokenizer
         if a.hf_config:
             kwargs["hf_config_path"] = a.hf_config
+        if a.load_strategy:
+            kwargs["safetensors_load_strategy"] = a.load_strategy
         if a.lm_eval:
             from lm_eval.models.vllm_causallms import VLLM  # noqa: PLC0415
 

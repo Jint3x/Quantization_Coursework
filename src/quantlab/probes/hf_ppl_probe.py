@@ -52,6 +52,24 @@ def main() -> None:
     for i in range(torch.cuda.device_count()):
         torch.cuda.reset_peak_memory_stats(i)
 
+    # FP16 range check (T4 has no BF16): max |value| per decoder layer output and per MLP
+    # output; FP16 overflows above 65,504.
+    act_max: dict[str, float] = {}
+    nonfinite_act: dict[str, int] = {}
+
+    def hook(name):
+        def f(_m, _inp, out):
+            t = out[0] if isinstance(out, tuple) else out
+            fin = torch.isfinite(t)
+            nonfinite_act[name] = nonfinite_act.get(name, 0) + int((~fin).sum())
+            act_max[name] = max(act_max.get(name, 0.0), float(t.abs().masked_fill(~fin, 0).max()))
+        return f
+
+    hooks = []
+    for i, layer in enumerate(model.model.layers):
+        hooks.append(layer.register_forward_hook(hook(f"layer{i:02d}.out")))
+        hooks.append(layer.mlp.register_forward_hook(hook(f"layer{i:02d}.mlp")))
+
     ld = Path(a.logits_dir)
     shutil.rmtree(ld, ignore_errors=True)
     ld.mkdir(parents=True)
@@ -78,6 +96,8 @@ def main() -> None:
             per_window.append({"window": k, "forward_s": round(t_fwd, 3), "nll_mean": round(float(nll.mean()), 4),
                                "max_abs_logit": round(float(logits.abs().max()), 2)})
             del logits, lp
+    for h in hooks:
+        h.remove()
     t = time.time()
     for k in range(a.windows):
         _ = np.load(ld / f"w{k:03d}.npy")
@@ -97,6 +117,10 @@ def main() -> None:
         "logits_read_mb_s": round(bytes_written / 2**20 / max(read_s, 1e-6), 1),
         "disk_tmp_free_gb": round(du.free / 1e9, 1), "disk_tmp_total_gb": round(du.total / 1e9, 1),
         "estimate_full_reference_logits_gb": round(bytes_written / a.windows * 141 / 1e9, 1),
+        "fp16_max": 65504.0,
+        "activation_abs_max": {k: round(v, 2) for k, v in sorted(act_max.items())},
+        "activation_nonfinite": {k: v for k, v in sorted(nonfinite_act.items()) if v},
+        "activation_abs_max_overall": round(max(act_max.values()), 2) if act_max else None,
     })
     shutil.rmtree(ld, ignore_errors=True)
     with open(out / f"{a.name}_hf_ppl_probe.json", "w") as f:

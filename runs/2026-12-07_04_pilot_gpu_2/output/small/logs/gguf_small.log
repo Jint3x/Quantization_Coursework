@@ -1,0 +1,9 @@
+$ PYTHONPATH=/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/gguf-py /tmp/venv-convert/bin/python /kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py /tmp/granite-4.2-3b --outtype f16 --outfile /tmp/g3b-f16.gguf
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Traceback (most recent call last):
+  File "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py", line 18, in <module>
+    from conversion import (
+    ...<8 lines>...
+    )
+ModuleNotFoundError: No module named 'conversion'

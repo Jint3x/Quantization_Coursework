@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=32)
     ap.add_argument("--seq-len", type=int, default=512)
     ap.add_argument("--dtype", default="float16")
+    ap.add_argument("--no-patch", action="store_true", help="run without the FP32 loss fix")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -40,10 +41,13 @@ def main() -> None:
     from llmcompressor.modifiers.transform.awq import AWQModifier  # noqa: PLC0415
     from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: PLC0415
 
+    from quantlab import awq_patches  # noqa: PLC0415
+
     res = {"versions": {"llmcompressor": llmcompressor.__version__,
                         "compressed_tensors": compressed_tensors.__version__,
                         "transformers": transformers.__version__, "torch": torch.__version__},
            "n_samples": a.n, "seq_len": a.seq_len, "dtype": a.dtype}
+    res["patch"] = awq_patches.apply() if not a.no_patch else None
     rows = [json.loads(l) for l in open(REPO / "data" / "calibration" / "calibration.jsonl")]
     step = max(1, len(rows) // a.n)
     picked = rows[::step][:a.n]                       # spread over all sources
@@ -60,8 +64,13 @@ def main() -> None:
               QuantizationModifier(ignore=["lm_head"], scheme="W4A16_ASYM", targets=["Linear"])]
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    oneshot(model=model, dataset=ds, recipe=recipe, max_seq_length=a.seq_len,
-            num_calibration_samples=a.n, shuffle_calibration_samples=False)
+    try:
+        oneshot(model=model, dataset=ds, recipe=recipe, max_seq_length=a.seq_len,
+                num_calibration_samples=a.n, shuffle_calibration_samples=False)
+    finally:
+        res["loss_stats"] = dict(awq_patches.STATS)
+        with open(out / "awq_probe.json", "w") as f:
+            json.dump(res, f, indent=2, default=str)
     res["oneshot_s"] = round(time.time() - t0, 1)
     res["vram_peak_mib"] = round(torch.cuda.max_memory_allocated() / 2**20)
     res["cpu_ram_peak_mib"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)

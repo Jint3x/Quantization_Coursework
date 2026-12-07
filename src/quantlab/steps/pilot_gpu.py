@@ -4,6 +4,11 @@ Checks every tool on the real hardware and measures timings, so the final plan a
 GPU budget can be fixed. Tasks run in order of importance; GPU tasks are skipped
 once the internal deadline is reached so the session ends before Kaggle's timeout.
 
+Attempt 3 changes (after runs/2026-12-07_04_pilot_gpu_2): BF16 weights copied to local disk
+before loading, probes run in their own process group (killed on timeout, leftover GPU
+processes cleaned), full llama.cpp source cloned (convert needs `conversion/`), libcuda passed
+to CMake, AWQ loss computed in FP32 (quantlab.awq_patches), FP16 activation range logged.
+
 Environments (built with uv, all pinned):
   /tmp/venv-eval    vLLM + vllm-gguf-plugin 0.0.5 + lm-eval 0.4.13; variant chosen by driver:
                     driver >= 580 -> vLLM 0.34.0 (CUDA 13.0 build, torch 2.14.0+cu130)
@@ -19,6 +24,7 @@ import json
 import logging
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -80,13 +86,45 @@ def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: s
     with open(ctx.logs / f"{name}.log", "a") as f:
         f.write(f"$ {cmd}\n")
         f.flush()
-        p = subprocess.run(cmd, shell=True, cwd=cwd, env=ctx.envvars, stdout=f, stderr=subprocess.STDOUT,
-                           timeout=timeout)
+        # own process group, so a timeout kills every child (vLLM workers survived a plain
+        # subprocess.run timeout in attempt 2 and kept 8.5 GB of GPU memory)
+        p = subprocess.Popen(cmd, shell=True, cwd=cwd, env=ctx.envvars, stdout=f, stderr=subprocess.STDOUT,
+                             start_new_session=True)
+        try:
+            p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            f.write(f"\n[killed after timeout {timeout}s]\n")
+            free_gpus(ctx)
+            raise RuntimeError(f"{name} timed out after {timeout}s") from None
     took = round(time.time() - t, 1)
+    free_gpus(ctx)
     if p.returncode != 0:
         tail = (ctx.logs / f"{name}.log").read_text()[-3000:]
         raise RuntimeError(f"{name} failed (exit {p.returncode}) after {took}s:\n{tail}")
     return {"seconds": took}
+
+
+def free_gpus(ctx: Ctx) -> list[str]:
+    """Kill any process still holding GPU memory (leftover workers) and wait until it is gone."""
+    q = "nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits"
+    def pids() -> list[str]:
+        return [l for l in sh(q, check=False).strip().splitlines() if l.strip()[:1].isdigit()]
+
+    left = pids()
+    for l in left:
+        try:
+            os.kill(int(l.split(",")[0]), signal.SIGKILL)
+        except (ValueError, ProcessLookupError, PermissionError):
+            pass
+    for _ in range(30):
+        if not pids():
+            break
+        time.sleep(1)
+    if left:
+        log.warning("killed leftover GPU processes: %s", left)
+    return left
 
 
 # ------------------------------------------------------------------ tasks
@@ -111,22 +149,75 @@ def mount_read_speed(ctx: Ctx) -> dict:
             "mb_per_s": round(f.stat().st_size / 2**20 / s, 1)}
 
 
+LLAMA_SRC = Path("/tmp/llama.cpp-src")
+
+
+def clone_llama_src(ctx: Ctx) -> dict:
+    """Full llama.cpp source at the pinned commit (the Step 3 cache lacks the `conversion/`
+    package that convert_hf_to_gguf.py imports since v1.x)."""
+    lc = ctx.cfg["prep"]["llama_cpp"]
+    run_logged(ctx, "clone_llama_src", f"rm -rf {LLAMA_SRC} && git clone -q --depth 1 --branch {lc['tag']} "
+                                       f"{lc['repo']} {LLAMA_SRC}")
+    head = sh(f"git -C {LLAMA_SRC} rev-parse HEAD").strip()
+    if head != lc["commit"]:
+        raise RuntimeError(f"llama.cpp commit mismatch: {head} != {lc['commit']}")
+    ctx.llama_src = LLAMA_SRC
+    return {"commit": head}
+
+
+def find_libcuda() -> str | None:
+    """FindCUDAToolkit did not find CUDA::cuda_driver in the Kaggle image (attempt 2)."""
+    cands = sorted(glob.glob("/usr/local/cuda*/lib64/stubs/libcuda.so")) + sorted(
+        glob.glob("/usr/local/cuda*/targets/x86_64-linux/lib/stubs/libcuda.so"))
+    ld = sh("ldconfig -p | grep -E 'libcuda\\.so(\\.1)? ' || true", check=False)
+    cands += [l.split("=>")[-1].strip() for l in ld.splitlines() if "=>" in l]
+    cands += sorted(glob.glob("/usr/lib/x86_64-linux-gnu/libcuda.so*")) + sorted(glob.glob("/usr/lib64/libcuda.so*"))
+    return next((c for c in cands if os.path.exists(c)), None)
+
+
+def copy_bf16_local(ctx: Ctx) -> dict:
+    """Copy the BF16 weights from the read-only GCS FUSE mount to local disk.
+
+    Attempt 2: vLLM's lazy (mmap) safetensors reads from the mount took ~727 s per 5 GB
+    shard with two TP ranks, while a sequential `cat` reads ~240 MB/s."""
+    du = shutil.disk_usage("/tmp")
+    need = sum(f.stat().st_size for f in ctx.bf16.iterdir() if f.is_file())
+    res = {"tmp_free_gb_before": round(du.free / 1e9, 1), "tmp_total_gb": round(du.total / 1e9, 1),
+           "bytes": need}
+    if du.free < need + 25e9:
+        res["skipped"] = "not enough local disk; vLLM will read from the mount (eager strategy)"
+        return res
+    dest = Path("/tmp/granite-4.2-8b-bf16")
+    t = time.time()
+    try:
+        run_logged(ctx, "copy_bf16_local", f"rm -rf {dest} && cp -r '{ctx.bf16}' {dest}")
+    except Exception:
+        shutil.rmtree(dest, ignore_errors=True)   # a partial copy must not fill the disk
+        raise
+    s = time.time() - t
+    ctx.bf16 = dest
+    res.update(seconds=round(s, 1), mb_per_s=round(need / 2**20 / s, 1),
+               tmp_free_gb_after=round(shutil.disk_usage("/tmp").free / 1e9, 1))
+    return res
+
+
 def start_cuda_build(ctx: Ctx) -> dict:
     nvcc = shutil.which("nvcc") or next(iter(sorted(glob.glob("/usr/local/cuda*/bin/nvcc"))), None)
     if not nvcc:
         return {"nvcc": None, "note": "no nvcc in GPU image; CUDA build not possible here"}
     lc = ctx.cfg["prep"]["llama_cpp"]
-    flags = " ".join(lc["common_flags"] + lc["cuda_flags"] + [f"-DCMAKE_CUDA_COMPILER={nvcc}"])
-    script = (f"set -e; git clone -q --depth 1 --branch {lc['tag']} {lc['repo']} /tmp/llama.cpp-cuda-src; "
-              f"cd /tmp/llama.cpp-cuda-src; test \"$(git rev-parse HEAD)\" = {lc['commit']}; "
-              f"cmake -B build {flags}; "
-              f"cmake --build build --config Release -j 3 --target {' '.join(lc['targets'])}")
+    libcuda = find_libcuda()
+    extra = [f"-DCMAKE_CUDA_COMPILER={nvcc}"] + ([f"-DCUDA_cuda_driver_LIBRARY={libcuda}"] if libcuda else [])
+    flags = " ".join(lc["common_flags"] + lc["cuda_flags"] + extra)
+    script = (f"set -e; cd {LLAMA_SRC}; cmake -B build-cuda {flags}; "
+              f"cmake --build build-cuda --config Release -j 3 --target {' '.join(lc['targets'])}")
     ctx.logs.mkdir(parents=True, exist_ok=True)
     fh = open(ctx.logs / "llama_cpp_cuda_build.log", "w")
-    ctx.build_proc = subprocess.Popen(["bash", "-c", script], stdout=fh, stderr=subprocess.STDOUT)
+    ctx.build_proc = subprocess.Popen(["bash", "-c", script], stdout=fh, stderr=subprocess.STDOUT,
+                                      start_new_session=True)
     ctx.build_t0 = time.time()
     return {"nvcc": nvcc, "nvcc_version": sh(f"{nvcc} --version", check=False).strip().splitlines()[-1],
-            "flags": flags}
+            "libcuda": libcuda, "flags": flags}
 
 
 def finish_cuda_build(ctx: Ctx, wait_s: int) -> dict:
@@ -142,7 +233,7 @@ def finish_cuda_build(ctx: Ctx, wait_s: int) -> dict:
     dest.mkdir(parents=True, exist_ok=True)
     built = []
     for t in ctx.cfg["prep"]["llama_cpp"]["targets"]:
-        src = Path("/tmp/llama.cpp-cuda-src/build/bin") / t
+        src = LLAMA_SRC / "build-cuda" / "bin" / t
         if src.exists():
             shutil.copy2(src, dest / t)
             built.append(t)
@@ -284,6 +375,7 @@ def main(out_root: Path, repo_dir: Path) -> None:
 
     r.task("environment", env.snapshot, ctx.small / "env", repo_dir)
     r.task("locate_cache", locate_cache, ctx, required=True)
+    r.task("clone_llama_src", clone_llama_src, ctx, required=True)
     r.task("cuda_build_start", start_cuda_build, ctx)
     r.task("install_uv", install_uv, ctx, required=True)
     r.task("eval_variant", choose_eval_variant, ctx)
@@ -293,19 +385,21 @@ def main(out_root: Path, repo_dir: Path) -> None:
     r.task("venv_convert", venv_convert, ctx)
     r.task("mount_read_speed", mount_read_speed, ctx)
     r.task("download_small_model", download_small_model, ctx)
+    r.task("copy_bf16_local", copy_bf16_local, ctx)
 
+    eager = " --load-strategy eager" if str(ctx.bf16).startswith("/kaggle/input") else ""
     guarded(r, "vllm_bf16", probe, ctx, "eval", "vllm_probe",
-            f"--model {ctx.bf16} --out {P} --name bf16 --tp 2 --lm-eval", "vllm_bf16", 1500, min_left_s=900)
+            f"--model {ctx.bf16} --out {P} --name bf16 --tp 2 --lm-eval{eager}", "vllm_bf16", 1500, min_left_s=900)
     guarded(r, "hf_ppl_bf16", probe, ctx, "quant", "hf_ppl_probe",
             f"--model {ctx.bf16} --out {P} --name bf16 --windows 4", "hf_ppl_bf16", 900, min_left_s=420)
     guarded(r, "awq_3b", probe, ctx, "quant", "awq_probe",
             f"--model /tmp/granite-4.2-3b --save /tmp/awq3b --out {P} --n 32 --seq-len 512", "awq_3b", 1200,
             min_left_s=480)
+    r.task("wikitext_txt", write_wikitext_txt, ctx)
+    r.task("gguf_small", gguf_small, ctx)
     if (Path("/tmp/awq3b") / "config.json").exists():
         guarded(r, "vllm_awq3b", probe, ctx, "eval", "vllm_probe",
                 f"--model /tmp/awq3b --out {P} --name awq3b --tp 1", "vllm_awq3b", 600, min_left_s=300)
-    r.task("wikitext_txt", write_wikitext_txt, ctx)
-    r.task("gguf_small", gguf_small, ctx)
     r.task("cuda_build_finish", finish_cuda_build, ctx, int(max(60, DEADLINE_S - elapsed() - 360)))
     guarded(r, "llama_cuda_tests", llama_cuda_tests, ctx, min_left_s=150)
     if Path("/tmp/g3b-q4km.gguf").exists():
@@ -313,7 +407,7 @@ def main(out_root: Path, repo_dir: Path) -> None:
                 f"--model /tmp/g3b-q4km.gguf --tokenizer /tmp/granite-4.2-3b --hf-config /tmp/granite-4.2-3b "
                 f"--out {P} --name gguf3b --tp 1", "vllm_gguf3b", 500, min_left_s=240)
     if ctx.build_proc is not None and ctx.build_proc.poll() is None:
-        ctx.build_proc.kill()
+        os.killpg(ctx.build_proc.pid, signal.SIGKILL)
         r.status["note_cuda_build"] = "killed at end of pilot (unfinished)"
     r.status["elapsed_s"] = round(elapsed())
     r.finish()

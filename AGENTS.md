@@ -109,7 +109,8 @@ Workflow: **get model → quantize → evaluate → save everything**.
 - Kaggle user: **`jint3x`**. Account is phone-verified (internet in notebooks OK).
 - **GPU quota measured via API on 2026-12-07: 6 h/week (21600 s), refresh Saturdays
   00:00 UTC** (next: 2026-12-12). The owner believed it was 30 h/week; the API says 6 h.
-  Not yet known whether a T4×2 session counts 1× or 2×; measure quota before/after the pilot.
+  **A T4×2 session counts 1× wall time** (pilot attempt 2: 2086 s run → 2104 s quota).
+  Used so far this week: 2104 s (left ≈ 5.4 h until 2026-12-12).
   Owner wants to stay **under ~10 session-hours in total** and finish soon.
 - The Kaggle API token lives in the agent environment as a **proxy-injected
   secret for `api.kaggle.com`** (Bearer). No env var holds it. The official CLI checks
@@ -155,7 +156,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
-| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress — approved by owner 2026-12-07; see §10** |
+| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempt 1 cancelled in queue (0 s), attempt 2 partial (2104 s), fixes committed; attempt 3 needs owner OK (§10) |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
@@ -257,6 +258,25 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - llm-compressor: default pipeline "independent" → sequential onloading; model is loaded on CPU and
   layers go to cuda:0. For the 8B run consider `sequential_offload_device="cuda:1"`.
 - uv is called as `python -m uv` (pip-installed into the Kaggle Python).
+
+### Pilot attempt 2 results (runs/2026-12-07_04_pilot_gpu_2) and fixes for attempt 3
+- Kaggle GPU image: driver 580.178.04, CUDA 13.0.3, Python 3.13.16, 32 GB RAM, 4 vCPU →
+  eval variant **cu130 / vLLM 0.34.0** chosen. Venv installs: eval 128 s, quant 43 s, convert 5 s.
+- Cache mount path: `/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/...` (GCS FUSE,
+  sequential read 240 MB/s). **vLLM lazy/mmap loading from it is ~727 s per 5 GB shard** →
+  copy weights to `/tmp` first (`copy_bf16_local`). vLLM's "Available RAM" (cgroup incl. page
+  cache) showed 3.2 GiB — misleading, not real pressure.
+- `subprocess.run(timeout=)` left vLLM workers alive (8.5 GB VRAM) → probes now in own process
+  group (`killpg`), plus `free_gpus()` after each.
+- AWQ FP16 loss overflow in last layer → `quantlab.awq_patches.apply()` (D21), validated by
+  `tests/test_awq_patch_cpu.py` (needs a dir with the granite tokenizer files). Use it in Step 5.
+- `convert_hf_to_gguf.py` (v1.1.1) imports package `conversion/` → Step 3 cache is incomplete;
+  pilot clones full llama.cpp to `/tmp/llama.cpp-src` (also used for the CUDA build).
+- CUDA build: CMake lacked `CUDA::cuda_driver` → pass `-DCUDA_cuda_driver_LIBRARY=<libcuda>`.
+- vLLM on T4: attention backend TRITON_ATTN (FA2 needs sm80), symm-mem/flashinfer all-reduce
+  unavailable → custom all-reduce + PyNCCL. Default compile mode + CUDA graphs enabled.
+- `hf_ppl_probe` now also logs max |activation| per layer / MLP output vs FP16 limit 65,504.
+- kaggle_run quota `timeUsed` is formatted oddly ("2104.315.0s"); `gpu_quota_used_s` added by hand.
 
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
