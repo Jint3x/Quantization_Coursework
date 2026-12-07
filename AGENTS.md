@@ -299,7 +299,8 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - **Queue pattern (2026-12-07):** pilot attempts 2, 4, 6 got a T4×2 within ~10–20 s of the push;
   attempts 1, 3, 5 stayed QUEUED (4, 30, 5 min) until the owner cancelled them. Each run pushed
   right after a cancel started at once; runs pushed after a finished/errored session hung.
-  Unconfirmed hypothesis. Practical rule: if a push is still QUEUED after ~3 min, tell the
+  Attempts 7, 8, 9 then also queued right after a cancel → hypothesis rejected; most likely
+  simply no free T4×2 machines at that time (~16:20–16:31 UTC). Practical rule: if a push is still QUEUED after ~3 min, tell the
   owner (they have been cancelling and asking for a re-push, which then started promptly).
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
