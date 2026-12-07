@@ -1,0 +1,11 @@
+# Agent-container venv (NOT used on Kaggle): Kaggle API client, data prep tests, preflight.
+# Recreate in a fresh container:  python3 -m venv <scratchpad>/venv && <scratchpad>/venv/bin/pip install -r tools/requirements-agent.txt
+kaggle==2.2.5
+kagglesdk==0.1.39
+pyflakes==4.1.0
+PyYAML==6.0.4
+uv==0.13.13
+huggingface_hub==0.36.2
+datasets==5.2.0
+pyarrow==26.0.1
+transformers==4.57.1

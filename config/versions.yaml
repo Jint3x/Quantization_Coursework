@@ -1,5 +1,4 @@
-# Exact versions of everything used. "TBD" values are filled from the
-# environment snapshots of the pilot (Step 4) and then frozen.
+# Exact versions of everything used, frozen after the pilot (Step 4, runs/2026-12-07_04_pilot_gpu_16).
 # Each run also stores its own full `pip freeze` under runs/<...>/env/.
 
 model:
@@ -40,7 +39,7 @@ kaggle:                           # T4x2 GPU image, measured in runs/2026-12-07_
 venvs:
   eval:      # driver >= 580 -> CUDA 13.0 variant
     vllm: "0.34.0"
-    vllm-gguf-plugin: "0.0.5"
+    vllm-gguf-plugin: "0.0.5 (installed, but NOT usable: degenerate output, see D22)"
     lm-eval: "0.4.13"
     torch: "2.14.0+cu130"
     transformers: "5.22.2"
@@ -66,6 +65,14 @@ llama_cpp:
   tag: v1.1.1
   commit: 1579b02545274244eb159d204218d8dfab37baf0
   build_flags: "see config/experiment.yaml prep.llama_cpp"
+  cpu_build: "Step 3, kernel jint3x/qc-03-prep-cpu v1, cache/llama.cpp/cpu/bin (copy + chmod before use)"
+  cuda_build:                     # Step 4b, runs/2026-12-07_04b_llamacpp_cuda_1
+    kernel: jint3x/qc-04b-llamacpp-cuda (version 1)
+    archive: cache/llama.cpp-cuda.tar.gz
+    archive_sha256: c1ba71926ad39ef6b649aac71bdec3cd2f5c677e23399b9236486b5c74fc1411
+    cuda_arch: "75 (T4), GGML_CUDA_NO_VMM=ON"
+    toolkit: "PyPI CUDA 13.0 (nvcc 13.0.88, cudart 13.0.96, cublas 13.0.2.14, nvml-dev 13.0.87)"
+    runtime_libs: "libcudart.so.13, libcublas(Lt).so.13 from /usr/local/cuda/lib64 of the GPU image"
 
-agent_side:
+agent_side:              # full list: tools/requirements-agent.txt
   kaggle_cli: "2.2.5"   # used via tools/kaggle_cli.py from the agent container

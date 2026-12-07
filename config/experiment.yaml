@@ -191,15 +191,17 @@ evaluation:
     record: [file_size_bytes, bits_per_weight, load_time_s, peak_vram_bytes_per_gpu,
              prefill_tokens_per_s, decode_tokens_per_s, ttft_s, tpot_s, power_w, joules_per_token]
 
-engines:                           # provisional, confirmed by the pilot
+engines:                           # confirmed by the pilot (runs/2026-12-07_04_pilot_gpu_16), D22
   ppl_kld:
-    bf16: transformers
+    bf16: transformers               # FP16, device_map over 2 GPUs; writes the reference logits
     awq: transformers
-    q4km: llama-cpp-python
+    q4km: "transformers (GGUF dequantized) if it loads Granite GGUF, else llama.cpp llama-perplexity"
+    f16_gguf_baseline: llama.cpp     # llama-perplexity --kl-divergence-base (reference for q4km in llama.cpp)
   benchmarks_and_performance:
-    bf16: vllm
-    awq: vllm
-    q4km: "vllm-gguf, fallback llama.cpp"
+    bf16: vllm                       # 0.34.0 cu130, TP=2
+    awq: vllm                        # MarlinLinearKernel on sm75
+    q4km: llama.cpp                  # llama-server + lm-eval; vllm-gguf-plugin 0.0.5 is broken for this model
+    f16_gguf_baseline: "llama.cpp, speed only (llama-bench / llama-batched-bench), no benchmarks"
 
 logging:
   per_sample: true                 # lm-eval --log_samples

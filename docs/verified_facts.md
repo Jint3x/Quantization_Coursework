@@ -1,0 +1,220 @@
+# Verified facts — knowledge base for agents / new sessions
+
+Agent-facing (English, like AGENTS.md). Everything here was **tested on Kaggle or locally**
+unless marked *(source only)*. Each fact names the run folder that shows it, so it can be
+checked. The Bulgarian narrative of the same events is in `JOURNAL.md`; decisions are in
+`docs/decisions.md`; exact versions in `config/versions.yaml`.
+
+Status at the end of Step 4 (2026-12-07 ~19:30 UTC): **pilot finished, every tool verified.**
+
+---
+
+## 1. GPU quota ledger
+
+| Run | GPU quota used | Outcome |
+|---|---|---|
+| pilot 1, 3, 5, 7, 8, 9, 11, 13, 15 | 0 s each | cancelled while QUEUED (no T4×2 free) |
+| pilot 2 | 2104 s | partial: venvs ok; vLLM timeout (FUSE mmap), AWQ FP16 overflow |
+| pilot 4 | 13 s | NameError in orchestrator (led to preflight) |
+| pilot 6 | 326 s | CMake could not find libcuda (stopped early, fail-fast) |
+| pilot 10 | 2019 s | 8B checks ok; `llama-quantize` Permission denied |
+| between 10 and 14 | 67 s | charged although attempts 11–13 never ran (cancelled sessions?) |
+| pilot 12 | — | push accepted, no session ever appeared |
+| pilot 14 | 71 s | my bug: download used a venv not built yet |
+| pilot 16 | 1611 s | **all tasks ok** |
+| CPU sessions (Step 3, 4b) | 0 s | CPU sessions never use GPU quota |
+| **Total** | **6212 s ≈ 1.73 h** | owner budget: 10–15 h for the whole project |
+
+Quota numbers come from `quota_before` / `quota_after` in each `runs/*/run.json`
+(`gpuQuota.timeUsed`, oddly formatted like `"6211.956.0s"` → read as 6211.956 s).
+
+## 2. Kaggle platform
+
+- **GPU image** (pilot 2): driver 580.178.04, CUDA 13.0.3, nvcc 13.0.88, Python 3.13.16, 2× T4
+  (15,360 MiB, cc 7.5), 4 vCPU, 32 GB RAM, no swap, `/tmp` 2.6 TB free. libcuda in
+  `/usr/local/nvidia/lib64` (only on `LD_LIBRARY_PATH`); libcudart/libcublas 13 in
+  `/usr/local/cuda/lib64` (found by the loader without extra settings, pilot 14/16).
+- **CPU image** (Step 3): Python 3.13.18, 4 vCPU, 32 GB RAM, **no nvcc**.
+- **T4×2 counts 1× wall time** against the quota (pilot 2: 2086 s run → 2104 s quota).
+- **Kernel outputs** mounted via `kernel_sources` appear under
+  `/kaggle/input/notebooks/<user>/<slug>/...` (GCS FUSE, ~240 MB/s sequential read).
+  Locate files with `glob("/kaggle/input/**/<name>", recursive=True)`.
+  - mmap/lazy reads from this mount are extremely slow (vLLM: ~727 s per 5 GB shard, pilot 2)
+    → **copy weights to `/tmp` first** (17.6 GB in 100–125 s).
+  - **Files lose their executable bit** (pilot 10) → ship binaries in a tar
+    (Step 4b) or copy + `chmod` (pilot 16 does this for the Step 3 CPU tools).
+  - `kernel_sources` mounts the **latest version's** output: a later failed version of the
+    upstream kernel would replace what downstream notebooks see. Do not re-run
+    `qc-03-prep-cpu` or `qc-04b-llamacpp-cuda` casually.
+- **Queue:** T4×2 sessions often stay QUEUED for minutes (attempts 1, 3, 5, 7, 8, 9, 11, 13, 15);
+  no pattern found. Rule: if still QUEUED after ~3 min, tell the owner; they cancel and ask for a
+  re-push. A re-push is a **new run folder** (runs are immutable).
+- **Status API rate limit (429 Too Many Requests)** since ~17:20 UTC on 2026-12-07, even at one
+  call per 3–10 min; `kernels list --mine` (different endpoint) still worked and shows
+  `lastRunTime`. The owner reports run state manually; `fetch` worked as soon as a run ended.
+  Poll at most every 3 min (owner's choice) and never in a tight loop.
+- Harmless noise in our venvs: `Error in sitecustomize … No module named 'wrapt'`.
+
+## 3. Our environments (uv 0.13.13, `python -m uv`)
+
+| venv | key packages | build time on Kaggle |
+|---|---|---|
+| `/tmp/venv-eval` | vLLM 0.34.0, torch 2.14.0+cu130, transformers 5.22.2, compressed-tensors 0.17.0, lm-eval 0.4.13, vllm-gguf-plugin 0.0.5 | 82–128 s |
+| `/tmp/venv-quant` | llmcompressor 0.15.0, torch 2.13.0+cu129, transformers 5.21.0, compressed-tensors 0.20.1 | 43–108 s |
+| `/tmp/venv-convert` | transformers 4.57.6, torch 2.11.0+cpu, huggingface-hub 0.36.2 (llama.cpp convert script) | 5–15 s |
+
+- vLLM 0.33+ PyPI wheels are CUDA 13.0 only; torch 2.14 has no cu129 wheels. Driver 580 → the
+  **cu130 variant is used and must stay the same for all models** (`pilot_gpu.EVAL_VARIANTS`).
+- vLLM and llm-compressor conflict (compressed-tensors 0.17 vs 0.20.1) → separate venvs.
+  **A checkpoint written with ct 0.20.1 loads fine in vLLM with ct 0.17** (pilot 16).
+- `pilot_gpu.VENV_OF_TASK` records which interpreter each task uses; the dry run checks that
+  the venv is built before the task (pilot 14 failed on exactly this).
+
+## 4. Engines — what works on T4
+
+### vLLM 0.34.0
+- **Original 8B, FP16, TP=2** (pilot 10): load 422 s (process start ≈110 s, weights 82 s,
+  `torch.compile` 58 s, profiling + CUDA graphs ≈120 s); 12,957 MiB per GPU; KV cache
+  45,056 tokens (3.44 GiB/GPU). Attention backend TRITON_ATTN (FA2 needs sm80); custom
+  all-reduce + PyNCCL. Chat without thinking correct.
+  - b1, 512 in / 128 out: prefill 1576 tok/s (TTFT 0.33 s), decode 25.7 tok/s (TPOT 39 ms), 5.5 J/token.
+  - b8: prefill 1608 tok/s, decode 152 tok/s total (19/request), 1.19 J/token.
+  - GPUs sit at the 70 W power cap (~67 W, 99 % util, 800–1170 MHz).
+  - lm-eval smoke: MMLU 57 q 82.5 % (332 s, mostly per-subject loading overhead), HellaSwag 50
+    acc_norm 0.68 (50 s), GSM8K 10: 10/10 (42 s).
+- **AWQ 3B (compressed-tensors, pack-quantized)** (pilot 16): loads in 178 s on 1 GPU,
+  **`MarlinLinearKernel`** (sm75 Marlin works), answers correct. b1: prefill 2000 tok/s,
+  decode 69.8 tok/s, 1.26 J/token; b8: decode 328 tok/s total, 0.38 J/token.
+- **GGUF via `vllm-gguf-plugin` 0.0.5: NOT usable** (pilot 16). Loads in 349 s with 245
+  warnings "Attempted to load weight … with dtype … into parameter with dtype float16";
+  output degenerates (pens prompt → "A shop sells pens." repeated); prefill 188 tok/s
+  (llama.cpp: 2469). The same GGUF is fine in llama.cpp → plugin problem. Decision D22.
+
+### HF transformers (venv-quant), FP16 over 2 GPUs (`device_map`)
+- Pilot 10, 8B, 4 windows × 2048: load 55 s; 3.56 s/window (576 tok/s) → full WikiText-2
+  (141 windows) ≈ 8.5 min; VRAM 10.5 + 9.8 GiB. 0 non-finite logits.
+- **Max activation 12,272** (MLP output, last layer) vs FP16 max 65,504; residual stream
+  ≈10,640 from layer 5 on ("massive activations"). FP16 is enough, margin ~5×.
+- PPL on those 4 windows = **27.2 — looks high, unexplained** (see §8).
+- Writing FP16 logits: 411 MB/window, 468 MB/s write, 1085 MB/s read → full reference
+  ≈ 57.9 GB, feasible on `/tmp`.
+
+### llama.cpp (tag v1.1.1, commit 1579b02), CUDA sm_75 build from Step 4b
+- Binaries: `cache/llama.cpp-cuda.tar.gz` in the output of kernel `jint3x/qc-04b-llamacpp-cuda`
+  version 1 (490.6 MB, sha256 `c1ba71926ad39ef6b649aac71bdec3cd2f5c677e23399b9236486b5c74fc1411`).
+  ggml linked statically (~100 MB per program), libcudart/libcublas 13 dynamically.
+  `--list-devices` shows both T4 (VMM: no). Pilot extracts to `/tmp/llama-cuda/bin`.
+- CPU tools (Step 3 cache, `cache/llama.cpp/cpu/bin`) work after copy + chmod.
+- **3B results (pilot 16)**, `llama-bench -p 512 -n 128 -r 3`:
+
+  | model | GPUs | prefill 512 tok/s | decode 128 tok/s |
+  |---|---|---|---|
+  | Q4_K_M | 1 | 2469 | 77.8 |
+  | F16 | 1 | 2806 | 35.3 |
+  | Q4_K_M | 2 (layer split) | 2387 | 86.5 |
+  | F16 | 2 (layer split) | 3076 | 37.2 |
+
+- **`llama-perplexity` KLD works** (`--kl-divergence-base FILE` on F16, then
+  `--kl-divergence-base FILE --kl-divergence` on Q4_K_M). 3B, `-c 2048 --chunks 4`:
+  PPL 17.52 → 18.03 (ratio 1.029 ± 0.011), mean KLD 0.149, median 0.073, p99 1.23,
+  same top token 81.0 %, RMS Δp 9.3 %. Each run ~10 s.
+  - The base file was 821 MB for 4 chunks = 4 × 1024 scored tokens × 100,352 × 2 bytes →
+    **llama-perplexity scores only the second half of each window** (default), stores uint16
+    log-probs. Full WikiText-2 (141 chunks) ≈ 29 GB. Its PPL is therefore **not** directly
+    comparable to our D16 definition (all tokens but the first); BOS handling of llama.cpp for
+    this GGUF is also unchecked (§8).
+
+## 5. Quantization tools
+
+### AWQ (llm-compressor 0.15.0)
+- Recipe: `[AWQModifier(duo_scaling=True), QuantizationModifier(ignore=["lm_head"],
+  scheme="W4A16_ASYM", targets=["Linear"])]`, `oneshot(..., pipeline="independent")`;
+  `GraniteForCausalLM` is in the default AWQ mapping registry. Code: `src/quantlab/probes/awq_probe.py`.
+- **FP16 overflow fix is required** (D21, `quantlab.awq_patches.apply()`): without it the last
+  layer fails with "No finite loss" (pilot 2, reproduced by `tests/test_awq_patch_cpu.py`).
+  With it: 2400 loss evaluations, 0 non-finite, max reference activation 12,392 (pilots 10, 16).
+- 3B, 32 × 512 = 13,034 calibration tokens: oneshot 301–322 s, VRAM peak 1.3 GiB,
+  CPU RAM peak 9.4–14.8 GiB, save 9 s, 2.67 GB checkpoint.
+- **8B estimate** with the agreed 256 × 1024 (161,606 tokens):
+  $t \approx 322\,\text{s} \times \tfrac{8.8}{3.4} \times \tfrac{161{,}606}{13{,}034} \approx 2.8\,\text{h}$
+  (rough, linear scaling; owner decision pending). The model is loaded on CPU and layers are
+  onloaded to cuda:0; consider `sequential_offload_device="cuda:1"`. CPU RAM is 32 GB and the
+  BF16 8B is 17.6 GB → watch RAM.
+
+### GGUF (llama.cpp)
+- `convert_hf_to_gguf.py` needs the **full llama.cpp checkout** (it imports `conversion/`,
+  missing from the Step 3 cache) → `clone_llama_src` (depth 1 at the pinned tag, ~5–10 s),
+  run with `PYTHONPATH=<src>/gguf-py` and `/tmp/venv-convert`.
+- 3B: convert to F16 65–150 s (7.32 GB); `llama-quantize … Q4_K_M 4` 185 s on 4 CPU threads
+  (2.24 GB = 30.6 % of F16). For the 8B expect ≈2.5× (F16 ≈ 17.6 GB, Q4_K_M ≈ 5 GB).
+
+## 6. Building llama.cpp with CUDA without a GPU (Step 4b recipe)
+
+- Building inside a GPU session is too slow (52 % after 33 min, pilot 10) → free CPU session.
+- CUDA 13.0 toolkit from PyPI into a venv (`prep.llama_cpp.cuda_cpu_build.toolkit_pip`):
+  nvcc/runtime/cublas/cccl/crt/nvvm 13.0.x **plus `nvidia-nvml-dev==13.0.87`** (ggml-cuda
+  includes `nvml.h`; found by a local test build).
+- Layout fixes: symlinks `targets/x86_64-linux → .`, `lib64 → lib`, `lib*.so → lib*.so.13`
+  (nvcc.profile and CMake expect the standard layout).
+- CMake: `-DGGML_CUDA_NO_VMM=ON` (no driver lib needed), `-DCMAKE_CUDA_ARCHITECTURES=75`,
+  `-DCMAKE_CUDA_COMPILER=<root>/bin/nvcc -DCUDAToolkit_ROOT=<root>`.
+- Time: 1952 s on Kaggle CPU (4 cores); 15 min in the agent container (4 cores).
+- Code: `src/quantlab/steps/build_llamacpp_cuda.py`, run `runs/2026-12-07_04b_llamacpp_cuda_1`.
+
+## 7. Working rules that proved necessary (all implemented)
+
+- **Fail fast** (`Runner(fail_fast=True)`; `run_logged` watchdog with fatal patterns,
+  milestones and hard timeout; kills the whole process group; `free_gpus()` afterwards).
+  vLLM workers survive a plain `subprocess.run(timeout=)` and hold VRAM (pilot 2).
+- **Preflight before every push** (`kaggle_run.py prepare`): pyflakes + `tools/dryrun_<name>.py`.
+  Every new orchestrator needs a dry run; it caught/would have caught pilots 4 and 14.
+- **Skip what is confirmed** (`CONFIRMED` dict, state "confirmed"), but always run tasks
+  that create inputs for later tasks.
+- Probes print `QL_STAGE loaded` / `QL_STAGE speed_done`, `QL_FATAL` on internal errors.
+- Fetch only small outputs: `fetch <run> --pattern '^(small/|<slug>\.log)'`.
+- Chain `git commit` after validation with `&&`. Commit run folders immediately after push
+  and after fetch.
+
+## 8. Open questions to settle in Steps 5–6
+
+1. **PPL 27.2 (8B, HF, 4 windows)** seems high. Check: full 141 windows; per-window values;
+   compare with llama.cpp on the F16 GGUF with matching scoring.
+2. **Tokenization identity**: `llama-tokenize` on the GGUF vs the HF tokenizer on the WikiText
+   text and on chat prompts; whether llama.cpp adds BOS for this GGUF (`add_bos_token`
+   metadata). Free check on CPU; required before comparing engines (D16: no BOS).
+3. **Can HF transformers load the Granite Q4_K_M GGUF dequantized** (`gguf_file=`)? If yes,
+   PPL/KLD for all three in one engine; if not, llama.cpp numbers for Q4_K_M (D22).
+4. **llama-server + lm-eval** (`gguf` / `local-completions` model type) for MMLU/HellaSwag
+   log-likelihoods and GSM8K generation: not yet tested → smoke test at the end of Step 5.
+5. Does the 8B Q4_K_M (≈5 GB) and the 8B AWQ (≈5.5 GB) run on **one** T4? Expected yes.
+6. MMLU per-subject overhead in lm-eval (332 s for 57 questions): pre-cache HF datasets or
+   group subjects to cut time.
+7. vLLM `torch.compile` cache could be saved to the kernel output and reused across sessions.
+8. AWQ 8B time and RAM (estimate above).
+
+## 9. Tool API notes (from sources, used by the pilot code)
+
+- **lm-eval 0.4.13**: `lm_eval.models.vllm_causallms.VLLM(pretrained=..., dtype="half",
+  tensor_parallel_size=2, enable_thinking=False, ...)` (engine is `lm.model`, a `vllm.LLM`);
+  `lm_eval.simple_evaluate(model=<LM instance>, tasks=[...], num_fewshot=..., samples={task: [idx]},
+  apply_chat_template=..., fewshot_as_multiturn=..., gen_kwargs=..., log_samples=True)` — load
+  the model once, call per task group; `samples` and `limit` are mutually exclusive.
+  Tasks: `mmlu_<subject>` (cais/mmlu test, 5-shot from dev, first_n), `hellaswag`
+  (Rowan/hellaswag validation), `gsm8k_cot` (openai/gsm8k main test, 8-shot,
+  until `["Q:", "</s>", "<|im_end|>"]`). Our manifest indices (`data/manifests/lm_eval_samples.json`)
+  match these. Code: `src/quantlab/probes/vllm_probe.py`.
+- **llm-compressor 0.15.0** pins: torch >=2.10,<=2.14.1; transformers >=5.15,<=5.21;
+  compressed-tensors 0.20.1; datasets >=4.8.4; accelerate >=1.15. Imports:
+  `from llmcompressor.modifiers.transform.awq import AWQModifier`,
+  `from llmcompressor.modifiers.quantization import QuantizationModifier`.
+- **vLLM 0.34.0** supports cc ≥ 7.5; Marlin built for sm75 (`MARLIN_SM75_ARCHS`). Pins:
+  torch 2.14.0, transformers >=5.16.1,<5.23, compressed-tensors 0.17.0, flashinfer-python 0.7.3.
+  vLLM 0.32.0 has a `+cu129` wheel on GitHub releases (fallback for drivers < 580).
+  docs.vllm.ai is blocked from the agent container → read docs from the GitHub tag.
+- **Stand-in model** for cheap tests: `ibm-granite/granite-4.2-3b` rev
+  `4e9c275e232f10211ec88644d106a1f6a1b60e06` (same architecture: 40 layers, hidden 2560,
+  MLP 8192, vocab 100352, untied).
+- `convert_hf_to_gguf.py` requirements: transformers 4.57.6, torch (CPU), numpy,
+  sentencepiece, protobuf<5, gguf (from `gguf-py`).
+- Older full notes (pre-pilot research, pilot design) are in git history of AGENTS.md §10
+  (commit `67e8fc1`).
