@@ -196,13 +196,19 @@ def clone_llama_src(ctx: Ctx) -> dict:
 
 
 def find_libcuda() -> str | None:
-    """FindCUDAToolkit did not find CUDA::cuda_driver in the Kaggle image (attempt 2)."""
-    cands = sorted(glob.glob("/usr/local/cuda*/lib64/stubs/libcuda.so")) + sorted(
-        glob.glob("/usr/local/cuda*/targets/x86_64-linux/lib/stubs/libcuda.so"))
+    """FindCUDAToolkit does not find CUDA::cuda_driver in the Kaggle image. The driver library
+    is mounted in /usr/local/nvidia/lib64 (on LD_LIBRARY_PATH, not in the ldconfig cache)."""
+    dirs = [d for d in os.environ.get("LD_LIBRARY_PATH", "").split(":") if d]
+    dirs += ["/usr/local/nvidia/lib64", "/usr/lib/x86_64-linux-gnu", "/usr/lib64"]
+    dirs += sorted(glob.glob("/usr/local/cuda*/lib64/stubs")) + sorted(
+        glob.glob("/usr/local/cuda*/targets/x86_64-linux/lib/stubs"))
+    for d in dirs:
+        for name in ("libcuda.so", "libcuda.so.1"):
+            if os.path.exists(os.path.join(d, name)):
+                return os.path.join(d, name)
     ld = sh("ldconfig -p | grep -E 'libcuda\\.so(\\.1)? ' || true", check=False)
-    cands += [l.split("=>")[-1].strip() for l in ld.splitlines() if "=>" in l]
-    cands += sorted(glob.glob("/usr/lib/x86_64-linux-gnu/libcuda.so*")) + sorted(glob.glob("/usr/lib64/libcuda.so*"))
-    return next((c for c in cands if os.path.exists(c)), None)
+    hits = [l.split("=>")[-1].strip() for l in ld.splitlines() if "=>" in l]
+    return hits[0] if hits else None
 
 
 def copy_bf16_local(ctx: Ctx) -> dict:
@@ -239,8 +245,12 @@ def start_cuda_build(ctx: Ctx) -> dict:
     libcuda = find_libcuda()
     extra = [f"-DCMAKE_CUDA_COMPILER={nvcc}"] + ([f"-DCUDA_cuda_driver_LIBRARY={libcuda}"] if libcuda else [])
     flags = " ".join(lc["common_flags"] + lc["cuda_flags"] + extra)
-    script = (f"set -e; cd {LLAMA_SRC}; cmake -B build-cuda {flags}; "
-              f"cmake --build build-cuda --config Release -j 3 --target {' '.join(lc['targets'])}")
+    if not libcuda:
+        raise RuntimeError("libcuda not found (searched LD_LIBRARY_PATH, /usr/local/nvidia/lib64, ...)")
+    # configure synchronously (~30 s) so a CMake problem stops the run in the first minute;
+    # only the long compile runs in the background
+    run_logged(ctx, "llama_cpp_cuda_configure", f"cmake -B build-cuda {flags}", cwd=str(LLAMA_SRC))
+    script = f"set -e; cd {LLAMA_SRC}; cmake --build build-cuda --config Release -j 3 --target {' '.join(lc['targets'])}"
     ctx.logs.mkdir(parents=True, exist_ok=True)
     fh = open(ctx.logs / "llama_cpp_cuda_build.log", "w")
     ctx.build_proc = subprocess.Popen(["bash", "-c", script], stdout=fh, stderr=subprocess.STDOUT,

@@ -1,0 +1,174 @@
+{
+  "step": "04_pilot_gpu",
+  "started_utc": "2026-12-07T16:11:58+00:00",
+  "fail_fast": true,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-07T16:11:58+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "7078dfce37064abb8945811c999f033947049a9d",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-07T16:12:06+00:00",
+      "seconds": 7.9
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-07T16:12:06+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "llama_src": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src",
+        "llama_cpu_bin": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/cpu/bin",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-07T16:12:07+00:00",
+      "seconds": 1.2
+    },
+    "clone_llama_src": {
+      "start_utc": "2026-12-07T16:12:07+00:00",
+      "state": "ok",
+      "result": {
+        "commit": "1579b02545274244eb159d204218d8dfab37baf0"
+      },
+      "end_utc": "2026-12-07T16:12:13+00:00",
+      "seconds": 5.1
+    },
+    "cuda_build_start": {
+      "start_utc": "2026-12-07T16:12:13+00:00",
+      "state": "ok",
+      "result": {
+        "nvcc": "/usr/local/cuda/bin/nvcc",
+        "nvcc_version": "Build cuda_13.0.r13.0/compiler.36424714_0",
+        "libcuda": null,
+        "flags": "-DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc"
+      },
+      "end_utc": "2026-12-07T16:12:13+00:00",
+      "seconds": 0.0
+    },
+    "install_uv": {
+      "start_utc": "2026-12-07T16:12:13+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 5.0
+      },
+      "end_utc": "2026-12-07T16:12:18+00:00",
+      "seconds": 5.1
+    },
+    "eval_variant": {
+      "start_utc": "2026-12-07T16:12:18+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "chosen": "cu130",
+        "min_driver": 580,
+        "torch_backend": "cu130",
+        "pkgs": [
+          "vllm==0.34.0",
+          "vllm-gguf-plugin==0.0.5",
+          "lm-eval==0.4.13",
+          "pyyaml"
+        ]
+      },
+      "end_utc": "2026-12-07T16:12:18+00:00",
+      "seconds": 0.0
+    },
+    "venv_eval": {
+      "start_utc": "2026-12-07T16:12:18+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 5.0,
+        "install_s": 75.0,
+        "torch_check": "2.14.0+cu130 13.0 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 234
+      },
+      "end_utc": "2026-12-07T16:13:42+00:00",
+      "seconds": 84.4
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-07T16:13:42+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 5.0,
+        "install_s": 55.0,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78
+      },
+      "end_utc": "2026-12-07T16:14:51+00:00",
+      "seconds": 68.8
+    },
+    "venv_convert": {
+      "start_utc": "2026-12-07T16:14:51+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 5.0,
+        "install_s": 5.0
+      },
+      "end_utc": "2026-12-07T16:15:01+00:00",
+      "seconds": 10.3
+    },
+    "mount_read_speed": {
+      "state": "confirmed",
+      "reason": "skipped, already confirmed: runs/2026-12-07_04_pilot_gpu_2: 5.34 GB in 21.2 s = 240 MB/s"
+    },
+    "download_small_model": {
+      "start_utc": "2026-12-07T16:15:01+00:00",
+      "state": "ok",
+      "result": {
+        "bytes": 7329314515,
+        "s": 31.8,
+        "mb_per_s": 219.8
+      },
+      "end_utc": "2026-12-07T16:15:34+00:00",
+      "seconds": 32.5
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-07T16:15:34+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2672.4,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 100.1,
+        "mb_per_s": 167.6,
+        "tmp_free_gb_after": 2654.8
+      },
+      "end_utc": "2026-12-07T16:17:14+00:00",
+      "seconds": 100.1
+    },
+    "vllm_bf16": {
+      "start_utc": "2026-12-07T16:17:14+00:00",
+      "state": "failed",
+      "error": "RuntimeError('llama.cpp CUDA build failed (exit 1); see logs/llama_cpp_cuda_build.log')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 85, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 335, in probe\n    check_build(ctx)\n    ~~~~~~~~~~~^^^^^\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 343, in check_build\n    raise RuntimeError(\"llama.cpp CUDA build failed (exit %s); see logs/llama_cpp_cuda_build.log\"\n                       % ctx.build_proc.returncode)\nRuntimeError: llama.cpp CUDA build failed (exit 1); see logs/llama_cpp_cuda_build.log\n",
+      "end_utc": "2026-12-07T16:17:14+00:00",
+      "seconds": 0.0
+    }
+  },
+  "overall": "failed",
+  "failed_task": "vllm_bf16",
+  "finished_utc": "2026-12-07T16:17:14+00:00",
+  "elapsed_s": 316
+}

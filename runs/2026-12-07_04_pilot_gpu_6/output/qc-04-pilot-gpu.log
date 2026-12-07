@@ -1,0 +1,108 @@
+[{"stream_name":"stdout","time":0.753869749,"data":"$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo \u0026\u0026 git -C /tmp/repo checkout -q 7078dfce37064abb8945811c999f033947049a9d\n"}
+,{"stream_name":"stdout","time":1.965161785,"data":"2026-12-07T16:11:58 INFO === task environment: start\n"}
+,{"stream_name":"stdout","time":1.965704384,"data":"2026-12-07T16:11:58 INFO $ /usr/bin/python3 -m pip freeze\n"}
+,{"stream_name":"stdout","time":4.253721786,"data":"2026-12-07T16:12:01 INFO   [exit 0, 2.3s]\n"}
+,{"stream_name":"stdout","time":4.253978584,"data":"2026-12-07T16:12:01 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv\n"}
+,{"stream_name":"stdout","time":4.676416704,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.4s]\n"}
+,{"stream_name":"stdout","time":4.676766468,"data":"2026-12-07T16:12:01 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc\n"}
+,{"stream_name":"stdout","time":4.690804946,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4.691003719,"data":"2026-12-07T16:12:01 INFO $ lscpu\n"}
+,{"stream_name":"stdout","time":4.698438632,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4.698635964,"data":"2026-12-07T16:12:01 INFO $ free -m\n"}
+,{"stream_name":"stdout","time":4.714036285,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4.71427109,"data":"2026-12-07T16:12:01 INFO $ df -h\n"}
+,{"stream_name":"stdout","time":4.7187081509999995,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4.718969801,"data":"2026-12-07T16:12:01 INFO $ cat /etc/os-release; uname -a\n"}
+,{"stream_name":"stdout","time":4.725187693,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4.726720336,"data":"2026-12-07T16:12:01 INFO $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":4.730639501,"data":"2026-12-07T16:12:01 INFO   7078dfce37064abb8945811c999f033947049a9d\n"}
+,{"stream_name":"stdout","time":4.731045931,"data":"2026-12-07T16:12:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":9.841691343,"data":"2026-12-07T16:12:06 INFO === task environment: ok (7.9s)\n"}
+,{"stream_name":"stdout","time":9.841848861,"data":"2026-12-07T16:12:06 INFO === task locate_cache: start\n"}
+,{"stream_name":"stdout","time":11.058495492,"data":"2026-12-07T16:12:07 INFO === task locate_cache: ok (1.2s)\n"}
+,{"stream_name":"stdout","time":11.058522897,"data":"2026-12-07T16:12:07 INFO === task clone_llama_src: start\n"}
+,{"stream_name":"stdout","time":16.060461719,"data":"2026-12-07T16:12:12 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":16.097294368,"data":"2026-12-07T16:12:12 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":16.097385553,"data":"2026-12-07T16:12:12 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":16.130664783,"data":"2026-12-07T16:12:13 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":16.130785095,"data":"2026-12-07T16:12:13 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":16.133890421,"data":"2026-12-07T16:12:13 INFO   1579b02545274244eb159d204218d8dfab37baf0\n"}
+,{"stream_name":"stdout","time":16.133937899,"data":"2026-12-07T16:12:13 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":16.134499513,"data":"2026-12-07T16:12:13 INFO === task clone_llama_src: ok (5.1s)\n"}
+,{"stream_name":"stdout","time":16.134603304,"data":"2026-12-07T16:12:13 INFO === task cuda_build_start: start\n"}
+,{"stream_name":"stdout","time":16.140174408,"data":"2026-12-07T16:12:13 INFO $ ldconfig -p | grep -E 'libcuda\\.so(\\.1)? ' || true\n"}
+,{"stream_name":"stdout","time":16.154257401,"data":"2026-12-07T16:12:13 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":16.158626813,"data":"2026-12-07T16:12:13 INFO $ /usr/local/cuda/bin/nvcc --version\n"}
+,{"stream_name":"stdout","time":16.162610617,"data":"2026-12-07T16:12:13 INFO   nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":16.162698709,"data":"2026-12-07T16:12:13 INFO   Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":16.162847532,"data":"2026-12-07T16:12:13 INFO   Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":16.162927956,"data":"2026-12-07T16:12:13 INFO   Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":16.163116046,"data":"2026-12-07T16:12:13 INFO   Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":16.163198269,"data":"2026-12-07T16:12:13 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":16.16390269,"data":"2026-12-07T16:12:13 INFO === task cuda_build_start: ok (0.0s)\n"}
+,{"stream_name":"stdout","time":16.163989599,"data":"2026-12-07T16:12:13 INFO === task install_uv: start\n"}
+,{"stream_name":"stdout","time":21.165983352,"data":"2026-12-07T16:12:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":21.20335669,"data":"2026-12-07T16:12:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":21.203398341,"data":"2026-12-07T16:12:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":21.238198162,"data":"2026-12-07T16:12:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":21.238966816,"data":"2026-12-07T16:12:18 INFO === task install_uv: ok (5.1s)\n"}
+,{"stream_name":"stdout","time":21.239409669,"data":"2026-12-07T16:12:18 INFO === task eval_variant: start\n"}
+,{"stream_name":"stdout","time":21.239437284,"data":"2026-12-07T16:12:18 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":21.272704938,"data":"2026-12-07T16:12:18 INFO   580.178.04\n"}
+,{"stream_name":"stdout","time":21.272736875,"data":"2026-12-07T16:12:18 INFO   580.178.04\n"}
+,{"stream_name":"stdout","time":21.272832656,"data":"2026-12-07T16:12:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":21.273539719,"data":"2026-12-07T16:12:18 INFO === task eval_variant: ok (0.0s)\n"}
+,{"stream_name":"stdout","time":21.273598564,"data":"2026-12-07T16:12:18 INFO === task venv_eval: start\n"}
+,{"stream_name":"stdout","time":26.275727207,"data":"2026-12-07T16:12:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":26.313746904,"data":"2026-12-07T16:12:23 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":26.314036299,"data":"2026-12-07T16:12:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":26.348957283,"data":"2026-12-07T16:12:23 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":101.356436343,"data":"2026-12-07T16:13:38 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":101.395224596,"data":"2026-12-07T16:13:38 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":101.395408164,"data":"2026-12-07T16:13:38 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":101.432040614,"data":"2026-12-07T16:13:38 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":105.672214437,"data":"2026-12-07T16:13:42 INFO === task venv_eval: ok (84.4s)\n"}
+,{"stream_name":"stdout","time":105.672241077,"data":"2026-12-07T16:13:42 INFO === task venv_quant: start\n"}
+,{"stream_name":"stdout","time":110.673857993,"data":"2026-12-07T16:13:47 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":110.713592717,"data":"2026-12-07T16:13:47 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":110.713617356,"data":"2026-12-07T16:13:47 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":110.751988168,"data":"2026-12-07T16:13:47 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":165.758104656,"data":"2026-12-07T16:14:42 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":166.145660334,"data":"2026-12-07T16:14:43 INFO   [exit 0, 0.4s]\n"}
+,{"stream_name":"stdout","time":166.145772118,"data":"2026-12-07T16:14:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":166.182279839,"data":"2026-12-07T16:14:43 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":174.493382101,"data":"2026-12-07T16:14:51 INFO === task venv_quant: ok (68.8s)\n"}
+,{"stream_name":"stdout","time":174.493415259,"data":"2026-12-07T16:14:51 INFO === task venv_convert: start\n"}
+,{"stream_name":"stdout","time":179.495461862,"data":"2026-12-07T16:14:56 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":179.534621353,"data":"2026-12-07T16:14:56 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":179.534684273,"data":"2026-12-07T16:14:56 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":179.570407486,"data":"2026-12-07T16:14:56 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":184.571716976,"data":"2026-12-07T16:15:01 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":184.614601459,"data":"2026-12-07T16:15:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":184.61468401,"data":"2026-12-07T16:15:01 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":184.650746034,"data":"2026-12-07T16:15:01 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":184.762386672,"data":"2026-12-07T16:15:01 INFO === task venv_convert: ok (10.3s)\n"}
+,{"stream_name":"stdout","time":184.762920831,"data":"2026-12-07T16:15:01 INFO === task mount_read_speed: skipped (confirmed earlier)\n"}
+,{"stream_name":"stdout","time":184.763501514,"data":"2026-12-07T16:15:01 INFO === task download_small_model: start\n"}
+,{"stream_name":"stdout","time":217.287611147,"data":"2026-12-07T16:15:34 INFO === task download_small_model: ok (32.5s)\n"}
+,{"stream_name":"stdout","time":217.288477129,"data":"2026-12-07T16:15:34 INFO === task copy_bf16_local: start\n"}
+,{"stream_name":"stdout","time":317.308215641,"data":"2026-12-07T16:17:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":317.355150265,"data":"2026-12-07T16:17:14 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":317.355174878,"data":"2026-12-07T16:17:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":317.390774018,"data":"2026-12-07T16:17:14 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":317.391608498,"data":"2026-12-07T16:17:14 INFO === task copy_bf16_local: ok (100.1s)\n"}
+,{"stream_name":"stdout","time":317.391625082,"data":"2026-12-07T16:17:14 INFO === task vllm_bf16: start\n"}
+,{"stream_name":"stdout","time":317.393030954,"data":"2026-12-07T16:17:14 ERROR === task vllm_bf16 FAILED: RuntimeError('llama.cpp CUDA build failed (exit 1); see logs/llama_cpp_cuda_build.log')\n"}
+,{"stream_name":"stdout","time":317.393602386,"data":"2026-12-07T16:17:14 ERROR === run aborted after failed task vllm_bf16 (fail-fast)\n"}
+,{"stream_name":"stdout","time":317.394125652,"data":"2026-12-07T16:17:14 INFO === task vllm_bf16: failed (0.0s)\n"}
+,{"stream_name":"stdout","time":317.394343642,"data":"2026-12-07T16:17:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":317.429459981,"data":"2026-12-07T16:17:14 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":317.429478102,"data":"2026-12-07T16:17:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":317.464495546,"data":"2026-12-07T16:17:14 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stderr","time":323.43109946,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":323.431130834,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":323.66390724,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":323.66393472,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":324.631081712,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":325.516884086,"data":"[NbConvertApp] Writing 275582 bytes to __results__.html\n"}
+]
