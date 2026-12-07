@@ -1,0 +1,62 @@
+2026-12-07T18:26:26 INFO === task environment: start
+2026-12-07T18:26:26 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-07T18:26:29 INFO   [exit 0, 3.3s]
+2026-12-07T18:26:29 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-07T18:26:30 INFO   [exit 0, 0.4s]
+2026-12-07T18:26:30 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:30 INFO $ lscpu
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:30 INFO $ free -m
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:30 INFO $ df -h
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:30 INFO $ cat /etc/os-release; uname -a
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:30 INFO $ git rev-parse HEAD
+2026-12-07T18:26:30 INFO   4be50c51a5e16735e0d0840dbfb1f41889c69e77
+2026-12-07T18:26:30 INFO   [exit 0, 0.0s]
+2026-12-07T18:26:36 INFO === task environment: ok (10.4s)
+2026-12-07T18:26:36 INFO === task locate_cache: start
+2026-12-07T18:26:39 INFO === task locate_cache: ok (2.3s)
+2026-12-07T18:26:39 INFO === task llama_bins: start
+2026-12-07T18:26:41 INFO $ rm -rf /tmp/llama-cuda && mkdir -p /tmp/llama-cuda && tar -xzf '/kaggle/input/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz' -C /tmp/llama-cuda
+2026-12-07T18:26:49 INFO   [exit 0, 7.7s]
+2026-12-07T18:26:53 INFO === task llama_bins: ok (14.8s)
+2026-12-07T18:26:53 INFO === task clone_llama_src: start
+2026-12-07T18:27:03 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:04 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:04 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:04 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD
+2026-12-07T18:27:04 INFO   1579b02545274244eb159d204218d8dfab37baf0
+2026-12-07T18:27:04 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:04 INFO === task clone_llama_src: ok (10.1s)
+2026-12-07T18:27:04 INFO === task install_uv: start
+2026-12-07T18:27:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:14 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:14 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:14 INFO === task install_uv: ok (10.1s)
+2026-12-07T18:27:14 INFO === task venv_convert: start
+2026-12-07T18:27:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:19 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:19 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:24 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:24 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:24 INFO === task venv_convert: ok (10.3s)
+2026-12-07T18:27:24 INFO === task mount_read_speed: skipped (confirmed earlier)
+2026-12-07T18:27:24 INFO === task copy_bf16_local: skipped (confirmed earlier)
+2026-12-07T18:27:24 INFO === task vllm_bf16: skipped (confirmed earlier)
+2026-12-07T18:27:24 INFO === task hf_ppl_bf16: skipped (confirmed earlier)
+2026-12-07T18:27:24 INFO === task download_small_model: start
+2026-12-07T18:27:24 ERROR === task download_small_model FAILED: FileNotFoundError(2, 'No such file or directory')
+2026-12-07T18:27:24 ERROR === run aborted after failed task download_small_model (fail-fast)
+2026-12-07T18:27:24 INFO === task download_small_model: failed (0.0s)
+2026-12-07T18:27:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:24 INFO   [exit 0, 0.0s]
+2026-12-07T18:27:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:27:24 INFO   [exit 0, 0.0s]

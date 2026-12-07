@@ -25,5 +25,27 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 3600,
   "push_output": "Kernel version 15 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
-  "kernel_version": 15
+  "kernel_version": 15,
+  "fetch_output_tail": "/output/small/pilot_versions.json\nDownloading status.json to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_14/output/small\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_14/output/small/status.json\nKernel log downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_14/output/qc-04-pilot-gpu.log \n\n  0%|          | 0.00/24.9k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 24.9k/24.9k [00:00<00:00, 72.0MB/s]\n\n  0%|          | 0.00/721 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 721/721 [00:00<00:00, 4.01MB/s]\n\n  0%|          | 0.00/3.16k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.16k/3.16k [00:00<00:00, 2.67MB/s]\n\n  0%|          | 0.00/3.14k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.14k/3.14k [00:00<00:00, 14.7MB/s]\n\n  0%|          | 0.00/207 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 207/207 [00:00<00:00, 1.42MB/s]\n\n  0%|          | 0.00/211 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 211/211 [00:00<00:00, 1.16MB/s]\n\n  0%|          | 0.00/2.13k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.13k/2.13k [00:00<00:00, 9.43MB/s]\n\n  0%|          | 0.00/495 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 495/495 [00:00<00:00, 3.48MB/s]\n\n  0%|          | 0.00/17.7k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 17.7k/17.7k [00:00<00:00, 1.10MB/s]\n\n  0%|          | 0.00/480 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 480/480 [00:00<00:00, 3.51MB/s]\n\n  0%|          | 0.00/10.8k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10.8k/10.8k [00:00<00:00, 41.6MB/s]\n\n  0%|          | 0.00/707 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 707/707 [00:00<00:00, 3.74MB/s]\n\n  0%|          | 0.00/49.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 49.0/49.0 [00:00<00:00, 303kB/s]\n\n  0%|          | 0.00/3.95k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.95k/3.95k [00:00<00:00, 20.5MB/s]\n\n  0%|          | 0.00/1.40k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.40k/1.40k [00:00<00:00, 7.41MB/s]\n\n  0%|          | 0.00/836 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 836/836 [00:00<00:00, 3.36MB/s]\n\n  0%|          | 0.00/8.14k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8.14k/8.14k [00:00<00:00, 36.8MB/s]\n",
+  "quota_after": {
+    "queried_utc": "2026-12-07T18:29:43+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "4601.277.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "fetched_utc": "2026-12-07T18:29:43+00:00",
+  "outcome": "failed",
+  "gpu_quota_used_s": 71.4,
+  "note": "Failed after 58 s at download_small_model: FileNotFoundError, /tmp/venv-quant not built yet (task order changed for attempt 11, download still used venv-quant). llama_bins ok: CUDA tools from Step 4b see both T4s, libcudart/cublas 13 found in /usr/local/cuda/lib64. Fix: download via venv-convert; dry run now checks venv order (VENV_OF_TASK)."
 }

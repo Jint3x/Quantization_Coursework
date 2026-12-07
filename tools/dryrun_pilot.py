@@ -74,6 +74,13 @@ def main() -> int:
     print(json.dumps(states, indent=1))
     print("probe calls:", CALLS.count("probe"), "| overall:", status.get("overall"))
     bad = {k: v for k, v in states.items() if v not in ("ok", "confirmed")}
+    # a task must not run before the venv whose interpreter it uses (attempt 14 failed on this)
+    builder = {"/tmp/venv-convert/bin/python": "venv_convert", "/tmp/venv-quant/bin/python": "venv_quant",
+               "/tmp/venv-eval/bin/python": "venv_eval"}
+    order = list(states)
+    for task, py in pg.VENV_OF_TASK.items():
+        if task in order and order.index(builder[py]) > order.index(task):
+            bad[task] = f"runs before {builder[py]}"
     if bad or status.get("overall") != "ok":
         print("DRY RUN FAILED:", bad, status.get("failed_task"))
         return 1

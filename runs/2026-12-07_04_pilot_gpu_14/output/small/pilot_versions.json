@@ -1,0 +1,36 @@
+{
+  "versions": {
+    "uv": "0.13.13",
+    "eval_variants": {
+      "cu130": {
+        "min_driver": 580,
+        "torch_backend": "cu130",
+        "pkgs": [
+          "vllm==0.34.0",
+          "vllm-gguf-plugin==0.0.5",
+          "lm-eval==0.4.13",
+          "pyyaml"
+        ]
+      },
+      "cu129": {
+        "min_driver": 525,
+        "torch_backend": "cu129",
+        "pkgs": [
+          "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.32.0/vllm-0.32.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+          "vllm-gguf-plugin==0.0.5",
+          "lm-eval==0.4.13",
+          "pyyaml"
+        ]
+      }
+    },
+    "quant": [
+      "llmcompressor==0.15.0",
+      "pyyaml"
+    ]
+  },
+  "torch_backend": "cu129",
+  "small_model": [
+    "ibm-granite/granite-4.2-3b",
+    "4e9c275e232f10211ec88644d106a1f6a1b60e06"
+  ]
+}

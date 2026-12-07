@@ -1,0 +1,139 @@
+{
+  "step": "04_pilot_gpu",
+  "started_utc": "2026-12-07T18:26:26+00:00",
+  "fail_fast": true,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-07T18:26:26+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "4be50c51a5e16735e0d0840dbfb1f41889c69e77",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-07T18:26:36+00:00",
+      "seconds": 10.4
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-07T18:26:36+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "llama_src": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src",
+        "llama_cpu_bin": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/cpu/bin",
+        "llama_cuda_tar": "/kaggle/input/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-07T18:26:39+00:00",
+      "seconds": 2.3
+    },
+    "llama_bins": {
+      "start_utc": "2026-12-07T18:26:39+00:00",
+      "state": "ok",
+      "result": {
+        "cpu_tools": [
+          "llama-batched-bench",
+          "llama-bench",
+          "llama-cli",
+          "llama-gguf-split",
+          "llama-perplexity",
+          "llama-quantize",
+          "llama-server",
+          "llama-tokenize"
+        ],
+        "cuda_tools": [
+          "llama-batched-bench",
+          "llama-bench",
+          "llama-cli",
+          "llama-gguf-split",
+          "llama-perplexity",
+          "llama-quantize",
+          "llama-server",
+          "llama-tokenize"
+        ],
+        "ldd_llama_bench": "linux-vdso.so.1 (0x0000782698479000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x0000782692ca0000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x000078269278c000)\n\tlibgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000782692736000)\n\tlibcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x0000782692400000)\n\tlibcublas.so.13 => /usr/local/cuda/lib64/libcublas.so.13 (0x000078268ee00000)\n\tlibcublasLt.so.13 => /usr/local/cuda/lib64/libcublasLt.so.13 (0x0000782668e00000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000782668b82000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000078268ed17000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000782692706000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000078266896f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000078269847b000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007826926ff000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007826926fa000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007826926f5000)",
+        "cpu_quantize_help": "Q3_K_M  :  3.74G, +0.6569 ppl @ Llama-3-8B\n  13  or  Q3_K_L  :  4.03G, +0.5562 ppl @ Llama-3-8B\n  25  or  IQ4_NL  :  4.50 bpw non-linear quantization\n  30  or  IQ4_XS  :  4.25 bpw non-linear quantization\n  15  or  Q4_K    : alias for Q4_K_M\n  14  or  Q4_K_S  :  4.37G, +0.2689 ppl @ Llama-3-8B\n  15  or  Q4_K_M  :  4.58G, +0.1754 ppl @ Llama-3-8B\n  17  or  Q5_K    : alias for Q5_K_M\n  16  or  Q5_K_S  :  5.21G, +0.1049 ppl @ Llama-3-8B\n  17  or  Q5_K_M  :  5.33G, +0.0569 ppl @ Llama-3-8B\n  18  or  Q6_K    :  6.14G, +0.0217 ppl @ Llama-3-8B\n   7  or  Q8_0    :  7.96G, +0.0026 ppl @ Llama-3-8B\n   1  or  F16     : 14.00G, +0.0020 ppl @ Mistral-7B\n  32  or  BF16    : 14.00G, -0.0050 ppl @ Mistral-7B\n   0  or  F32     : 26.00G              @ 7B\n          COPY    : only copy tensors, no quantizing\n",
+        "cuda_devices": "Available devices:\n  CUDA0: Tesla T4 (14911 MiB, 14806 MiB free)\n  CUDA1: Tesla T4 (14911 MiB, 14806 MiB free)\nggml_cuda_init: found 2 CUDA devices (Total VRAM: 29823 MiB):\n  Device 0: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n  Device 1: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB\n"
+      },
+      "end_utc": "2026-12-07T18:26:53+00:00",
+      "seconds": 14.8
+    },
+    "clone_llama_src": {
+      "start_utc": "2026-12-07T18:26:53+00:00",
+      "state": "ok",
+      "result": {
+        "commit": "1579b02545274244eb159d204218d8dfab37baf0"
+      },
+      "end_utc": "2026-12-07T18:27:04+00:00",
+      "seconds": 10.1
+    },
+    "install_uv": {
+      "start_utc": "2026-12-07T18:27:04+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 10.0
+      },
+      "end_utc": "2026-12-07T18:27:14+00:00",
+      "seconds": 10.1
+    },
+    "venv_convert": {
+      "start_utc": "2026-12-07T18:27:14+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 5.0,
+        "install_s": 5.0
+      },
+      "end_utc": "2026-12-07T18:27:24+00:00",
+      "seconds": 10.3
+    },
+    "mount_read_speed": {
+      "state": "confirmed",
+      "reason": "skipped, already confirmed: runs/2026-12-07_04_pilot_gpu_2: 5.34 GB in 21.2 s = 240 MB/s"
+    },
+    "copy_bf16_local": {
+      "state": "confirmed",
+      "reason": "skipped, already confirmed: runs/2026-12-07_04_pilot_gpu_10: 17.6 GB to /tmp in 125 s (only needed by the 8B probes)"
+    },
+    "vllm_bf16": {
+      "state": "confirmed",
+      "reason": "skipped, already confirmed: runs/2026-12-07_04_pilot_gpu_10: vLLM 0.34.0 TP2 FP16 load, chat, speed, lm-eval smoke ok"
+    },
+    "hf_ppl_bf16": {
+      "state": "confirmed",
+      "reason": "skipped, already confirmed: runs/2026-12-07_04_pilot_gpu_10: HF FP16 2xT4, 4 windows finite, max |act| 12,272 < 65,504"
+    },
+    "download_small_model": {
+      "start_utc": "2026-12-07T18:27:24+00:00",
+      "state": "failed",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 85, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 324, in download_small_model\n    out = subprocess.run([\"/tmp/venv-quant/bin/python\", \"-c\", code], capture_output=True, text=True,\n                         env=ctx.envvars)\n  File \"/usr/lib/python3.13/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1040, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1877, in _execute_child\n    self._posix_spawn(args, executable, env, restore_signals, close_fds,\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      p2cread, p2cwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      c2pread, c2pwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      errread, errwrite)\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1821, in _posix_spawn\n    self.pid = os.posix_spawn(executable, args, env, **kwargs)\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/venv-quant/bin/python'\n",
+      "end_utc": "2026-12-07T18:27:24+00:00",
+      "seconds": 0.0
+    }
+  },
+  "overall": "failed",
+  "failed_task": "download_small_model",
+  "finished_utc": "2026-12-07T18:27:24+00:00",
+  "elapsed_s": 58
+}

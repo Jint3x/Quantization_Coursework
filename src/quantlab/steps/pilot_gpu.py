@@ -58,6 +58,14 @@ VERSIONS = {
 }
 TORCH_BACKEND = "cu129"  # quant venv
 UV = f"{sys.executable} -m uv"
+# Python interpreter each task runs with; tools/dryrun_pilot.py checks the venv task runs first.
+VENV_OF_TASK = {
+    "download_small_model": "/tmp/venv-convert/bin/python",
+    "gguf_small": "/tmp/venv-convert/bin/python",
+    "awq_3b": "/tmp/venv-quant/bin/python",
+    "vllm_awq3b": "/tmp/venv-eval/bin/python",
+    "vllm_gguf3b": "/tmp/venv-eval/bin/python",
+}
 SMALL_MODEL = ("ibm-granite/granite-4.2-3b", "4e9c275e232f10211ec88644d106a1f6a1b60e06")
 
 
@@ -321,7 +329,9 @@ def download_small_model(ctx: Ctx) -> dict:
             f"p=snapshot_download('{repo}',revision='{rev}',local_dir='/tmp/granite-4.2-3b',max_workers=8);"
             f"import os;b=sum(os.path.getsize(os.path.join(d,f)) for d,_,fs in os.walk(p) for f in fs);"
             f"print(json.dumps({{'bytes':b,'s':round(time.time()-t,1)}}))")
-    out = subprocess.run(["/tmp/venv-quant/bin/python", "-c", code], capture_output=True, text=True,
+    # venv-convert has huggingface_hub and is built before this task (attempt 14 used venv-quant,
+    # which the new task order builds later -> FileNotFoundError)
+    out = subprocess.run([VENV_OF_TASK["download_small_model"], "-c", code], capture_output=True, text=True,
                          env=ctx.envvars)
     if out.returncode:
         raise RuntimeError(out.stderr[-2000:])
