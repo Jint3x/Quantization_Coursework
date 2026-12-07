@@ -183,7 +183,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
-| 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | **next** — orchestrator not written yet; needs owner decision on AWQ calibration size |
+| 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | **next (2026-12-08)** — orchestrator not written yet; owner chose FULL AWQ calibration 256×1024 |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
 | 8 | Analysis/diagrams (later, with the owner) | pending |
@@ -247,9 +247,9 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
   reports run state. Re-push = new run folder; commit run folders after push and after fetch.
 - Step-by-step: describe the next step, wait for the owner's go-ahead.
 
-### Next steps (proposed to the owner 2026-12-07, not yet approved)
+### Next steps (proposed 2026-12-07; owner will continue on 2026-12-08 — still ask for go-ahead per step)
 1. **Step 5 — quantization session (T4×2):** venvs + copy BF16 to /tmp (~6 min); AWQ 8B with the
-   D21 patch on GPU (~2.8 h estimated for 256×1024; ~1.4 h for 128×1024 — **owner decides**);
+   D21 patch on GPU, **full calibration 256×1024 (owner decision 2026-12-07, ~2.8 h estimated)**;
    in parallel on CPU: convert 8B → F16 GGUF and Q4_K_M; CPU tokenization/BOS check llama.cpp vs HF;
    then smoke checks: AWQ 8B in vLLM (TP1 and TP2), Q4_K_M via llama-server + lm-eval (few items),
    F16 GGUF loads on 2 GPUs in llama.cpp. Save AWQ checkpoint + both GGUFs as kernel output
