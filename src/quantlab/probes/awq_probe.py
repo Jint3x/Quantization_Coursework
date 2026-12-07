@@ -60,6 +60,7 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=getattr(torch, a.dtype))
     tok = AutoTokenizer.from_pretrained(a.model)
     res["load_s"] = round(time.time() - t0, 1)
+    print("QL_STAGE loaded", res["load_s"], flush=True)
     recipe = [AWQModifier(duo_scaling=True),
               QuantizationModifier(ignore=["lm_head"], scheme="W4A16_ASYM", targets=["Linear"])]
     torch.cuda.reset_peak_memory_stats()

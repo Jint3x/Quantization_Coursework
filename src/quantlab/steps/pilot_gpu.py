@@ -79,29 +79,59 @@ def elapsed() -> float:
     return time.time() - T_START
 
 
-def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: str = "/tmp") -> dict:
-    """Run a command, stream output into logs/<name>.log, raise on failure."""
+# Log lines that mean a probe is already broken: stop it at once instead of waiting.
+FATAL_PATTERNS = ["torch.OutOfMemoryError", "CUDA out of memory", "EngineDeadError",
+                  "No finite loss", "Segmentation fault", "NCCL error", "QL_FATAL"]
+
+
+def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: str = "/tmp",
+               milestones: list[tuple[str, int]] | None = None) -> dict:
+    """Run a command, stream output into logs/<name>.log, raise on failure.
+
+    Early exit (fail-fast): the process group is killed as soon as
+      * the hard `timeout` (s) passes,
+      * a milestone marker (e.g. "QL_STAGE loaded") has not appeared in the log within its
+        deadline (s from start) - catches slow/hung loading like attempt 2,
+      * a line from FATAL_PATTERNS appears in the log."""
     ctx.logs.mkdir(parents=True, exist_ok=True)
+    logf = ctx.logs / f"{name}.log"
     t = time.time()
-    with open(ctx.logs / f"{name}.log", "a") as f:
+    with open(logf, "a") as f:
         f.write(f"$ {cmd}\n")
         f.flush()
-        # own process group, so a timeout kills every child (vLLM workers survived a plain
+        start_pos = logf.stat().st_size
+        # own process group, so a kill stops every child (vLLM workers survived a plain
         # subprocess.run timeout in attempt 2 and kept 8.5 GB of GPU memory)
         p = subprocess.Popen(cmd, shell=True, cwd=cwd, env=ctx.envvars, stdout=f, stderr=subprocess.STDOUT,
                              start_new_session=True)
-        try:
-            p.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)
-            p.wait()
-            f.write(f"\n[killed after timeout {timeout}s]\n")
-            free_gpus(ctx)
-            raise RuntimeError(f"{name} timed out after {timeout}s") from None
+        reason = None
+        while p.poll() is None:
+            time.sleep(5)
+            el = time.time() - t
+            with open(logf, errors="replace") as r:
+                r.seek(start_pos)
+                text = r.read()
+            hit = next((pat for pat in FATAL_PATTERNS if pat in text), None)
+            if hit:
+                reason = f"fatal log pattern {hit!r}"
+            elif timeout and el > timeout:
+                reason = f"timeout {timeout}s"
+            else:
+                late = [m for m, dl in (milestones or []) if el > dl and m not in text]
+                if late:
+                    reason = f"milestone {late[0]!r} not reached in time ({dict(milestones)[late[0]]}s)"
+            if reason:
+                os.killpg(p.pid, signal.SIGKILL)
+                p.wait()
+                f.write(f"\n[killed after {el:.0f}s: {reason}]\n")
+                f.flush()
+                break
     took = round(time.time() - t, 1)
     free_gpus(ctx)
+    if reason:
+        raise RuntimeError(f"{name} stopped early after {took}s: {reason}\n" + logf.read_text()[-2500:])
     if p.returncode != 0:
-        tail = (ctx.logs / f"{name}.log").read_text()[-3000:]
+        tail = logf.read_text()[-3000:]
         raise RuntimeError(f"{name} failed (exit {p.returncode}) after {took}s:\n{tail}")
     return {"seconds": took}
 
@@ -300,9 +330,18 @@ def download_small_model(ctx: Ctx) -> dict:
     return d
 
 
-def probe(ctx: Ctx, venv: str, module: str, args: str, name: str, timeout: int) -> dict:
-    r = run_logged(ctx, name, f"/tmp/venv-{venv}/bin/python -m quantlab.probes.{module} {args}", timeout=timeout)
-    return r
+def probe(ctx: Ctx, venv: str, module: str, args: str, name: str, timeout: int,
+          milestones: list[tuple[str, int]] | None = None) -> dict:
+    check_build(ctx)
+    return run_logged(ctx, name, f"/tmp/venv-{venv}/bin/python -m quantlab.probes.{module} {args}",
+                      timeout=timeout, milestones=milestones)
+
+
+def check_build(ctx: Ctx) -> None:
+    """Fail fast if the background llama.cpp CUDA build has already failed."""
+    if ctx.build_proc is not None and ctx.build_proc.poll() not in (None, 0):
+        raise RuntimeError("llama.cpp CUDA build failed (exit %s); see logs/llama_cpp_cuda_build.log"
+                           % ctx.build_proc.returncode)
 
 
 def write_wikitext_txt(ctx: Ctx) -> dict:
@@ -351,6 +390,12 @@ def llama_cuda_tests(ctx: Ctx) -> dict:
     return res
 
 
+def skip_confirmed(r: Runner, name: str) -> None:
+    r.status["tasks"][name] = {"state": "confirmed", "reason": "skipped, already confirmed: " + CONFIRMED[name]}
+    r._save()
+    log.info("=== task %s: skipped (confirmed earlier)", name)
+
+
 def guarded(r: Runner, name: str, fn, *args, min_left_s: int = 0, **kw):
     left = DEADLINE_S - elapsed()
     if left < min_left_s:
@@ -370,7 +415,31 @@ def main(out_root: Path, repo_dir: Path) -> None:
     (ctx.small / "experiment.yaml").write_text((repo_dir / "config" / "experiment.yaml").read_text())
     (ctx.small / "pilot_versions.json").write_text(json.dumps(
         {"versions": VERSIONS, "torch_backend": TORCH_BACKEND, "small_model": SMALL_MODEL}, indent=2))
-    r = Runner(ctx.small, "04_pilot_gpu")
+    r = Runner(ctx.small, "04_pilot_gpu", fail_fast=True)
+    try:
+        _run_tasks(ctx, r)
+    finally:
+        if ctx.build_proc is not None and ctx.build_proc.poll() is None:
+            os.killpg(ctx.build_proc.pid, signal.SIGKILL)
+            r.status["note_cuda_build"] = "killed at end of pilot (unfinished)"
+        free_gpus(ctx)
+        r.status["elapsed_s"] = round(elapsed())
+        r._save()
+    r.finish()
+    log.info("pilot done in %.0fs: %s", elapsed(), r.status.get("overall"))
+
+
+# Checks already confirmed in an earlier attempt that produce nothing later tasks need:
+# skipped on reruns (recorded as "confirmed"). Tasks that create inputs (venvs, model copies,
+# files) always run.
+CONFIRMED = {
+    "mount_read_speed": "runs/2026-12-07_04_pilot_gpu_2: 5.34 GB in 21.2 s = 240 MB/s",
+}
+
+LOADED = "QL_STAGE loaded"   # printed by every probe right after its model is loaded
+
+
+def _run_tasks(ctx: Ctx, r: Runner) -> None:
     P = str(ctx.probes)
 
     r.task("environment", env.snapshot, ctx.small / "env", repo_dir)
@@ -383,32 +452,31 @@ def main(out_root: Path, repo_dir: Path) -> None:
     r.task("venv_eval", make_venv, ctx, "eval", ev["pkgs"], ev["torch_backend"])
     r.task("venv_quant", make_venv, ctx, "quant", VERSIONS["quant"], TORCH_BACKEND)
     r.task("venv_convert", venv_convert, ctx)
-    r.task("mount_read_speed", mount_read_speed, ctx)
+    skip_confirmed(r, "mount_read_speed")
     r.task("download_small_model", download_small_model, ctx)
     r.task("copy_bf16_local", copy_bf16_local, ctx)
 
     eager = " --load-strategy eager" if str(ctx.bf16).startswith("/kaggle/input") else ""
     guarded(r, "vllm_bf16", probe, ctx, "eval", "vllm_probe",
-            f"--model {ctx.bf16} --out {P} --name bf16 --tp 2 --lm-eval{eager}", "vllm_bf16", 1500, min_left_s=900)
+            f"--model {ctx.bf16} --out {P} --name bf16 --tp 2 --lm-eval{eager}", "vllm_bf16", 1500,
+            milestones=[(LOADED, 720), ("QL_STAGE speed_done", 1000)], min_left_s=900)
     guarded(r, "hf_ppl_bf16", probe, ctx, "quant", "hf_ppl_probe",
-            f"--model {ctx.bf16} --out {P} --name bf16 --windows 4", "hf_ppl_bf16", 900, min_left_s=420)
+            f"--model {ctx.bf16} --out {P} --name bf16 --windows 4", "hf_ppl_bf16", 900,
+            milestones=[(LOADED, 300)], min_left_s=420)
     guarded(r, "awq_3b", probe, ctx, "quant", "awq_probe",
             f"--model /tmp/granite-4.2-3b --save /tmp/awq3b --out {P} --n 32 --seq-len 512", "awq_3b", 1200,
-            min_left_s=480)
+            milestones=[(LOADED, 180)], min_left_s=480)
     r.task("wikitext_txt", write_wikitext_txt, ctx)
     r.task("gguf_small", gguf_small, ctx)
     if (Path("/tmp/awq3b") / "config.json").exists():
         guarded(r, "vllm_awq3b", probe, ctx, "eval", "vllm_probe",
-                f"--model /tmp/awq3b --out {P} --name awq3b --tp 1", "vllm_awq3b", 600, min_left_s=300)
+                f"--model /tmp/awq3b --out {P} --name awq3b --tp 1", "vllm_awq3b", 600,
+                milestones=[(LOADED, 420)], min_left_s=300)
+    r.task("cuda_build_check", check_build, ctx)
     r.task("cuda_build_finish", finish_cuda_build, ctx, int(max(60, DEADLINE_S - elapsed() - 360)))
     guarded(r, "llama_cuda_tests", llama_cuda_tests, ctx, min_left_s=150)
     if Path("/tmp/g3b-q4km.gguf").exists():
         guarded(r, "vllm_gguf3b", probe, ctx, "eval", "vllm_probe",
                 f"--model /tmp/g3b-q4km.gguf --tokenizer /tmp/granite-4.2-3b --hf-config /tmp/granite-4.2-3b "
-                f"--out {P} --name gguf3b --tp 1", "vllm_gguf3b", 500, min_left_s=240)
-    if ctx.build_proc is not None and ctx.build_proc.poll() is None:
-        os.killpg(ctx.build_proc.pid, signal.SIGKILL)
-        r.status["note_cuda_build"] = "killed at end of pilot (unfinished)"
-    r.status["elapsed_s"] = round(elapsed())
-    r.finish()
-    log.info("pilot done in %.0fs: %s", elapsed(), r.status.get("overall"))
+                f"--out {P} --name gguf3b --tp 1", "vllm_gguf3b", 500,
+                milestones=[(LOADED, 420)], min_left_s=240)

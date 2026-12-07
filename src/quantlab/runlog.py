@@ -53,12 +53,22 @@ def sh(cmd: str, cwd: str | Path | None = None, check: bool = True, log_file: Pa
     return out
 
 
-class Runner:
-    """Runs named tasks, records status/timing, keeps going after failures."""
+class RunAborted(SystemExit):
+    """Raised to end a Kaggle session right after a failure (fail-fast), so no quota is
+    spent on a run that is already broken. Status and logs are saved first."""
 
-    def __init__(self, out: Path, step: str):
+
+class Runner:
+    """Runs named tasks and records status/timing.
+
+    fail_fast=True (default for GPU sessions): the first failed task stops the whole run
+    (status.json gets overall="failed" and failed_task). fail_fast=False keeps going and
+    only stops on tasks marked required=True (used by the CPU preparation step)."""
+
+    def __init__(self, out: Path, step: str, fail_fast: bool = False):
         self.out = out
-        self.status = {"step": step, "started_utc": utcnow(), "tasks": {}}
+        self.fail_fast = fail_fast
+        self.status = {"step": step, "started_utc": utcnow(), "fail_fast": fail_fast, "tasks": {}}
         self._save()
 
     def _save(self) -> None:
@@ -78,18 +88,24 @@ class Runner:
         except Exception as e:  # noqa: BLE001 - we want to record everything
             rec.update(state="failed", error=repr(e), traceback=traceback.format_exc())
             log.error("=== task %s FAILED: %r", name, e)
-            if required:
-                raise
+            if required or self.fail_fast:
+                self.abort(name)
             return None
         finally:
             rec.update(end_utc=utcnow(), seconds=round(time.time() - t, 1))
             self._save()
             log.info("=== task %s: %s (%.1fs)", name, rec["state"], rec["seconds"])
 
+    def abort(self, failed_task: str) -> None:
+        self.status.update(overall="failed", failed_task=failed_task, finished_utc=utcnow())
+        self._save()
+        log.error("=== run aborted after failed task %s (fail-fast)", failed_task)
+        raise RunAborted(1)
+
     def finish(self) -> None:
         self.status["finished_utc"] = utcnow()
         states = [t["state"] for t in self.status["tasks"].values()]
-        self.status["overall"] = "ok" if all(s == "ok" for s in states) else "partial"
+        self.status["overall"] = "ok" if all(s in ("ok", "confirmed") for s in states) else "partial"
         self._save()
 
 

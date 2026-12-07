@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 import traceback
 from pathlib import Path
@@ -59,6 +60,16 @@ def speed_case(llm, pool: np.ndarray, offset: int, batch: int, prompt_len: int, 
     }
     res["joules_per_generated_token"] = round(res["power"]["energy_j_total"] / max(n_gen, 1), 3)
     return res
+
+
+def stop_if_errors(res: dict, out: Path, name: str) -> None:
+    """Fail fast: write what we have and exit non-zero at the first error."""
+    if res["errors"]:
+        with open(out / f"{name}_vllm_probe.json", "w") as f:
+            json.dump(res, f, indent=2, ensure_ascii=False, default=str)
+        print("QL_FATAL probe error in", list(res["errors"]), flush=True)
+        print(next(iter(res["errors"].values()))[-3000:], flush=True)
+        os._exit(2)   # skip vLLM's slow teardown; the orchestrator cleans up the GPUs
 
 
 def gpu_mem() -> dict:
@@ -114,6 +125,7 @@ def main() -> None:
             llm = LLM(model=a.model, **kwargs)
         res["load_s"] = round(time.time() - t0, 1)
         mon.mark("load_end")
+        print("QL_STAGE loaded", res["load_s"], flush=True)
         res["gpu_mem_after_load"] = gpu_mem()
 
         # chat check: thinking disabled, greedy
@@ -127,6 +139,9 @@ def main() -> None:
                             "prompt_tokens": len(o.prompt_token_ids)} for p, o in zip(CHAT_PROMPTS, outs)]
         except Exception:  # noqa: BLE001
             res["errors"]["chat"] = traceback.format_exc()
+        if not res["errors"] and not all(c["output"].strip() for c in res["chat"]):
+            res["errors"]["chat"] = "empty chat output"
+        stop_if_errors(res, out, a.name)
 
         # speed cases
         res["speed"] = []
@@ -138,6 +153,8 @@ def main() -> None:
                 res["errors"][f"speed_b{b}"] = traceback.format_exc()
             offset += 3 * b * 512
         res["gpu_mem_after_speed"] = gpu_mem()
+        stop_if_errors(res, out, a.name)
+        print("QL_STAGE speed_done", flush=True)
 
         # lm-eval smoke test on a small part of the frozen subsets
         if a.lm_eval:
@@ -169,6 +186,7 @@ def main() -> None:
                         json.dump(r, f, default=str, ensure_ascii=False)
                 except Exception:  # noqa: BLE001
                     res["errors"][f"lm_eval_{name}"] = traceback.format_exc()
+                stop_if_errors(res, out, a.name)
 
     with open(out / f"{a.name}_vllm_probe.json", "w") as f:
         json.dump(res, f, indent=2, ensure_ascii=False, default=str)

@@ -45,6 +45,7 @@ def main() -> None:
     model.eval()
     torch.cuda.synchronize()
     res["load_s"] = round(time.time() - t0, 1)
+    print("QL_STAGE loaded", res["load_s"], flush=True)
     res["device_map_summary"] = {str(v): sum(1 for x in model.hf_device_map.values() if x == v)
                                  for v in set(model.hf_device_map.values())}
     res["vram_after_load_mib"] = {f"gpu{i}": round(torch.cuda.memory_allocated(i) / 2**20)
@@ -127,6 +128,10 @@ def main() -> None:
         json.dump(res, f, indent=2)
     print(json.dumps({k: res[k] for k in ("load_s", "ppl_probe", "tokens_per_s_forward", "nonfinite_logits",
                                           "disk_tmp_free_gb", "logits_write_mb_s")}))
+    if nonfinite or not math.isfinite(res["ppl_probe"]):
+        # FP16 overflow makes perplexity/KLD meaningless: stop (results above are saved)
+        print("QL_FATAL non-finite logits:", nonfinite, flush=True)
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

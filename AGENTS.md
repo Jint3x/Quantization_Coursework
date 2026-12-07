@@ -280,6 +280,21 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - `hf_ppl_probe` now also logs max |activation| per layer / MLP output vs FP16 limit 65,504.
 - kaggle_run quota `timeUsed` is formatted oddly ("2104.315.0s"); `gpu_quota_used_s` added by hand.
 
+### Fail-fast policy (owner request 2026-12-07) — applies to every future Kaggle run
+- `Runner(..., fail_fast=True)` for GPU sessions: the first failed task aborts the session
+  (`RunAborted`), status/logs saved first. Failed runs are still fetched and committed.
+- `pilot_gpu.run_logged(..., timeout, milestones=[(marker, deadline_s)])` kills the process
+  group on: fatal log pattern (`FATAL_PATTERNS`, incl. `QL_FATAL`), missed milestone
+  (probes print `QL_STAGE loaded`, `QL_STAGE speed_done`), or hard timeout; then `free_gpus()`.
+  Move this helper to a shared module when writing Step 5/6 orchestrators.
+- Probes exit non-zero at their first internal error (`stop_if_errors`, non-finite logits).
+- Things confirmed in earlier attempts and not needed as inputs are skipped on reruns
+  (`pilot_gpu.CONFIRMED`, status state "confirmed"). Owner wants this reuse generally.
+- Attempt 3 (runs/2026-12-07_04_pilot_gpu_3) waited ~30 min in the queue (no T4x2 free) and
+  was cancelled by the owner — 0 s quota. Queue waits are free but can be long.
+- Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
+  version of the same kernel would replace what downstream notebooks see.
+
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
 model is dequantized to FP16 in HF (17.6 + 17.6 GB > 30 GB). Plan: compute PPL/KLD for
