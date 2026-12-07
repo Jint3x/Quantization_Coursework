@@ -1,0 +1,29 @@
+{
+  "step": "04_pilot_gpu",
+  "run": "2026-12-07_04_pilot_gpu_8",
+  "kernel_id": "jint3x/qc-04-pilot-gpu",
+  "code_commit": "213f010702b4ada04c4a3b224a3bc164572d5961",
+  "prepared_utc": "2026-12-07T16:20:37+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-07T16:20:37+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "2443.258.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-07T16:20:37+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": 3600,
+  "push_output": "Kernel version 8 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
+  "kernel_version": 8
+}
