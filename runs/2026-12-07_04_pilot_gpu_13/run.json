@@ -25,5 +25,7 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 3600,
   "push_output": "Kernel version 14 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
-  "kernel_version": 14
+  "kernel_version": 14,
+  "outcome": "cancelled",
+  "note": "Queued (owner saw version 14 QUEUED), cancelled by the owner before it started. 0 s quota expected. Re-pushed as attempt 14."
 }
