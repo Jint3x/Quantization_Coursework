@@ -244,6 +244,20 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - llama.cpp `convert_hf_to_gguf.py` requirements: transformers==4.57.6, torch (CPU ok),
   numpy, sentencepiece, protobuf<5, gguf (from `gguf-py`).
 
+### Finding 2026-12-07: vLLM CUDA variants (checked before the pilot)
+- vLLM **0.33+ PyPI wheels are built with CUDA 13.0 only** (release pipeline; docs still say 12.9),
+  and torch 2.14.0 has **no cu129 wheels** (only cu126/cu130) → vLLM 0.34.0 needs torch 2.14.0+cu130
+  and a **driver ≥ 580**. vLLM **0.32.0** has a `+cu129` wheel on GitHub releases
+  (torch 2.13.0+cu129, transformers 5.19.0, ct 0.17.0, sm75 in arch list).
+- The pilot reads the driver (`nvidia-smi`) and picks: ≥580 → vLLM 0.34.0/cu130, else
+  vLLM 0.32.0+cu129 (`pilot_gpu.EVAL_VARIANTS`, result in `status.json` → `eval_variant`).
+  The same variant must then be used for every model in Step 6.
+- Both variants and the quant venv (llmcompressor 0.15.0 → torch 2.13.0+cu129, transformers 5.21.0,
+  ct 0.20.1) and the convert venv (transformers 4.57.6, torch 2.11.0+cpu) resolve with `uv pip compile`.
+- llm-compressor: default pipeline "independent" → sequential onloading; model is loaded on CPU and
+  layers go to cuda:0. For the 8B run consider `sequential_offload_device="cuda:1"`.
+- uv is called as `python -m uv` (pip-installed into the Kaggle Python).
+
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
 model is dequantized to FP16 in HF (17.6 + 17.6 GB > 30 GB). Plan: compute PPL/KLD for
