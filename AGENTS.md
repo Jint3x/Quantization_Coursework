@@ -158,7 +158,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
-| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempts 1–10 done/failed/cancelled (see JOURNAL); attempt 11 + Step 4b prepared, waiting for owner's go (§10) |
+| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
@@ -305,20 +305,18 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
 
-### RESUME HERE (state at 2026-12-07 ~17:30 UTC)
-- Attempt 10 (runs/2026-12-07_04_pilot_gpu_10, 2019 s GPU) confirmed vLLM BF16 TP2, HF FP16 PPL,
-  AWQ 3B with patch, GGUF F16 convert; failed at `llama-quantize` (exec bit lost in kernel output).
-  GPU used so far: 4463 s (≈1.24 h).
-- New **Step 4b** (free CPU session): `kaggle/04b_llamacpp_cuda/`, `src/quantlab/steps/build_llamacpp_cuda.py`,
-  CUDA 13.0 toolkit from PyPI (`prep.llama_cpp.cuda_cpu_build` in experiment.yaml, incl.
-  `nvidia-nvml-dev` for `nvml.h`), output `cache/llama.cpp-cuda.tar.gz` (tar keeps exec bit).
-  Dry run: `tools/dryrun_llamacpp.py`.
-- **Attempt 11** of the pilot: kernel_sources = qc-03-prep-cpu + qc-04b-llamacpp-cuda; no GPU build;
-  CPU tools copied+chmod to /tmp; 8B checks in CONFIRMED; order: llama bins → GGUF 3B → llama.cpp
-  CUDA tests (bench 1/2 GPU, perplexity + KLD) → venvs → AWQ 3B → vLLM AWQ 3B → vLLM GGUF 3B.
-- Order of pushes once the owner says go: 4b first (`prepare 04b_llamacpp_cuda`, push without
-  accelerator, `--timeout 10800`), wait until COMPLETE, then the pilot (`--accelerator NvidiaTeslaT4
-  --timeout 3600`). Pending owner decision: AWQ 8B calibration size (full 161,606 tokens ≈ 2.8 h est.).
+### RESUME HERE (state at 2026-12-07 ~19:30 UTC)
+- **Step 4 done.** Attempt 16 (1611 s GPU) passed every task. GPU used in total: 6212 s ≈ 1.73 h.
+- Confirmed on T4×2: vLLM 0.34.0 BF16 TP2 (attempt 10); HF FP16 PPL (attempt 10); AWQ with D21 patch;
+  AWQ checkpoint (ct 0.20.1) loads in vLLM (ct 0.17) with **MarlinLinearKernel**; GGUF convert + Q4_K_M
+  (CPU tools copied + chmod); llama.cpp CUDA binaries from Step 4b (kernel `jint3x/qc-04b-llamacpp-cuda`,
+  tar in its output, libs found in /usr/local/cuda/lib64); llama-bench 1/2 GPU; llama-perplexity KLD.
+- **vLLM GGUF plugin 0.0.5 is NOT usable**: loads, 245 dtype-mismatch warnings, degenerate output,
+  prefill 188 tok/s. Q4_K_M must be evaluated with llama.cpp → decision pending with the owner
+  (proposal: llama-server + lm-eval `gguf`/`local-completions`; F16 GGUF of the 8B in llama.cpp as
+  engine-matched baseline; PPL/KLD via llama-perplexity).
+- Pending owner decisions before Step 5: GGUF evaluation engine, AWQ calibration size (full 256×1024 ≈ 2.8 h est.).
+- Status API often returns 429 (rate limit); the owner reports queue/run state manually. Poll ≥ 3 min apart.
 
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
