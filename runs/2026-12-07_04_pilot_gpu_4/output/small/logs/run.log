@@ -1,0 +1,4 @@
+2026-12-07T16:01:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T16:01:44 INFO   [exit 0, 0.0s]
+2026-12-07T16:01:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T16:01:44 INFO   [exit 0, 0.0s]

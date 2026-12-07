@@ -442,7 +442,7 @@ LOADED = "QL_STAGE loaded"   # printed by every probe right after its model is l
 def _run_tasks(ctx: Ctx, r: Runner) -> None:
     P = str(ctx.probes)
 
-    r.task("environment", env.snapshot, ctx.small / "env", repo_dir)
+    r.task("environment", env.snapshot, ctx.small / "env", ctx.repo)
     r.task("locate_cache", locate_cache, ctx, required=True)
     r.task("clone_llama_src", clone_llama_src, ctx, required=True)
     r.task("cuda_build_start", start_cuda_build, ctx)

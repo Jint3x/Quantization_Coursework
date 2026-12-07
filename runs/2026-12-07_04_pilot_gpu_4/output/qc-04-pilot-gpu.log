@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":1.77468635,"data":"$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo \u0026\u0026 git -C /tmp/repo checkout -q 9e67284b088e7cb27e061737e7737103a49648fb\n"}
+,{"stream_name":"stdout","time":3.646845254,"data":"2026-12-07T16:01:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":3.68600282,"data":"2026-12-07T16:01:44 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":3.68635292,"data":"2026-12-07T16:01:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":3.723610873,"data":"2026-12-07T16:01:44 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stderr","time":3.727878944,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":3.728438491,"data":"  File \"/kaggle/src/script.py\", line 24, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":3.728449319,"data":"    pilot_gpu.main(Path(\"/kaggle/working\"), Path(\"/tmp/repo\"))\n"}
+,{"stream_name":"stderr","time":3.728457463,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3.728460277,"data":"  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 420, in main\n"}
+,{"stream_name":"stderr","time":3.728462957,"data":"    _run_tasks(ctx, r)\n"}
+,{"stream_name":"stderr","time":3.72846527,"data":"    ~~~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3.728467597,"data":"  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 445, in _run_tasks\n"}
+,{"stream_name":"stderr","time":3.72847012,"data":"    r.task(\"environment\", env.snapshot, ctx.small / \"env\", repo_dir)\n"}
+,{"stream_name":"stderr","time":3.7284726360000002,"data":"                                                           ^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3.728475051,"data":"NameError: name 'repo_dir' is not defined\n"}
+,{"stream_name":"stderr","time":6.692016111,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6.692048571,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7.216542211,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7.216569807,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10.402887134,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11.835551352,"data":"[NbConvertApp] Writing 275582 bytes to __results__.html\n"}
+]

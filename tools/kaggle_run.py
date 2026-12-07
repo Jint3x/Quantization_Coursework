@@ -59,10 +59,31 @@ def save(run: Path, meta: dict) -> None:
     (run / "run.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 
+def preflight(step: str) -> None:
+    """Checks that must pass before any GPU time is spent (attempt 4 of the pilot died on a
+    NameError after 4 s): pyflakes over all code, then the step's local dry run if it has one
+    (tools/dryrun_<name>.py, name = step without its number prefix, e.g. 04_pilot_gpu -> pilot)."""
+    py = sys.executable
+    r = subprocess.run([py, "-m", "pyflakes", "src", "tools", "kaggle", "tests"], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("preflight: pyflakes found problems:\n" + r.stdout + r.stderr)
+    name = step.split("_", 1)[1].rsplit("_", 1)[0] if "_" in step else step
+    dry = ROOT / "tools" / f"dryrun_{name}.py"
+    if dry.exists():
+        r = subprocess.run([py, str(dry)], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"preflight: {dry.name} failed:\n" + (r.stdout + r.stderr)[-4000:])
+        print(f"preflight: pyflakes clean, {dry.name} OK")
+    else:
+        print(f"preflight: pyflakes clean (no {dry.name})")
+
+
 def prepare(step: str) -> Path:
     src = ROOT / "kaggle" / step
     if git("status", "--porcelain", "--", "src", "config", "kaggle", "tools"):
         raise SystemExit("commit src/, config/, kaggle/ and tools/ first: the run must use pushed code")
+    preflight(step)
     git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
     commit = git("rev-parse", "HEAD")
     if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", commit, "origin/main"]).returncode:

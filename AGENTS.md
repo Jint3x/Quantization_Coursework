@@ -292,6 +292,10 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
   (`pilot_gpu.CONFIRMED`, status state "confirmed"). Owner wants this reuse generally.
 - Attempt 3 (runs/2026-12-07_04_pilot_gpu_3) waited ~30 min in the queue (no T4x2 free) and
   was cancelled by the owner — 0 s quota. Queue waits are free but can be long.
+- **Preflight before every push:** `kaggle_run.py prepare` runs `pyflakes` on src/tools/kaggle/tests
+  and `tools/dryrun_<name>.py` (stubbed full control-flow run) if present; write a dry-run
+  script for every new step orchestrator (Step 5/6). Attempt 4 died on a NameError after 4 s
+  (13 s quota) — that is what this prevents.
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
 
