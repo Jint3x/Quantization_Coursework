@@ -158,7 +158,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
-| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempt 1 cancelled in queue (0 s), attempt 2 partial (2104 s), fixes committed; attempt 3 needs owner OK (§10) |
+| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempts 1–9 done/failed/cancelled (see JOURNAL); **attempt 10 pushed 16:32 UTC (kernel version 11), left in queue by owner's choice** (§10) |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
@@ -304,6 +304,16 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
   owner (they have been cancelling and asking for a re-push, which then started promptly).
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
+
+### RESUME HERE (state at 2026-12-07 16:33 UTC)
+- Attempt 10 = `runs/2026-12-07_04_pilot_gpu_10`, kernel `jint3x/qc-04-pilot-gpu` version 11,
+  code commit = `code_commit` in its run.json. Owner said: push and **let it sit in the queue**.
+- When it ends: `python -I tools/kaggle_run.py fetch runs/2026-12-07_04_pilot_gpu_10 --pattern
+  '^(small/|qc-04-pilot-gpu\.log)'` (scratchpad venv python), read `output/small/status.json`
+  and logs, write the JOURNAL entry (Bulgarian), update AGENTS/versions/decisions, commit+push,
+  then report to the owner and propose Step 5 + final measurement grid within 10–15 GPU h.
+- GPU used so far: 2443 s (≈0.68 h). If it fails: fix, preflight, ask/tell owner, re-push.
+- If a run stays QUEUED > ~3 min, tell the owner (they decide whether to cancel/re-push).
 
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
