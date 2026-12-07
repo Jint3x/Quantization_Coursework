@@ -1,0 +1,30 @@
+$ /usr/bin/python3 -m pip install -q uv==0.13.13
+
+[exit 0, 3.7s]
+$ /usr/bin/python3 -m uv venv -q /tmp/cudatk --python /usr/bin/python3
+
+[exit 0, 0.2s]
+$ /usr/bin/python3 -m uv pip install --python /tmp/cudatk/bin/python "nvidia-cuda-nvcc==13.0.88" "nvidia-cuda-runtime==13.0.96" "nvidia-cublas==13.0.2.14" "nvidia-cuda-cccl==13.0.85" "nvidia-cuda-crt==13.0.88" "nvidia-nvvm==13.0.88" "nvidia-nvml-dev==13.0.87"
+Using Python 3.13.18 environment at: /tmp/cudatk
+Resolved 7 packages in 528ms
+Downloading nvidia-cuda-runtime (2.1MiB)
+Downloading nvidia-cuda-nvcc (35.7MiB)
+Downloading nvidia-cublas (401.4MiB)
+Downloading nvidia-nvvm (58.7MiB)
+Downloading nvidia-cuda-cccl (3.0MiB)
+ Downloaded nvidia-cuda-runtime
+ Downloaded nvidia-cuda-cccl
+ Downloaded nvidia-cuda-nvcc
+ Downloaded nvidia-nvvm
+ Downloaded nvidia-cublas
+Prepared 7 packages in 9.75s
+Installed 7 packages in 41ms
+ + nvidia-cublas==13.0.2.14
+ + nvidia-cuda-cccl==13.0.85
+ + nvidia-cuda-crt==13.0.88
+ + nvidia-cuda-nvcc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-nvml-dev==13.0.87
+ + nvidia-nvvm==13.0.88
+
+[exit 0, 10.5s]

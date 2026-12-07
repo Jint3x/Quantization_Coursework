@@ -1,0 +1,73 @@
+[{"stream_name":"stdout","time":1.022229702,"data":"$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo \u0026\u0026 git -C /tmp/repo checkout -q d367371d4e46648deaf42d0584e5204391a71872\n"}
+,{"stream_name":"stdout","time":2.893219402,"data":"2026-12-07T17:16:27 INFO === task environment: start\n"}
+,{"stream_name":"stdout","time":2.893475722,"data":"2026-12-07T17:16:27 INFO $ /usr/bin/python3 -m pip freeze\n"}
+,{"stream_name":"stdout","time":6.288124684,"data":"2026-12-07T17:16:30 INFO   [exit 0, 3.4s]\n"}
+,{"stream_name":"stdout","time":6.288193254,"data":"2026-12-07T17:16:30 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv\n"}
+,{"stream_name":"stdout","time":6.295827155,"data":"2026-12-07T17:16:30 INFO   [exit 127, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.295947565,"data":"2026-12-07T17:16:30 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc\n"}
+,{"stream_name":"stdout","time":6.307187696,"data":"2026-12-07T17:16:30 INFO   [exit 2, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.307504666,"data":"2026-12-07T17:16:30 INFO $ lscpu\n"}
+,{"stream_name":"stdout","time":6.318274587,"data":"2026-12-07T17:16:30 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.318308187,"data":"2026-12-07T17:16:30 INFO $ free -m\n"}
+,{"stream_name":"stdout","time":6.347960859,"data":"2026-12-07T17:16:30 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.348168969,"data":"2026-12-07T17:16:30 INFO $ df -h\n"}
+,{"stream_name":"stdout","time":6.35515398,"data":"2026-12-07T17:16:30 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.355270299,"data":"2026-12-07T17:16:30 INFO $ cat /etc/os-release; uname -a\n"}
+,{"stream_name":"stdout","time":6.36393631,"data":"2026-12-07T17:16:30 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":6.365594241,"data":"2026-12-07T17:16:30 INFO $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":6.371883651,"data":"2026-12-07T17:16:30 INFO   d367371d4e46648deaf42d0584e5204391a71872\n"}
+,{"stream_name":"stdout","time":6.371907811,"data":"2026-12-07T17:16:30 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":10.292995865,"data":"2026-12-07T17:16:34 INFO === task environment: ok (7.4s)\n"}
+,{"stream_name":"stdout","time":10.293031915,"data":"2026-12-07T17:16:34 INFO === task toolkit: start\n"}
+,{"stream_name":"stdout","time":10.293374835,"data":"2026-12-07T17:16:34 INFO $ /usr/bin/python3 -m pip install -q uv==0.13.13\n"}
+,{"stream_name":"stdout","time":13.977178331,"data":"2026-12-07T17:16:38 INFO   [exit 0, 3.7s]\n"}
+,{"stream_name":"stdout","time":13.977217791,"data":"2026-12-07T17:16:38 INFO $ /usr/bin/python3 -m uv venv -q /tmp/cudatk --python /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":14.192959838,"data":"2026-12-07T17:16:38 INFO   [exit 0, 0.2s]\n"}
+,{"stream_name":"stdout","time":14.192988738,"data":"2026-12-07T17:16:38 INFO $ /usr/bin/python3 -m uv pip install --python /tmp/cudatk/bin/python \"nvidia-cuda-nvcc==13.0.88\" \"nvidia-cuda-runtime==13.0.96\" \"nvidia-cublas==13.0.2.14\" \"nvidia-cuda-cccl==13.0.85\" \"nvidia-cuda-crt==13.0.88\" \"nvidia-nvvm==13.0.88\" \"nvidia-nvml-dev==13.0.87\"\n"}
+,{"stream_name":"stdout","time":24.688289539,"data":"2026-12-07T17:16:48 INFO   [exit 0, 10.5s]\n"}
+,{"stream_name":"stdout","time":24.688887709,"data":"2026-12-07T17:16:48 INFO $ /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin/nvcc --version\n"}
+,{"stream_name":"stdout","time":24.691787679,"data":"2026-12-07T17:16:48 INFO   nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":24.691816189,"data":"2026-12-07T17:16:48 INFO   Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":24.691864909,"data":"2026-12-07T17:16:48 INFO   Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":24.691873049,"data":"2026-12-07T17:16:48 INFO   Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":24.692854669,"data":"2026-12-07T17:16:48 INFO   Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":24.692871309,"data":"2026-12-07T17:16:48 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":24.692875349,"data":"2026-12-07T17:16:48 INFO === task toolkit: ok (14.4s)\n"}
+,{"stream_name":"stdout","time":24.692878479,"data":"2026-12-07T17:16:48 INFO === task clone: start\n"}
+,{"stream_name":"stdout","time":24.692881619,"data":"2026-12-07T17:16:48 INFO $ rm -rf /tmp/llama.cpp-src \u0026\u0026 git clone -q --depth 1 --branch v1.1.1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp-src\n"}
+,{"stream_name":"stdout","time":30.396137736,"data":"2026-12-07T17:16:54 INFO   [exit 0, 5.7s]\n"}
+,{"stream_name":"stdout","time":30.396168566,"data":"2026-12-07T17:16:54 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":30.399828017,"data":"2026-12-07T17:16:54 INFO   1579b02545274244eb159d204218d8dfab37baf0\n"}
+,{"stream_name":"stdout","time":30.399859287,"data":"2026-12-07T17:16:54 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":30.400251797,"data":"2026-12-07T17:16:54 INFO === task clone: ok (5.7s)\n"}
+,{"stream_name":"stdout","time":30.400264077,"data":"2026-12-07T17:16:54 INFO === task build: start\n"}
+,{"stream_name":"stdout","time":30.400688937,"data":"2026-12-07T17:16:54 INFO $ PATH=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin:$PATH cmake -B build-cuda -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA_NO_VMM=ON -DCMAKE_CUDA_COMPILER=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin/nvcc -DCUDAToolkit_ROOT=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13\n"}
+,{"stream_name":"stdout","time":36.618828167,"data":"2026-12-07T17:17:00 INFO   [exit 0, 6.2s]\n"}
+,{"stream_name":"stdout","time":1981.915326339,"data":"2026-12-07T17:49:26 INFO === task build: ok (1951.5s)\n"}
+,{"stream_name":"stdout","time":1981.915353568,"data":"2026-12-07T17:49:26 INFO === task package: start\n"}
+,{"stream_name":"stdout","time":1982.949886519,"data":"2026-12-07T17:49:27 INFO $ ldd /tmp/llama.cpp-src/build-cuda/bin/llama-bench\n"}
+,{"stream_name":"stdout","time":1982.961526968,"data":"2026-12-07T17:49:27 INFO   \tlinux-vdso.so.1 (0x00007827da24d000)\n"}
+,{"stream_name":"stdout","time":1982.961554648,"data":"2026-12-07T17:49:27 INFO   \tlibssl.so.3 =\u003e /lib/x86_64-linux-gnu/libssl.so.3 (0x00007827d4a76000)\n"}
+,{"stream_name":"stdout","time":1982.961625779,"data":"2026-12-07T17:49:27 INFO   \tlibcrypto.so.3 =\u003e /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007827d4562000)\n"}
+,{"stream_name":"stdout","time":1982.961634359,"data":"2026-12-07T17:49:27 INFO   \tlibgomp.so.1 =\u003e /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007827d450c000)\n"}
+,{"stream_name":"stdout","time":1982.961693119,"data":"2026-12-07T17:49:27 INFO   \tlibcudart.so.13 =\u003e /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcudart.so.13 (0x00007827d4200000)\n"}
+,{"stream_name":"stdout","time":1982.961719479,"data":"2026-12-07T17:49:27 INFO   \tlibcublas.so.13 =\u003e /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcublas.so.13 (0x00007827d0a00000)\n"}
+,{"stream_name":"stdout","time":1982.961828088,"data":"2026-12-07T17:49:27 INFO   \tlibcublasLt.so.13 =\u003e /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcublasLt.so.13 (0x00007827aae00000)\n"}
+,{"stream_name":"stdout","time":1982.961875848,"data":"2026-12-07T17:49:27 INFO   \tlibstdc++.so.6 =\u003e /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007827aab82000)\n"}
+,{"stream_name":"stdout","time":1982.962011049,"data":"2026-12-07T17:49:27 INFO   \tlibm.so.6 =\u003e /lib/x86_64-linux-gnu/libm.so.6 (0x00007827d4117000)\n"}
+,{"stream_name":"stdout","time":1982.962017399,"data":"2026-12-07T17:49:27 INFO   \tlibgcc_s.so.1 =\u003e /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007827d44dc000)\n"}
+,{"stream_name":"stdout","time":1982.962132478,"data":"2026-12-07T17:49:27 INFO   \tlibc.so.6 =\u003e /lib/x86_64-linux-gnu/libc.so.6 (0x00007827aa96f000)\n"}
+,{"stream_name":"stdout","time":1982.962151529,"data":"2026-12-07T17:49:27 INFO   \t/lib64/ld-linux-x86-64.so.2 (0x00007827da24f000)\n"}
+,{"stream_name":"stdout","time":1982.962167198,"data":"2026-12-07T17:49:27 INFO   \tlibdl.so.2 =\u003e /lib/x86_64-linux-gnu/libdl.so.2 (0x00007827d44d5000)\n"}
+,{"stream_name":"stdout","time":1982.962258329,"data":"2026-12-07T17:49:27 INFO   \tlibpthread.so.0 =\u003e /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007827d44d0000)\n"}
+,{"stream_name":"stdout","time":1982.962266249,"data":"2026-12-07T17:49:27 INFO   \tlibrt.so.1 =\u003e /lib/x86_64-linux-gnu/librt.so.1 (0x00007827d44cb000)\n"}
+,{"stream_name":"stdout","time":1982.962347498,"data":"2026-12-07T17:49:27 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":2019.473394781,"data":"2026-12-07T17:50:03 INFO === task package: ok (37.6s)\n"}
+,{"stream_name":"stdout","time":2019.473720761,"data":"2026-12-07T17:50:03 INFO done: ok\n"}
+,{"stream_name":"stderr","time":2022.2780863,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2022.27812433,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2022.604744611,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2022.604771951,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2023.364689339,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2024.460477607,"data":"[NbConvertApp] Writing 275412 bytes to __results__.html\n"}
+]

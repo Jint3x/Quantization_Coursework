@@ -1,0 +1,93 @@
+{
+  "step": "04b_llamacpp_cuda",
+  "started_utc": "2026-12-07T17:16:27+00:00",
+  "fail_fast": true,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-07T17:16:27+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "d367371d4e46648deaf42d0584e5204391a71872",
+        "gpus": [],
+        "torch": "2.11.0+cpu"
+      },
+      "end_utc": "2026-12-07T17:16:34+00:00",
+      "seconds": 7.4
+    },
+    "toolkit": {
+      "start_utc": "2026-12-07T17:16:34+00:00",
+      "state": "ok",
+      "result": {
+        "root": "/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13",
+        "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+        "packages": [
+          "nvidia-cuda-nvcc==13.0.88",
+          "nvidia-cuda-runtime==13.0.96",
+          "nvidia-cublas==13.0.2.14",
+          "nvidia-cuda-cccl==13.0.85",
+          "nvidia-cuda-crt==13.0.88",
+          "nvidia-nvvm==13.0.88",
+          "nvidia-nvml-dev==13.0.87"
+        ],
+        "seconds": 14.4
+      },
+      "end_utc": "2026-12-07T17:16:48+00:00",
+      "seconds": 14.4
+    },
+    "clone": {
+      "start_utc": "2026-12-07T17:16:48+00:00",
+      "state": "ok",
+      "result": {
+        "commit": "1579b02545274244eb159d204218d8dfab37baf0"
+      },
+      "end_utc": "2026-12-07T17:16:54+00:00",
+      "seconds": 5.7
+    },
+    "build": {
+      "start_utc": "2026-12-07T17:16:54+00:00",
+      "state": "ok",
+      "result": {
+        "flags": [
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DLLAMA_CURL=OFF",
+          "-DGGML_NATIVE=OFF",
+          "-DGGML_AVX2=ON",
+          "-DGGML_FMA=ON",
+          "-DGGML_F16C=ON",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DGGML_CUDA=ON",
+          "-DCMAKE_CUDA_ARCHITECTURES=75",
+          "-DGGML_CUDA_NO_VMM=ON",
+          "-DCMAKE_CUDA_COMPILER=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin/nvcc",
+          "-DCUDAToolkit_ROOT=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13"
+        ],
+        "jobs": 4,
+        "configure_s": 6.2,
+        "build_s": 1945.3
+      },
+      "end_utc": "2026-12-07T17:49:26+00:00",
+      "seconds": 1951.5
+    },
+    "package": {
+      "start_utc": "2026-12-07T17:49:26+00:00",
+      "state": "ok",
+      "result": {
+        "binaries": [
+          "llama-quantize",
+          "llama-perplexity",
+          "llama-bench",
+          "llama-batched-bench",
+          "llama-server",
+          "llama-cli",
+          "llama-gguf-split",
+          "llama-tokenize"
+        ],
+        "tar_bytes": 490577357
+      },
+      "end_utc": "2026-12-07T17:50:03+00:00",
+      "seconds": 37.6
+    }
+  },
+  "finished_utc": "2026-12-07T17:50:03+00:00",
+  "overall": "ok"
+}

@@ -1,0 +1,65 @@
+2026-12-07T17:16:27 INFO === task environment: start
+2026-12-07T17:16:27 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-07T17:16:30 INFO   [exit 0, 3.4s]
+2026-12-07T17:16:30 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-07T17:16:30 INFO   [exit 127, 0.0s]
+2026-12-07T17:16:30 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-07T17:16:30 INFO   [exit 2, 0.0s]
+2026-12-07T17:16:30 INFO $ lscpu
+2026-12-07T17:16:30 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:30 INFO $ free -m
+2026-12-07T17:16:30 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:30 INFO $ df -h
+2026-12-07T17:16:30 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:30 INFO $ cat /etc/os-release; uname -a
+2026-12-07T17:16:30 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:30 INFO $ git rev-parse HEAD
+2026-12-07T17:16:30 INFO   d367371d4e46648deaf42d0584e5204391a71872
+2026-12-07T17:16:30 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:34 INFO === task environment: ok (7.4s)
+2026-12-07T17:16:34 INFO === task toolkit: start
+2026-12-07T17:16:34 INFO $ /usr/bin/python3 -m pip install -q uv==0.13.13
+2026-12-07T17:16:38 INFO   [exit 0, 3.7s]
+2026-12-07T17:16:38 INFO $ /usr/bin/python3 -m uv venv -q /tmp/cudatk --python /usr/bin/python3
+2026-12-07T17:16:38 INFO   [exit 0, 0.2s]
+2026-12-07T17:16:38 INFO $ /usr/bin/python3 -m uv pip install --python /tmp/cudatk/bin/python "nvidia-cuda-nvcc==13.0.88" "nvidia-cuda-runtime==13.0.96" "nvidia-cublas==13.0.2.14" "nvidia-cuda-cccl==13.0.85" "nvidia-cuda-crt==13.0.88" "nvidia-nvvm==13.0.88" "nvidia-nvml-dev==13.0.87"
+2026-12-07T17:16:48 INFO   [exit 0, 10.5s]
+2026-12-07T17:16:48 INFO $ /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin/nvcc --version
+2026-12-07T17:16:48 INFO   nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-07T17:16:48 INFO   Copyright (c) 2005-2025 NVIDIA Corporation
+2026-12-07T17:16:48 INFO   Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+2026-12-07T17:16:48 INFO   Cuda compilation tools, release 13.0, V13.0.88
+2026-12-07T17:16:48 INFO   Build cuda_13.0.r13.0/compiler.36424714_0
+2026-12-07T17:16:48 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:48 INFO === task toolkit: ok (14.4s)
+2026-12-07T17:16:48 INFO === task clone: start
+2026-12-07T17:16:48 INFO $ rm -rf /tmp/llama.cpp-src && git clone -q --depth 1 --branch v1.1.1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp-src
+2026-12-07T17:16:54 INFO   [exit 0, 5.7s]
+2026-12-07T17:16:54 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD
+2026-12-07T17:16:54 INFO   1579b02545274244eb159d204218d8dfab37baf0
+2026-12-07T17:16:54 INFO   [exit 0, 0.0s]
+2026-12-07T17:16:54 INFO === task clone: ok (5.7s)
+2026-12-07T17:16:54 INFO === task build: start
+2026-12-07T17:16:54 INFO $ PATH=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin:$PATH cmake -B build-cuda -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA_NO_VMM=ON -DCMAKE_CUDA_COMPILER=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/bin/nvcc -DCUDAToolkit_ROOT=/tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13
+2026-12-07T17:17:00 INFO   [exit 0, 6.2s]
+2026-12-07T17:49:26 INFO === task build: ok (1951.5s)
+2026-12-07T17:49:26 INFO === task package: start
+2026-12-07T17:49:27 INFO $ ldd /tmp/llama.cpp-src/build-cuda/bin/llama-bench
+2026-12-07T17:49:27 INFO   	linux-vdso.so.1 (0x00007827da24d000)
+2026-12-07T17:49:27 INFO   	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007827d4a76000)
+2026-12-07T17:49:27 INFO   	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007827d4562000)
+2026-12-07T17:49:27 INFO   	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007827d450c000)
+2026-12-07T17:49:27 INFO   	libcudart.so.13 => /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcudart.so.13 (0x00007827d4200000)
+2026-12-07T17:49:27 INFO   	libcublas.so.13 => /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcublas.so.13 (0x00007827d0a00000)
+2026-12-07T17:49:27 INFO   	libcublasLt.so.13 => /tmp/cudatk/lib/python3.13/site-packages/nvidia/cu13/lib/libcublasLt.so.13 (0x00007827aae00000)
+2026-12-07T17:49:27 INFO   	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007827aab82000)
+2026-12-07T17:49:27 INFO   	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007827d4117000)
+2026-12-07T17:49:27 INFO   	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007827d44dc000)
+2026-12-07T17:49:27 INFO   	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007827aa96f000)
+2026-12-07T17:49:27 INFO   	/lib64/ld-linux-x86-64.so.2 (0x00007827da24f000)
+2026-12-07T17:49:27 INFO   	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007827d44d5000)
+2026-12-07T17:49:27 INFO   	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007827d44d0000)
+2026-12-07T17:49:27 INFO   	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007827d44cb000)
+2026-12-07T17:49:27 INFO   [exit 0, 0.0s]
+2026-12-07T17:50:03 INFO === task package: ok (37.6s)
+2026-12-07T17:50:03 INFO done: ok

@@ -1,0 +1,7 @@
+Filesystem        Size  Used Avail Use% Mounted on
+overlay           8.0T  5.6T  2.5T  70% /
+tmpfs              64M     0   64M   0% /dev
+shm                14G     0   14G   0% /dev/shm
+/dev/loop2         20G  184K   20G   1% /kaggle/src
+/dev/mapper/snap  8.0T  5.6T  2.5T  70% /etc/hosts
+tmpfs             4.0K     0  4.0K   0% /proc/acpi

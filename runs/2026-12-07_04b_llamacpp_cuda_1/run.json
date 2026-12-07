@@ -26,9 +26,9 @@
   "timeout_s": 10800,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04b-llamacpp-cuda",
   "kernel_version": 1,
-  "fetch_output_tail": "",
+  "fetch_output_tail": "nloaded to /home/user/quantization_coursework/runs/2026-12-07_04b_llamacpp_cuda_1/output/small/logs/toolkit.log\nDownloading status.json to /home/user/quantization_coursework/runs/2026-12-07_04b_llamacpp_cuda_1/output/small\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04b_llamacpp_cuda_1/output/small/status.json\nKernel log downloaded to /home/user/quantization_coursework/runs/2026-12-07_04b_llamacpp_cuda_1/output/qc-04b-llamacpp-cuda.log \n\n  0%|          | 0.00/2.53k [00:00<?, ?B/s]\n100%|██████████| 2.53k/2.53k [00:00<00:00, 8.58MB/s]\n\n  0%|          | 0.00/20.7k [00:00<?, ?B/s]\n100%|██████████| 20.7k/20.7k [00:00<00:00, 852kB/s]\n\n  0%|          | 0.00/341 [00:00<?, ?B/s]\n100%|██████████| 341/341 [00:00<00:00, 3.29MB/s]\n\n  0%|          | 0.00/706 [00:00<?, ?B/s]\n100%|██████████| 706/706 [00:00<00:00, 6.73MB/s]\n\n  0%|          | 0.00/3.00k [00:00<?, ?B/s]\n100%|██████████| 3.00k/3.00k [00:00<00:00, 17.4MB/s]\n\n  0%|          | 0.00/207 [00:00<?, ?B/s]\n100%|██████████| 207/207 [00:00<00:00, 1.41MB/s]\n\n  0%|          | 0.00/101 [00:00<?, ?B/s]\n100%|██████████| 101/101 [00:00<00:00, 774kB/s]\n\n  0%|          | 0.00/68.0 [00:00<?, ?B/s]\n100%|██████████| 68.0/68.0 [00:00<00:00, 355kB/s]\n\n  0%|          | 0.00/495 [00:00<?, ?B/s]\n100%|██████████| 495/495 [00:00<00:00, 3.54MB/s]\n\n  0%|          | 0.00/16.2k [00:00<?, ?B/s]\n100%|██████████| 16.2k/16.2k [00:00<00:00, 1.06MB/s]\n\n  0%|          | 0.00/723 [00:00<?, ?B/s]\n100%|██████████| 723/723 [00:00<00:00, 3.86MB/s]\n\n  0%|          | 0.00/35.3k [00:00<?, ?B/s]\n100%|██████████| 35.3k/35.3k [00:00<00:00, 112MB/s]\n\n  0%|          | 0.00/3.17k [00:00<?, ?B/s]\n100%|██████████| 3.17k/3.17k [00:00<00:00, 15.4MB/s]\n\n  0%|          | 0.00/4.93k [00:00<?, ?B/s]\n100%|██████████| 4.93k/4.93k [00:00<00:00, 24.7MB/s]\n\n  0%|          | 0.00/1.07k [00:00<?, ?B/s]\n100%|██████████| 1.07k/1.07k [00:00<00:00, 6.26MB/s]\n\n  0%|          | 0.00/2.59k [00:00<?, ?B/s]\n100%|██████████| 2.59k/2.59k [00:00<00:00, 14.2MB/s]\n",
   "quota_after": {
-    "queried_utc": "2026-12-07T17:18:01+00:00",
+    "queried_utc": "2026-12-07T17:58:16+00:00",
     "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
     "gpuQuota": {
       "timeUsed": "4462.690.0s",
@@ -44,5 +44,5 @@
       "minimumTimeAllowed": "72000s"
     }
   },
-  "fetched_utc": "2026-12-07T17:18:01+00:00"
+  "fetched_utc": "2026-12-07T17:58:16+00:00"
 }
