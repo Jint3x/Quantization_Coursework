@@ -112,6 +112,8 @@ Workflow: **get model → quantize → evaluate → save everything**.
   **A T4×2 session counts 1× wall time** (pilot attempt 2: 2086 s run → 2104 s quota).
   Used so far this week: 2104 s (left ≈ 5.4 h until 2026-12-12).
   Owner wants to stay **under ~10 session-hours in total** and finish soon.
+  **Update 2026-12-07 (owner):** the owner says the weekly quota is **30 h** (the API still
+  reports `totalTimeAllowed` 21600 s); total budget for the project: **10–15 GPU session-hours**.
 - The Kaggle API token lives in the agent environment as a **proxy-injected
   secret for `api.kaggle.com`** (Bearer). No env var holds it. The official CLI checks
   the token by sending it in a request body (introspection), which the proxy cannot
