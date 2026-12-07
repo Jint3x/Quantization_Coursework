@@ -147,18 +147,18 @@ evaluation:
       metrics: [exact_match_strict, exact_match_flexible, truncation_rate, mean_output_tokens]
   performance:                     # D20: measure everything that differs between the models
     storage:                       # from the files, no GPU needed
-      - total_size_bytes and per-file sizes; compression ratio vs bf16
-      - bits_per_weight overall and per component (embeddings, attention q/k/v/o, MLP, lm_head, norms)
-      - per-tensor storage type (GGUF: Q4_K/Q6_K/F32...; AWQ: int4 packed + scales + zero points)
-      - overhead of scales/zero points (bytes and % of total)
-      - download time from Hugging Face; SHA-256 of every file
+      - "total_size_bytes and per-file sizes; compression ratio vs bf16"
+      - "bits_per_weight overall and per component (embeddings, attention q/k/v/o, MLP, lm_head, norms)"
+      - "per-tensor storage type (GGUF: Q4_K/Q6_K/F32...; AWQ: int4 packed + scales + zero points)"
+      - "overhead of scales/zero points (bytes and % of total)"
+      - "download time from Hugging Face; SHA-256 of every file"
     loading:
-      - load time to GPU (cold page cache and warm), CPU RAM peak while loading
-      - VRAM per GPU after loading (weights only) and framework/runtime overhead
+      - "load time to GPU (cold page cache and warm), CPU RAM peak while loading"
+      - "VRAM per GPU after loading (weights only) and framework/runtime overhead"
     memory:
-      - peak VRAM per GPU during prefill and decode for every case below
-      - KV cache bytes per token (theory vs measured); max context and max batch that fit
-      - single-GPU fit: quantized models are also run on ONE T4 (bf16 cannot fit)
+      - "peak VRAM per GPU during prefill and decode for every case below"
+      - "KV cache bytes per token (theory vs measured); max context and max batch that fit"
+      - "single-GPU fit: quantized models are also run on ONE T4 (bf16 cannot fit)"
     speed:                         # every (gpus, batch, prompt) case, 3 repeats + 1 warm-up
       gpus: [1, 2]                 # 1 only where the model fits
       batch_sizes: [1, 8, 32]
@@ -166,25 +166,25 @@ evaluation:
       gen_tokens: 128
       repeats: 3
       metrics:
-        - prefill tokens/s and time to first token (TTFT)
-        - decode tokens/s per sequence and aggregate; time per output token (TPOT) p50/p90/p99
-        - end-to-end latency per request
-        - effective memory bandwidth in decode (weight bytes x steps/s) vs T4 peak 320 GB/s (roofline)
+        - "prefill tokens/s and time to first token (TTFT)"
+        - "decode tokens/s per sequence and aggregate; time per output token (TPOT) p50/p90/p99"
+        - "end-to-end latency per request"
+        - "effective memory bandwidth in decode (weight bytes x steps/s) vs T4 peak 320 GB/s (roofline)"
     server_throughput:             # offline batch: fixed set of requests, max throughput
       num_requests: 64
       prompt_tokens: 512
       gen_tokens: 256
     power:                         # nvidia-smi sampled at 10 Hz during every speed case
-      - GPU power (W), utilisation (%), memory used, SM clock, temperature
-      - energy per generated token (J/token)
+      - "GPU power (W), utilisation (%), memory used, SM clock, temperature"
+      - "energy per generated token (J/token)"
     quantization_process:          # Step 5
-      - wall time, peak CPU RAM, peak VRAM, calibration time (AWQ), per-layer timing
+      - "wall time, peak CPU RAM, peak VRAM, calibration time (AWQ), per-layer timing"
     quality_detail:
-      - KLD distribution (median, p90, p99, p99.9, max), KLD vs position in window
-      - top-1 agreement with bf16, probability of the correct token (bf16 vs quantized)
-      - per-subject MMLU accuracy, 95% confidence intervals for every accuracy
-      - answer flips vs bf16 (right->wrong, wrong->right) per benchmark
-      - GSM8K output length distribution and truncation rate
+      - "KLD distribution (median, p90, p99, p99.9, max), KLD vs position in window"
+      - "top-1 agreement with bf16, probability of the correct token (bf16 vs quantized)"
+      - "per-subject MMLU accuracy, 95% confidence intervals for every accuracy"
+      - "answer flips vs bf16 (right->wrong, wrong->right) per benchmark"
+      - "GSM8K output length distribution and truncation rate"
     engines_for_speed: "vLLM for all three if it loads the GGUF on T4; also llama.cpp
       (llama-bench / llama-batched-bench) for an F16 GGUF and Q4_K_M as a second view;
       decided in the pilot"

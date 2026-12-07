@@ -29,8 +29,12 @@ The practical part should produce data that illustrates those sections.
 | `q4km` | GGUF Q4_K_M | llama.cpp, **no imatrix / no calibration data** |
 
 Every model gets: **perplexity, KL divergence (vs BF16), MMLU, HellaSwag, GSM8K**
-plus **performance/size measurements** (file size, bits/weight, peak VRAM, load time,
-prefill/decode tokens/s at batch 1/8/32).
+plus a **very detailed systems comparison** — the owner explicitly asked to analyse
+*all* aspects (tokens/s, storage, VRAM, etc.) so that many differences between the
+three models can be shown: storage and bits/weight per component, load time, VRAM per
+GPU (idle/prefill/decode), KV cache, max context/batch, TTFT/TPOT/prefill/decode at
+batch 1/8/32 and prompt 128/512/2048, offline throughput, power and J/token, 1×T4 vs
+2×T4, quantization cost. Full list: `config/experiment.yaml` → `evaluation.performance` (D20).
 
 Workflow: **get model → quantize → evaluate → save everything**.
 
@@ -140,6 +144,8 @@ Workflow: **get model → quantize → evaluate → save everything**.
 - GitHub: repo `Jint3x/Quantization_Coursework` (public, default branch `main`). Push
   access works since 2026-12-07 (remote URL uses the mixed-case name). Push only as part
   of a step the owner approved.
+- **Lesson:** in shell commands, chain `git commit` after validation with `&&` (a broken
+  YAML was once committed because the commit ran on its own line; fixed in the next commit).
 - Agent environment also allows `us.aws.cdn.hf.co` (HF file CDN) for local testing.
 
 ## 7. Planned steps and status
