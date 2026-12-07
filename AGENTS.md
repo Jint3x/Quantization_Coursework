@@ -296,6 +296,11 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
   and `tools/dryrun_<name>.py` (stubbed full control-flow run) if present; write a dry-run
   script for every new step orchestrator (Step 5/6). Attempt 4 died on a NameError after 4 s
   (13 s quota) — that is what this prevents.
+- **Queue pattern (2026-12-07):** pilot attempts 2, 4, 6 got a T4×2 within ~10–20 s of the push;
+  attempts 1, 3, 5 stayed QUEUED (4, 30, 5 min) until the owner cancelled them. Each run pushed
+  right after a cancel started at once; runs pushed after a finished/errored session hung.
+  Unconfirmed hypothesis. Practical rule: if a push is still QUEUED after ~3 min, tell the
+  owner (they have been cancelling and asking for a re-push, which then started promptly).
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
 
