@@ -1,0 +1,32 @@
+# Exact versions of everything used. "TBD" values are filled from the
+# environment snapshots of the pilot (Step 4) and then frozen.
+# Each run also stores its own full `pip freeze` under runs/<...>/env/.
+
+model:
+  ibm-granite/granite-4.2-8b: a7042144125ce5ae64f89610e8289647fc000b9a
+
+kaggle:
+  docker_image: TBD
+  python: TBD
+  cuda: TBD
+  nvidia_driver: TBD
+
+packages:
+  torch: TBD
+  transformers: TBD
+  accelerate: TBD
+  llmcompressor: TBD
+  compressed-tensors: TBD
+  vllm: TBD
+  lm_eval: TBD
+  llama-cpp-python: TBD
+  datasets: TBD
+  huggingface_hub: TBD
+
+llama_cpp:
+  repo: https://github.com/ggml-org/llama.cpp
+  commit: TBD
+  build_flags: "-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75"
+
+agent_side:
+  kaggle_cli: "2.2.5"   # used via tools/kaggle_cli.py from the agent container

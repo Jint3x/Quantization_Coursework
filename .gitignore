@@ -1,0 +1,27 @@
+# Secrets: never commit
+.env
+*.env
+kaggle.json
+access_token
+**/.kaggle/
+*.token
+
+# Model weights: they live on Hugging Face, not in git
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+hf_cache/
+models/**/weights/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local scratch
+tmp/
+scratch/

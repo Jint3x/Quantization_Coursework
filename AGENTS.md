@@ -1,0 +1,171 @@
+# AGENTS.md — briefing for AI agents / future sessions
+
+This file records everything agreed with the project owner so that a new session
+can continue without re-asking. **Read it fully before doing anything.** Keep it
+up to date: when a decision changes or a step finishes, update this file and
+`JOURNAL.md` in the same commit.
+
+---
+
+## 1. What this project is
+
+University coursework (practical part) on **LLM quantization**. The owner
+(GitHub `Jint3x`, Hugging Face `Jint3x`, Kaggle `jint3x`) has already written
+the theory part in Bulgarian (`LLM_Quantization_Coursework_Draft_BG_Checkpoint_2.docx`,
+not in this repo): §1 inference and resource costs, §2.1 why quantize (size, VRAM,
+speed, KV cache, cost), §2.2.1–2.2.13 number formats, scale/zero-point, symmetric vs
+asymmetric, granularity, uniform vs non-uniform, W×A× notation, static vs dynamic,
+PTQ/QAT/QAD, **calibration (§2.2.9)**, mixed precision (Q4_K_M recipes, §2.2.10),
+KV-cache quantization, hardware vs software quantization (Marlin, memory- vs
+compute-bound, Fig. 15), format names (GGUF, safetensors/compressed-tensors).
+The practical part should produce data that illustrates those sections.
+
+**Goal:** compare three versions of `ibm-granite/granite-4.2-8b`:
+
+| ID | Model | How produced |
+|---|---|---|
+| `bf16` | Original BF16 weights from Hugging Face | downloaded (run in FP16 on T4, see §4) |
+| `awq` | AWQ W4A16, group 128, asymmetric | llm-compressor, calibration mix (b) |
+| `q4km` | GGUF Q4_K_M | llama.cpp, **no imatrix / no calibration data** |
+
+Every model gets: **perplexity, KL divergence (vs BF16), MMLU, HellaSwag, GSM8K**
+plus **performance/size measurements** (file size, bits/weight, peak VRAM, load time,
+prefill/decode tokens/s at batch 1/8/32).
+
+Workflow: **get model → quantize → evaluate → save everything**.
+
+## 2. Hard requirements from the owner
+
+- **All quantization and evaluation runs on Kaggle, 2× NVIDIA T4** (`machine_shape:
+  NvidiaTeslaT4` = T4×2). Not locally, not in the agent container.
+- **This GitHub repo is the complete record**: all code, settings, data manifests,
+  logs, raw and processed results, environment snapshots, failures included.
+  It must be enough to replicate or follow the project and is the main
+  source for diagrams and the write-up afterwards.
+- **Track every tool and version used** (`config/versions.yaml`, per-run snapshots).
+- **Log as much as possible**, especially things that illustrate §2 of the coursework.
+- **Language: all prose in Bulgarian, all diagram text in English.** Code,
+  identifiers and comments are in English. (This AGENTS.md is English because it is
+  for agents.)
+- **Step-by-step working mode:** before each step, the agent describes what it
+  will do and **waits for the owner's explicit go-ahead**. One step at a time, then report.
+- Owner preference: write math formulas in LaTeX.
+
+## 3. Agreed decisions (with reasons in `docs/decisions.md`)
+
+- Model: `ibm-granite/granite-4.2-8b`, **revision pinned to
+  `a7042144125ce5ae64f89610e8289647fc000b9a`** (last modified 2026-10-20). Apache-2.0, not gated.
+- K-quant: **Q4_K_M** (the owner first wrote "k4_m_0"; confirmed Q4_K_M), no imatrix.
+- AWQ: **W4A16, group_size 128, asymmetric (zero-point)**, made with **llm-compressor**
+  (AutoAWQ is deprecated). Embeddings and `lm_head` stay 16-bit.
+- AWQ calibration: **option (b), diverse mix, 256 samples × 1024 tokens**
+  (chat, maths/reasoning, code, English web, multilingual), no overlap with any eval set.
+  Mix details in `config/experiment.yaml`.
+- Perplexity + KLD: WikiText-2 (raw) test, 2048-token non-overlapping windows,
+  identical token IDs for all models. **KLD is exact over the full vocabulary**:
+  the FP16 reference is loaded in the same session as the quantized model and
+  per-token values are saved (no on-disk reference logits, ~58 GB would be needed).
+- Benchmarks (fixed subsets, same items for all models, seed 1234; sizes are
+  provisional and may be enlarged after the pilot measures throughput):
+  - MMLU 5-shot, 20 questions × 57 subjects = 1140, log-likelihood scoring.
+  - HellaSwag 0-shot, 1000 items, acc_norm.
+  - GSM8K: 250 items, 8-shot CoT, chat template with **thinking disabled**
+    (`enable_thinking=False`), **greedy**, **max 500 new tokens**. Responses hitting the
+    limit are flagged (`truncated=true`), answer extraction is still attempted; no
+    answer = wrong; the truncation rate per model is reported as a metric.
+  - IBM recommends temperature 1.0 / top_p 0.95; we deliberately use greedy for
+    reproducibility (documented deviation).
+- Statistical caveat to report: with n≈1000, accuracy SE ≈ 1.5 pp, so benchmark
+  differences may be insignificant; PPL/KLD are the sensitive metrics.
+- Model weights go to **Hugging Face (public)**: `Jint3x/granite-4.2-8b-AWQ-W4A16`
+  and `Jint3x/granite-4.2-8b-Q4_K_M-GGUF`. GitHub stores checksums, sizes and links,
+  never weights. Upload is done **from the agent container** (Kaggle output → container
+  → HF), so no HF secret is needed on Kaggle. Repos are created via API.
+
+## 4. Technical facts discovered
+
+- Architecture: **dense `GraniteForCausalLM`** (model_type `granite`), *not* the hybrid
+  Mamba of Granite 4.0-H. 40 layers, hidden 4096, 32 heads / 8 KV heads (GQA),
+  MLP 12800 (SwiGLU), RMSNorm, RoPE θ=1e7, vocab 100352, **untied** embeddings,
+  ~8.8B params, BF16 safetensors = 17.58 GB (4 shards).
+- Reasoning model: `<think>…</think>`, thinking **on by default** in the chat template;
+  disabled by `enable_thinking=False` (prompt ends with `<|im_start|>assistant\n<think></think>`).
+  Base model: Granite-4.1-8B-Base. Card recommends vLLM ≥ 0.20.
+- Tokenizer: GPT2Tokenizer, BOS `<s>` (id 100283), EOS/PAD `<|im_end|>` (id 100257),
+  `add_bos_token` unset → we add BOS explicitly where needed (decision in docs).
+- **T4 has no native BF16** (compute capability 7.5) and 17.6 GB does not fit in one
+  T4 (~15 GB usable) → the original runs in **FP16 split over both GPUs**. Must be stated
+  in the methodology. Marlin kernels need sm80 → AWQ on T4 uses slower kernels.
+- Kaggle limits: 12 h max per session, `/kaggle/working` output ≤ 20 GB (use `/tmp`
+  for big intermediates, e.g. the BF16 GGUF), ~29 GB RAM, 4 CPU cores.
+
+## 5. Kaggle access and quota
+
+- Kaggle user: **`jint3x`**. Account is phone-verified (internet in notebooks OK).
+- **GPU quota measured via API on 2026-12-07: 6 h/week (21600 s), refresh Saturdays
+  00:00 UTC** (next: 2026-12-12). The owner believed it was 30 h/week; the API says 6 h.
+  Not yet known whether a T4×2 session counts 1× or 2×; measure quota before/after the pilot.
+  Owner wants to stay **under ~10 session-hours in total** and finish soon.
+- The Kaggle API token lives in the agent environment as a **proxy-injected
+  secret for `api.kaggle.com`** (Bearer). No env var holds it. The official CLI checks
+  the token by sending it in a request body (introspection), which the proxy cannot
+  fill, so use **`tools/kaggle_cli.py`** (skips introspection, sets username) — e.g.
+  `python -I tools/kaggle_cli.py kernels list --mine`. The owner's tokens expire in
+  ~24 h; if calls return 401, ask the owner to save a fresh token via the credential form.
+  **Never ask for or paste keys in chat; never commit them.**
+- Quota check: `kagglesdk` → `kernels_api_client.get_accelerator_quota_statistics`.
+- Caching plan (to save GPU quota and time):
+  1. Free **CPU sessions** do all non-GPU work: dataset subsets, calibration mix,
+     tokenized WikiText, wheelhouse of pinned packages, BF16 weight cache; chained into
+     later notebooks via `kernel_sources` (kernel outputs mounted under `/kaggle/input`).
+  2. llama.cpp CUDA build (sm_75 only) compiled once and reused (try in a CPU session if
+     `nvcc` exists there).
+  3. GGUF conversion + Q4_K_M quantization run on CPU **in parallel with AWQ** inside the
+     T4×2 quantization session (satisfies "on Kaggle T4×2", costs no extra GPU time).
+  4. Notebooks pushed and run headless via the API (no idle editor time); results are
+     written incrementally and sessions can resume.
+  5. If the account allows two concurrent GPU sessions, run independent steps in parallel.
+- Session-hour estimate: pilot ~0.5, quantization ~1.5, eval bf16 ~1 / awq ~1.25 /
+  q4km ~1.5, reserve ~2 → ~8 h. With 6 h/week: pilot + quantization + bf16 + awq eval
+  this week, q4km eval after the Saturday refresh.
+
+## 6. Other access
+
+- Hugging Face: proxy-injected fine-grained token for `huggingface.co` (user `Jint3x`,
+  has repo write). Libraries that need a token variable: set a placeholder
+  (`HF_TOKEN=hf_proxy_injected`), the proxy overwrites the header.
+- Network hosts allowed in the agent environment: kaggle.com, www.kaggle.com,
+  api.kaggle.com, storage.googleapis.com, huggingface.co and HF CDN/xet hosts.
+- GitHub: repo `Jint3x/quantization_coursework` (public). As of 2026-12-07 the session
+  could clone but **push was refused** (Claude GitHub App not installed / account not
+  connected). The owner must connect GitHub at https://claude.ai/connect-github.
+  Until then: commit locally.
+
+## 7. Planned steps and status
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
+| 2 | Push to GitHub (needs access fixed) | blocked: GitHub access |
+| 3 | Kaggle CPU preparation session (data, calibration, wheels, weight cache) | pending |
+| 4 | Pilot on T4×2 (~0.5 h): toolchain, engines, throughput, quota accounting | pending |
+| 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
+| 6 | Evaluations: bf16, awq, q4km | pending |
+| 7 | HF upload, collect results, tidy tables | pending |
+| 8 | Analysis/diagrams (later, with the owner) | pending |
+
+Open technical risks to check in the pilot: vLLM support on T4 (sm75) for this model;
+running the GGUF model under the same benchmark harness (try vLLM GGUF loader first,
+fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions.
+
+## 8. Repository conventions
+
+- `config/experiment.yaml` is the single source of truth for settings; code reads it.
+- Each Kaggle run → `runs/<YYYY-MM-DD>_<step>_<n>/` with logs, environment snapshot
+  (pip freeze, nvidia-smi, CPU/RAM, image), timings, quota before/after, Kaggle
+  kernel ref + version, git commit of the code used. **Runs are immutable**; reruns get a
+  new folder; failed runs are kept and explained in `JOURNAL.md`.
+- Raw outputs: `results/raw/<model_id>/`; combined tidy CSVs: `results/tables/`.
+- Per-token data as compressed Parquet; no file > ~50 MB in git.
+- Kaggle notebooks run code from this public repo **at a pinned commit** (recorded in the run folder).
+- Commits end with the attribution trailer required by the session.

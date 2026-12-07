@@ -1,0 +1,146 @@
+# Single source of truth for all experiment settings.
+# Every Kaggle run copies this file into its runs/<...>/ folder.
+# Values marked "provisional" may change after the pilot (Step 4); any change is
+# recorded in docs/decisions.md and JOURNAL.md.
+
+project:
+  name: granite-4.2-8b-quantization
+  seed: 1234
+  hardware: "Kaggle, 2x NVIDIA T4 (16 GB each, compute capability 7.5)"
+
+model:
+  hf_id: ibm-granite/granite-4.2-8b
+  revision: a7042144125ce5ae64f89610e8289647fc000b9a   # pinned commit, 2026-10-20
+  architecture: GraniteForCausalLM
+  params_billion: 8.8
+  weights_dtype: bfloat16
+  compute_dtype_on_t4: float16      # T4 has no native BF16; see docs/decisions.md
+  bos_token_id: 100283              # <s>
+  eos_token_id: 100257              # <|im_end|>
+
+models:                              # the three models under test
+  bf16:
+    description: "Original BF16 weights (run in FP16 on T4)"
+    source: hf
+  awq:
+    description: "AWQ W4A16, group 128, asymmetric"
+    hf_repo: Jint3x/granite-4.2-8b-AWQ-W4A16
+  q4km:
+    description: "GGUF Q4_K_M, no imatrix"
+    hf_repo: Jint3x/granite-4.2-8b-Q4_K_M-GGUF
+
+quantization:
+  awq:
+    tool: llm-compressor
+    scheme: W4A16_ASYM
+    num_bits: 4
+    group_size: 128
+    symmetric: false               # zero-point per group
+    targets: [Linear]
+    ignore: [lm_head]              # embeddings are not Linear, stay 16-bit too
+    calibration:
+      num_samples: 256
+      max_seq_len: 1024
+      pack: false                  # one sample per sequence, truncated at max_seq_len
+      shuffle_seed: 1234
+      # Option (b): diverse mix. Counts sum to num_samples.
+      # Provisional sources; verified and frozen in Step 3 (data/calibration/).
+      mix:
+        - name: chat
+          dataset: HuggingFaceH4/ultrachat_200k
+          split: train_sft
+          count: 77
+          format: chat_template      # Granite chat template, enable_thinking=False
+        - name: math_reasoning
+          dataset: project-numina/NuminaMath-CoT   # moved from AI-MO/NuminaMath-CoT
+          split: train
+          count: 51
+          filter: "source != 'gsm8k'"  # avoid anything derived from GSM8K
+          format: chat_template
+        - name: code
+          dataset: bigcode/self-oss-instruct-sc2-exec-filter-50k   # ungated (the-stack-smol is gated)
+          split: train
+          count: 38
+          format: chat_template      # instruction + code answer
+        - name: english_web
+          dataset: HuggingFaceFW/fineweb-edu
+          config: sample-10BT
+          split: train
+          count: 51
+          format: raw
+        - name: multilingual_web
+          dataset: HuggingFaceFW/fineweb-2
+          configs: [bul_Cyrl, deu_Latn, fra_Latn, spa_Latn, jpn_Jpan, cmn_Hani]
+          split: train
+          count: 39
+          format: raw
+      exclude_overlap_with: [wikitext-2 test, mmlu, hellaswag, gsm8k]
+  gguf:
+    tool: llama.cpp
+    convert_from: hf_bf16          # convert_hf_to_gguf.py --outtype bf16
+    quant_type: Q4_K_M
+    imatrix: false                 # deliberately no importance matrix / calibration
+    nthreads: 4
+
+evaluation:
+  perplexity:
+    dataset: Salesforce/wikitext
+    config: wikitext-2-raw-v1
+    split: test
+    join: "\n\n"
+    window: 2048                   # tokens per window, non-overlapping
+    prepend_bos: true              # BOS added to each window and not scored
+    max_windows: null              # null = all
+  kl_divergence:
+    reference: bf16
+    same_tokens_as: perplexity
+    vocab: full                    # exact KL over all 100352 tokens
+    per_token_outputs: [nll, kld, top1_match, p_correct_ref, p_correct_q]
+  benchmarks:
+    harness: lm-evaluation-harness
+    mmlu:
+      dataset: cais/mmlu
+      num_fewshot: 5               # few-shot examples from the dev split
+      per_subject: 20              # provisional; 57 subjects -> 1140 questions
+      metric: acc
+    hellaswag:
+      dataset: Rowan/hellaswag
+      split: validation
+      num_fewshot: 0
+      limit: 1000                  # provisional
+      metric: acc_norm
+    gsm8k:
+      dataset: openai/gsm8k
+      config: main
+      split: test
+      limit: 250
+      num_fewshot: 8               # standard chain-of-thought exemplars
+      chat_template: true
+      fewshot_as_multiturn: true
+      enable_thinking: false
+      do_sample: false             # greedy (IBM recommends T=1.0, top_p=0.95; deviation documented)
+      max_new_tokens: 500
+      log_truncation: true         # flag responses that hit max_new_tokens
+      metrics: [exact_match_strict, exact_match_flexible, truncation_rate, mean_output_tokens]
+  performance:
+    prompt_tokens: 512
+    gen_tokens: 128
+    batch_sizes: [1, 8, 32]
+    repeats: 3
+    record: [file_size_bytes, bits_per_weight, load_time_s, peak_vram_bytes_per_gpu,
+             prefill_tokens_per_s, decode_tokens_per_s]
+
+engines:                           # provisional, confirmed by the pilot
+  ppl_kld:
+    bf16: transformers
+    awq: transformers
+    q4km: llama-cpp-python
+  benchmarks_and_performance:
+    bf16: vllm
+    awq: vllm
+    q4km: "vllm-gguf, fallback llama.cpp"
+
+logging:
+  per_sample: true                 # lm-eval --log_samples
+  environment_snapshot: [pip_freeze, nvidia_smi, cpu_ram, kaggle_image, git_commit]
+  quota_before_after: true
