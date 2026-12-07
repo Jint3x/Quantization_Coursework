@@ -16,7 +16,13 @@ import sys
 os.environ.setdefault("KAGGLE_API_TOKEN", "KGAT_proxy_injected")  # placeholder, replaced by the proxy
 USERNAME = os.environ.get("KAGGLE_USERNAME", "jint3x")
 
-from kaggle.api.kaggle_api_extended import KaggleApi  # noqa: E402
+import contextlib  # noqa: E402
+import io  # noqa: E402
+
+# Importing the package runs one sign-in attempt before the patch below exists;
+# it fails harmlessly and prints help text, so silence it.
+with contextlib.redirect_stdout(io.StringIO()):
+    from kaggle.api.kaggle_api_extended import KaggleApi  # noqa: E402
 
 KaggleApi._introspect_token = lambda self, token: USERNAME
 
