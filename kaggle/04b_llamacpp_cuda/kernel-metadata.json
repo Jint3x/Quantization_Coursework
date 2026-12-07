@@ -1,0 +1,15 @@
+{
+  "id": "jint3x/qc-04b-llamacpp-cuda",
+  "title": "qc-04b-llamacpp-cuda",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -24,7 +24,7 @@ from quantlab import env  # noqa: E402
 from quantlab.steps import pilot_gpu as pg  # noqa: E402
 
 CALLS: list[str] = []
-FAKE_FILES = [Path("/tmp/awq3b/config.json"), Path("/tmp/g3b-q4km.gguf")]
+FAKE_FILES: list[Path] = []
 
 
 def stub(name, orig, result=None, side=None):
@@ -58,9 +58,9 @@ def main() -> int:
     try:
         pg.locate_cache = stub("locate_cache", pg.locate_cache, side=set_cache)
         pg.choose_eval_variant = stub("choose_eval_variant", pg.choose_eval_variant, side=set_variant)
-        for n in ["clone_llama_src", "start_cuda_build", "install_uv", "make_venv", "venv_convert",
+        for n in ["clone_llama_src", "prepare_llama_bins", "install_uv", "make_venv", "venv_convert",
                   "download_small_model", "copy_bf16_local", "probe", "write_wikitext_txt", "gguf_small",
-                  "check_build", "finish_cuda_build", "llama_cuda_tests", "mount_read_speed"]:
+                  "llama_cuda_tests", "mount_read_speed"]:
             setattr(pg, n, stub(n, getattr(pg, n)))
         pg.free_gpus = lambda ctx: []
         env.snapshot = stub("environment", env.snapshot)

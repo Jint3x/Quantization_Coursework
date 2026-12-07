@@ -217,3 +217,11 @@ prep:                              # Step 3, Kaggle CPU session (no GPU quota)
     common_flags: ["-DBUILD_SHARED_LIBS=OFF", "-DLLAMA_CURL=OFF", "-DGGML_NATIVE=OFF",
                    "-DGGML_AVX2=ON", "-DGGML_FMA=ON", "-DGGML_F16C=ON", "-DCMAKE_BUILD_TYPE=Release"]
     cuda_flags: ["-DGGML_CUDA=ON", "-DCMAKE_CUDA_ARCHITECTURES=75"]
+    # Step 4b: CUDA build in a free CPU session with the CUDA 13.0 toolkit from PyPI
+    # (same nvcc 13.0.88 as the Kaggle GPU image). No libcuda stub in the pip toolkit ->
+    # GGML_CUDA_NO_VMM=ON (legacy memory pool instead of CUDA virtual memory management).
+    cuda_cpu_build:
+      extra_flags: ["-DGGML_CUDA_NO_VMM=ON"]
+      toolkit_pip: ["nvidia-cuda-nvcc==13.0.88", "nvidia-cuda-runtime==13.0.96", "nvidia-cublas==13.0.2.14",
+                    "nvidia-cuda-cccl==13.0.85", "nvidia-cuda-crt==13.0.88", "nvidia-nvvm==13.0.88",
+                  "nvidia-nvml-dev==13.0.87"]   # header only; ggml-cuda loads libnvidia-ml at runtime

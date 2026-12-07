@@ -1,0 +1,67 @@
+{
+  "versions": {
+    "llmcompressor": "0.15.0",
+    "compressed_tensors": "0.20.1",
+    "transformers": "5.21.0",
+    "torch": "2.13.0+cu129"
+  },
+  "n_samples": 32,
+  "seq_len": 512,
+  "dtype": "float16",
+  "patch": {
+    "patched": "AWQModifier._compute_loss: same MSE, accumulated in float32 per batch"
+  },
+  "calibration_tokens": 13034,
+  "calibration_sources": [
+    "chat",
+    "code",
+    "english_web",
+    "math_reasoning",
+    "multilingual_web"
+  ],
+  "load_s": 32.3,
+  "loss_stats": {
+    "calls": 2400,
+    "nonfinite_reference_values": 0,
+    "nonfinite_quant_values": 0,
+    "max_abs_reference": 12392.0
+  },
+  "oneshot_s": 321.9,
+  "vram_peak_mib": 1337,
+  "cpu_ram_peak_mib": 9428,
+  "save_s": 14.0,
+  "saved_bytes": 2669636595,
+  "quantization_config": {
+    "config_groups": {
+      "group_0": {
+        "format": "pack-quantized",
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "dynamic": false,
+          "group_size": 128,
+          "num_bits": 4,
+          "observer": "memoryless_minmax",
+          "strategy": "group",
+          "symmetric": false,
+          "type": "int"
+        }
+      }
+    },
+    "format": "pack-quantized",
+    "global_compression_ratio": null,
+    "ignore": [
+      "lm_head"
+    ],
+    "kv_cache_scheme": null,
+    "moe_sparsity_config": null,
+    "quant_method": "compressed-tensors",
+    "quantization_status": "compressed",
+    "sparsity_config": {},
+    "transform_config": {},
+    "version": "0.20.1"
+  }
+}

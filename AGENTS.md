@@ -158,7 +158,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 1 | Repo skeleton, configs, AGENTS/JOURNAL/docs drafts | done (local commit) |
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
-| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempts 1–9 done/failed/cancelled (see JOURNAL); **attempt 10 pushed 16:32 UTC (kernel version 11), left in queue by owner's choice** (§10) |
+| 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **in progress** — attempts 1–10 done/failed/cancelled (see JOURNAL); attempt 11 + Step 4b prepared, waiting for owner's go (§10) |
 | 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | pending |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
@@ -305,15 +305,20 @@ real speeds/timings to fix the final plan & GPU budget. Then report + propose St
 - Note: `kernel_sources` mounts the **latest** version's output of a kernel; a later failed
   version of the same kernel would replace what downstream notebooks see.
 
-### RESUME HERE (state at 2026-12-07 16:33 UTC)
-- Attempt 10 = `runs/2026-12-07_04_pilot_gpu_10`, kernel `jint3x/qc-04-pilot-gpu` version 11,
-  code commit = `code_commit` in its run.json. Owner said: push and **let it sit in the queue**.
-- When it ends: `python -I tools/kaggle_run.py fetch runs/2026-12-07_04_pilot_gpu_10 --pattern
-  '^(small/|qc-04-pilot-gpu\.log)'` (scratchpad venv python), read `output/small/status.json`
-  and logs, write the JOURNAL entry (Bulgarian), update AGENTS/versions/decisions, commit+push,
-  then report to the owner and propose Step 5 + final measurement grid within 10–15 GPU h.
-- GPU used so far: 2443 s (≈0.68 h). If it fails: fix, preflight, ask/tell owner, re-push.
-- If a run stays QUEUED > ~3 min, tell the owner (they decide whether to cancel/re-push).
+### RESUME HERE (state at 2026-12-07 ~17:30 UTC)
+- Attempt 10 (runs/2026-12-07_04_pilot_gpu_10, 2019 s GPU) confirmed vLLM BF16 TP2, HF FP16 PPL,
+  AWQ 3B with patch, GGUF F16 convert; failed at `llama-quantize` (exec bit lost in kernel output).
+  GPU used so far: 4463 s (≈1.24 h).
+- New **Step 4b** (free CPU session): `kaggle/04b_llamacpp_cuda/`, `src/quantlab/steps/build_llamacpp_cuda.py`,
+  CUDA 13.0 toolkit from PyPI (`prep.llama_cpp.cuda_cpu_build` in experiment.yaml, incl.
+  `nvidia-nvml-dev` for `nvml.h`), output `cache/llama.cpp-cuda.tar.gz` (tar keeps exec bit).
+  Dry run: `tools/dryrun_llamacpp.py`.
+- **Attempt 11** of the pilot: kernel_sources = qc-03-prep-cpu + qc-04b-llamacpp-cuda; no GPU build;
+  CPU tools copied+chmod to /tmp; 8B checks in CONFIRMED; order: llama bins → GGUF 3B → llama.cpp
+  CUDA tests (bench 1/2 GPU, perplexity + KLD) → venvs → AWQ 3B → vLLM AWQ 3B → vLLM GGUF 3B.
+- Order of pushes once the owner says go: 4b first (`prepare 04b_llamacpp_cuda`, push without
+  accelerator, `--timeout 10800`), wait until COMPLETE, then the pilot (`--accelerator NvidiaTeslaT4
+  --timeout 3600`). Pending owner decision: AWQ 8B calibration size (full 161,606 tokens ≈ 2.8 h est.).
 
 ### Open design issue (to decide with the owner after the pilot)
 KLD "exact over full vocab with reference co-loaded" (D7) does not fit if the quantized
