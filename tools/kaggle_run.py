@@ -63,7 +63,7 @@ def prepare(step: str) -> Path:
     src = ROOT / "kaggle" / step
     if git("status", "--porcelain", "--", "src", "config", "kaggle", "tools"):
         raise SystemExit("commit src/, config/, kaggle/ and tools/ first: the run must use pushed code")
-    git("fetch", "-q", "origin", "main")
+    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
     commit = git("rev-parse", "HEAD")
     if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", commit, "origin/main"]).returncode:
         raise SystemExit(f"HEAD {commit} is not on origin/main yet: push it first")
