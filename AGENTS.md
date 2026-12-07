@@ -107,13 +107,13 @@ Workflow: **get model → quantize → evaluate → save everything**.
 ## 5. Kaggle access and quota
 
 - Kaggle user: **`jint3x`**. Account is phone-verified (internet in notebooks OK).
-- **GPU quota measured via API on 2026-12-07: 6 h/week (21600 s), refresh Saturdays
-  00:00 UTC** (next: 2026-12-12). The owner believed it was 30 h/week; the API says 6 h.
+- **GPU quota: 30 h/week** (owner's Kaggle dashboard, screenshot 2026-12-07: "Kaggle GPU
+  00:35 / 30 hrs", TPU 0 / 20 hrs). Refresh Saturdays 00:00 UTC (API `quotaRefreshTime`).
+  The API field `gpuQuota.totalTimeAllowed` = 21600 s is **not** the weekly limit (meaning
+  unknown; an earlier note wrongly read it as 6 h/week). `gpuQuota.timeUsed` does match the
+  dashboard (2104 s = 00:35), so use it for before/after accounting.
   **A T4×2 session counts 1× wall time** (pilot attempt 2: 2086 s run → 2104 s quota).
-  Used so far this week: 2104 s (left ≈ 5.4 h until 2026-12-12).
-  Owner wants to stay **under ~10 session-hours in total** and finish soon.
-  **Update 2026-12-07 (owner):** the owner says the weekly quota is **30 h** (the API still
-  reports `totalTimeAllowed` 21600 s); total budget for the project: **10–15 GPU session-hours**.
+  **Project budget set by the owner: 10–15 GPU session-hours in total**, finish soon.
 - The Kaggle API token lives in the agent environment as a **proxy-injected
   secret for `api.kaggle.com`** (Bearer). No env var holds it. The official CLI checks
   the token by sending it in a request body (introspection), which the proxy cannot
@@ -134,8 +134,8 @@ Workflow: **get model → quantize → evaluate → save everything**.
      written incrementally and sessions can resume.
   5. If the account allows two concurrent GPU sessions, run independent steps in parallel.
 - Session-hour estimate: pilot ~0.5, quantization ~1.5, eval bf16 ~1 / awq ~1.25 /
-  q4km ~1.5, reserve ~2 → ~8 h. With 6 h/week: pilot + quantization + bf16 + awq eval
-  this week, q4km eval after the Saturday refresh.
+  q4km ~1.5, reserve ~2 → ~8 h; the 10–15 h budget leaves room for the D20 systems grid.
+  The weekly quota (30 h) is not the constraint; the owner's budget is.
 
 ## 6. Other access
 
