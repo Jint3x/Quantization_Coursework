@@ -1,0 +1,12 @@
+$ CUDA_VISIBLE_DEVICES=0 /tmp/llama-cuda/bin/llama-perplexity -m /tmp/g3b-f16.gguf -f /tmp/wiki.test.raw -c 2048 --chunks 4 -ngl 99 --kl-divergence-base /tmp/g3b-kld-base.bin
+0.02.360.697 I cmn          init: llama threadpool init, n_threads = 2
+0.02.508.318 I 
+0.02.508.399 I system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CUDA : ARCHS = 750 | NO_VMM = 1 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.508.509 I perplexity: saving all logits to /tmp/g3b-kld-base.bin
+0.02.508.518 I perplexity: tokenizing the input ..
+0.02.955.442 I perplexity: tokenization took 446.915 ms
+0.02.955.779 I perplexity: calculating perplexity over 4 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.04.436.518 I perplexity: 1.20 seconds per pass - ETA 0.07 minutes
+[1]14.8188,[2]18.7104,[3]18.9942,[4]17.5680,
+0.09.043.056 I Final estimate: PPL = 17.5680 +/- 0.88448
+

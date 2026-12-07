@@ -1,0 +1,4 @@
+$ /tmp/llama-cuda/bin/llama-bench -m /tmp/g3b-q4km.gguf -m /tmp/g3b-f16.gguf -ngl 99 -p 512 -n 128 -r 3 -o json > /kaggle/working/small/probes/llama_bench_3b_2gpu.json
+ggml_cuda_init: found 2 CUDA devices (Total VRAM: 29823 MiB):
+  Device 0: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB
+  Device 1: Tesla T4, compute capability 7.5, VMM: no, VRAM: 14911 MiB

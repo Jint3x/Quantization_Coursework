@@ -1,0 +1,124 @@
+{
+  "model": "/tmp/awq3b",
+  "name": "awq3b",
+  "tp": 1,
+  "errors": {},
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0"
+  },
+  "load_s": 178.2,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 13007,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "chat": [
+    {
+      "prompt": "What is the capital of Bulgaria? Answer in one sentence.",
+      "output": "The capital of Bulgaria is Sofia.",
+      "tokens": 8,
+      "prompt_tokens": 27
+    },
+    {
+      "prompt": "A shop sells pens at 3 for $2. How much do 12 pens cost? Show the steps briefly.",
+      "output": "The price is 3 pens for $2.\n\nSo, cost per pen = $2 ÷ 3 = $2/3 per pen.\n\nFor 12 pens:  \n12 × ($2/3) = 12 × 2/3 = 8.\n\nAlternatively, since 3 pens cost $2,  \n12 pens = (12 ÷ 3) × $2 = 4 × $2 = $8.\n\n**Answer: $8.**",
+      "tokens": 107,
+      "prompt_tokens": 39
+    },
+    {
+      "prompt": "Write one sentence explaining what quantization of a neural network is.",
+      "output": "Quantization of a neural network involves reducing the precision of the model's numerical parameters (e.g., from 32-bit floating point to 8-bit integers) to make it more efficient and smaller for faster inference.",
+      "tokens": 47,
+      "prompt_tokens": 28
+    }
+  ],
+  "speed": [
+    {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 128,
+      "prefill_s": 0.256,
+      "prefill_tok_per_s": 1999.8,
+      "ttft_s_approx": 0.256,
+      "full_s": 2.0757,
+      "decode_tok_per_s_aggregate": 69.8,
+      "decode_tok_per_s_per_seq": 69.79,
+      "tpot_ms_approx": 14.33,
+      "power": {
+        "gpu0": {
+          "samples": 17,
+          "power_w_mean": 67.1,
+          "power_w_max": 71.91,
+          "util_mean": 99.8,
+          "mem_mib_max": 13007.0,
+          "sm_mhz_mean": 1073,
+          "energy_j": 139.2
+        },
+        "gpu1": {
+          "samples": 16,
+          "power_w_mean": 10.4,
+          "power_w_max": 11.34,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 21.6
+        },
+        "energy_j_total": 160.8
+      },
+      "joules_per_generated_token": 1.256
+    },
+    {
+      "batch": 8,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 1024,
+      "prefill_s": 2.0891,
+      "prefill_tok_per_s": 1960.6,
+      "ttft_s_approx": 2.0891,
+      "full_s": 5.1849,
+      "decode_tok_per_s_aggregate": 328.2,
+      "decode_tok_per_s_per_seq": 41.02,
+      "tpot_ms_approx": 24.38,
+      "power": {
+        "gpu0": {
+          "samples": 42,
+          "power_w_mean": 65.4,
+          "power_w_max": 74.21,
+          "util_mean": 99.8,
+          "mem_mib_max": 13369.0,
+          "sm_mhz_mean": 1151,
+          "energy_j": 339.1
+        },
+        "gpu1": {
+          "samples": 42,
+          "power_w_mean": 10.4,
+          "power_w_max": 11.14,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 54.1
+        },
+        "energy_j_total": 393.2
+      },
+      "joules_per_generated_token": 0.384
+    }
+  ],
+  "gpu_mem_after_speed": {
+    "gpu0": {
+      "used_mib": 13369,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  }
+}

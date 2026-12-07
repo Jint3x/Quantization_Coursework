@@ -1,0 +1,124 @@
+{
+  "model": "/tmp/g3b-q4km.gguf",
+  "name": "gguf3b",
+  "tp": 1,
+  "errors": {},
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0"
+  },
+  "load_s": 348.8,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 12867,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "chat": [
+    {
+      "prompt": "What is the capital of Bulgaria? Answer in one sentence.",
+      "output": "The capital of Bulgaria is Sofia.",
+      "tokens": 8,
+      "prompt_tokens": 27
+    },
+    {
+      "prompt": "A shop sells pens at 3 for $2. How much do 12 pens cost? Show the steps briefly.",
+      "output": "We are given:  \n\nWe are told:  \n\n\"A shop sells pens. A shop sells pens.  \n\n\"A shop sells pens. A shop sells pens.  \n\n\nA shop sells pens.\n\n\nA shop sells pens.\n\nA shop sells pens.\n\nA shop sells pens.\n\n\"A shop sells pens.\n\n\"\n\n\n\"\n\n\n\"\n\"\nBut the problem statement is unclear.\n\n\"A shop sells pens.\n\n\n\"\n\n\"\n\"\n\n\n\"\n\"\n\n\"\n\n\"\n\nWe need to find cost per pen\"\n\n\"\n\n\n\"\n\n\"\n\nBut the problem statement is unclear.\n\nBut the user says: \"A shop sells pens.\n\n\n\nWe need to interpret the problem: \"A shop sells pens.\n\n\nProbably the problem: \"A shop sells pens.",
+      "tokens": 200,
+      "prompt_tokens": 39
+    },
+    {
+      "prompt": "Write one sentence explaining what quantization of a neural network is.",
+      "output": "Quantization of a neural network is the process of reducing the complexity of a neural network by approximating a neural network by reducing the number of parameters or complexity, often by replacing continuous values with discrete values, typically using quantization or approximation, often using techniques like quantization, to reduce model size or inference, which can improve inference speed and memory, but may reduce accuracy.\n\n\n\n\n\n\n\n\nPlease make it more concise and clear, suitable for a technical audience.\n\n\n\n\"Quantization\"\n\n\"Quantization\"\n\n\"Quantization\"\n\n\"Quantization\"\n\n\"Quantization\"\n\n\"Quantization\"\n\n\n\"\n\n\n\"\n\n\"\n\n\"Quantization\"\n\n\n\"\n\"\n\n\n\"\n\n\n\n\"\n\nHere's a concise, accurate, clear, concise, technical, precise, suitable for a technical audience\n\n\n\n\n\nHere's a concise",
+      "tokens": 200,
+      "prompt_tokens": 28
+    }
+  ],
+  "speed": [
+    {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 128,
+      "prefill_s": 2.724,
+      "prefill_tok_per_s": 188.0,
+      "ttft_s_approx": 2.724,
+      "full_s": 4.9124,
+      "decode_tok_per_s_aggregate": 58.0,
+      "decode_tok_per_s_per_seq": 58.03,
+      "tpot_ms_approx": 17.23,
+      "power": {
+        "gpu0": {
+          "samples": 33,
+          "power_w_mean": 65.5,
+          "power_w_max": 71.27,
+          "util_mean": 99.8,
+          "mem_mib_max": 12867.0,
+          "sm_mhz_mean": 878,
+          "energy_j": 321.8
+        },
+        "gpu1": {
+          "samples": 32,
+          "power_w_mean": 10.0,
+          "power_w_max": 10.35,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 49.2
+        },
+        "energy_j_total": 371.0
+      },
+      "joules_per_generated_token": 2.898
+    },
+    {
+      "batch": 8,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 1024,
+      "prefill_s": 22.5421,
+      "prefill_tok_per_s": 181.7,
+      "ttft_s_approx": 22.5421,
+      "full_s": 29.5663,
+      "decode_tok_per_s_aggregate": 144.6,
+      "decode_tok_per_s_per_seq": 18.08,
+      "tpot_ms_approx": 55.31,
+      "power": {
+        "gpu0": {
+          "samples": 199,
+          "power_w_mean": 66.7,
+          "power_w_max": 87.59,
+          "util_mean": 100.0,
+          "mem_mib_max": 13267.0,
+          "sm_mhz_mean": 853,
+          "energy_j": 1972.2
+        },
+        "gpu1": {
+          "samples": 199,
+          "power_w_mean": 10.1,
+          "power_w_max": 12.73,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 297.6
+        },
+        "energy_j_total": 2269.8
+      },
+      "joules_per_generated_token": 2.217
+    }
+  ],
+  "gpu_mem_after_speed": {
+    "gpu0": {
+      "used_mib": 13267,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  }
+}

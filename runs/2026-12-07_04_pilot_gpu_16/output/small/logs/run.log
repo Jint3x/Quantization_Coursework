@@ -1,0 +1,143 @@
+2026-12-07T18:33:46 INFO === task environment: start
+2026-12-07T18:33:46 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-07T18:33:48 INFO   [exit 0, 2.7s]
+2026-12-07T18:33:48 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-07T18:33:49 INFO   [exit 0, 0.4s]
+2026-12-07T18:33:49 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:49 INFO $ lscpu
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:49 INFO $ free -m
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:49 INFO $ df -h
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:49 INFO $ cat /etc/os-release; uname -a
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:49 INFO $ git rev-parse HEAD
+2026-12-07T18:33:49 INFO   887518fadf259cc0de690421e3b94a964207c489
+2026-12-07T18:33:49 INFO   [exit 0, 0.0s]
+2026-12-07T18:33:55 INFO === task environment: ok (9.6s)
+2026-12-07T18:33:55 INFO === task locate_cache: start
+2026-12-07T18:33:58 INFO === task locate_cache: ok (2.7s)
+2026-12-07T18:33:58 INFO === task llama_bins: start
+2026-12-07T18:34:01 INFO $ rm -rf /tmp/llama-cuda && mkdir -p /tmp/llama-cuda && tar -xzf '/kaggle/input/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz' -C /tmp/llama-cuda
+2026-12-07T18:34:08 INFO   [exit 0, 7.2s]
+2026-12-07T18:34:13 INFO === task llama_bins: ok (14.6s)
+2026-12-07T18:34:13 INFO === task clone_llama_src: start
+2026-12-07T18:34:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:18 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:18 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:18 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD
+2026-12-07T18:34:18 INFO   1579b02545274244eb159d204218d8dfab37baf0
+2026-12-07T18:34:18 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:18 INFO === task clone_llama_src: ok (5.1s)
+2026-12-07T18:34:18 INFO === task install_uv: start
+2026-12-07T18:34:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:23 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:23 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:23 INFO === task install_uv: ok (5.1s)
+2026-12-07T18:34:23 INFO === task venv_convert: start
+2026-12-07T18:34:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:28 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:28 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:33 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:34:33 INFO   [exit 0, 0.0s]
+2026-12-07T18:34:33 INFO === task venv_convert: ok (10.3s)
+2026-12-07T18:34:33 INFO === task mount_read_speed: skipped (confirmed earlier)
+2026-12-07T18:34:33 INFO === task copy_bf16_local: skipped (confirmed earlier)
+2026-12-07T18:34:33 INFO === task vllm_bf16: skipped (confirmed earlier)
+2026-12-07T18:34:33 INFO === task hf_ppl_bf16: skipped (confirmed earlier)
+2026-12-07T18:34:33 INFO === task download_small_model: start
+2026-12-07T18:35:01 INFO === task download_small_model: ok (28.2s)
+2026-12-07T18:35:01 INFO === task wikitext_txt: start
+2026-12-07T18:35:18 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 302 Found"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B&xip=07OrTdrdrl8&user_id=public&X-Xet-Cas-Uid=public&Expires=1796672118&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPSomeGlwPTA3T3JUZHJkcmw4JnVzZXJfaWQ9cHVibGljJlgtWGV0LUNhcy1VaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY2NzIxMTh9fX1dfQ__&Signature=MEUCIQCFcYuNhCfDasib5siD5xkcDIFMGCnm99PDvAilkaB-kAIgEEaCHaJuw10LkAt8gotsrqUBD2QKPkyABBRUpdh4SCk_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 302 Found"
+2026-12-07T18:35:18 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B&xip=07OrTdrdrl8&user_id=public&Expires=1796672118&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPSomeGlwPTA3T3JUZHJkcmw4JnVzZXJfaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY2NzIxMTh9fX1dfQ__&Signature=MEUCIQDhlZerac5xFUqOZ3gBj5h9N9ew9%7EJeCrb8PWn%7E2buuyAIgSFP0eRBscWnlkP5ddbExnNr7NYEqXue6hJPPKtYY2AE_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-07T18:35:18 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)
+2026-12-07T18:35:18 INFO === task wikitext_txt: ok (16.8s)
+2026-12-07T18:35:18 INFO === task gguf_small: start
+2026-12-07T18:36:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:36:23 INFO   [exit 0, 0.0s]
+2026-12-07T18:36:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:36:23 INFO   [exit 0, 0.0s]
+2026-12-07T18:39:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:39:28 INFO   [exit 0, 0.1s]
+2026-12-07T18:39:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:39:28 INFO   [exit 0, 0.0s]
+2026-12-07T18:39:28 INFO === task gguf_small: ok (250.2s)
+2026-12-07T18:39:28 INFO === task llama_cuda_tests: start
+2026-12-07T18:39:53 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:39:54 INFO   [exit 0, 0.0s]
+2026-12-07T18:39:54 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:39:54 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:19 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:19 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:29 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:29 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:29 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:29 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:39 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:39 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:39 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:39 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:39 INFO === task llama_cuda_tests: ok (70.3s)
+2026-12-07T18:40:39 INFO === task eval_variant: start
+2026-12-07T18:40:39 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-07T18:40:39 INFO   580.178.04
+2026-12-07T18:40:39 INFO   580.178.04
+2026-12-07T18:40:39 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:39 INFO === task eval_variant: ok (0.0s)
+2026-12-07T18:40:39 INFO === task venv_eval: start
+2026-12-07T18:40:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:44 INFO   [exit 0, 0.0s]
+2026-12-07T18:40:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:40:44 INFO   [exit 0, 0.0s]
+2026-12-07T18:41:54 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:41:54 INFO   [exit 0, 0.4s]
+2026-12-07T18:41:54 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:41:54 INFO   [exit 0, 0.0s]
+2026-12-07T18:42:00 INFO === task venv_eval: ok (81.6s)
+2026-12-07T18:42:00 INFO === task venv_quant: start
+2026-12-07T18:42:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:42:05 INFO   [exit 0, 0.0s]
+2026-12-07T18:42:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:42:06 INFO   [exit 0, 0.0s]
+2026-12-07T18:43:06 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:43:06 INFO   [exit 0, 0.0s]
+2026-12-07T18:43:06 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:43:06 INFO   [exit 0, 0.0s]
+2026-12-07T18:43:10 INFO === task venv_quant: ok (69.3s)
+2026-12-07T18:43:10 INFO === task awq_3b: start
+2026-12-07T18:49:20 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:49:20 INFO   [exit 0, 0.0s]
+2026-12-07T18:49:20 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:49:20 INFO   [exit 0, 0.0s]
+2026-12-07T18:49:20 INFO === task awq_3b: ok (370.3s)
+2026-12-07T18:49:20 INFO === task vllm_awq3b: start
+2026-12-07T18:52:50 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:52:50 INFO   [exit 0, 0.1s]
+2026-12-07T18:52:50 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T18:52:50 INFO   [exit 0, 0.0s]
+2026-12-07T18:52:50 INFO === task vllm_awq3b: ok (210.1s)
+2026-12-07T18:52:50 INFO === task vllm_gguf3b: start
+2026-12-07T19:00:25 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T19:00:25 INFO   [exit 0, 0.0s]
+2026-12-07T19:00:25 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T19:00:25 INFO   [exit 0, 0.1s]
+2026-12-07T19:00:25 INFO === task vllm_gguf3b: ok (455.2s)
+2026-12-07T19:00:25 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T19:00:25 INFO   [exit 0, 0.0s]
+2026-12-07T19:00:25 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-07T19:00:25 INFO   [exit 0, 0.0s]
+2026-12-07T19:00:25 INFO pilot done in 1600s: ok
