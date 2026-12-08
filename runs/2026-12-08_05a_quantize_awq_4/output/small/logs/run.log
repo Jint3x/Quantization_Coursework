@@ -1,0 +1,127 @@
+2026-12-08T07:28:26 INFO === task environment: start
+2026-12-08T07:28:26 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T07:28:29 INFO   [exit 0, 3.2s]
+2026-12-08T07:28:29 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T07:28:29 INFO   [exit 0, 0.4s]
+2026-12-08T07:28:29 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:29 INFO $ lscpu
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:29 INFO $ free -m
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:29 INFO $ df -h
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:29 INFO $ cat /etc/os-release; uname -a
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:29 INFO $ git rev-parse HEAD
+2026-12-08T07:28:29 INFO   cc8a97b64dbb1eb59e53a741d47cea1dfd5abb5c
+2026-12-08T07:28:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:28:37 INFO === task environment: ok (11.3s)
+2026-12-08T07:28:37 INFO === task locate_cache: start
+2026-12-08T07:28:38 INFO === task locate_cache: ok (1.3s)
+2026-12-08T07:28:38 INFO === task copy_bf16_local: start
+2026-12-08T07:30:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:18 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:18 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:18 INFO === task copy_bf16_local: ok (100.1s)
+2026-12-08T07:30:18 INFO === task install_uv: start
+2026-12-08T07:30:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:23 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:23 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:23 INFO === task install_uv: ok (5.1s)
+2026-12-08T07:30:23 INFO === task venv_quant: start
+2026-12-08T07:30:23 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T07:30:23 INFO   580.178.04
+2026-12-08T07:30:23 INFO   580.178.04
+2026-12-08T07:30:23 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:28 INFO   [exit 0, 0.0s]
+2026-12-08T07:30:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:30:28 INFO   [exit 0, 0.0s]
+2026-12-08T07:31:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:31:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:31:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:31:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:31:50 INFO === task venv_quant: ok (87.0s)
+2026-12-08T07:31:50 INFO === task venv_eval: start
+2026-12-08T07:31:50 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T07:31:50 INFO   580.178.04
+2026-12-08T07:31:50 INFO   580.178.04
+2026-12-08T07:31:50 INFO   [exit 0, 0.0s]
+2026-12-08T07:31:55 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:31:55 INFO   [exit 0, 0.0s]
+2026-12-08T07:31:55 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:31:55 INFO   [exit 0, 0.0s]
+2026-12-08T07:33:15 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:33:15 INFO   [exit 0, 0.0s]
+2026-12-08T07:33:15 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:33:16 INFO   [exit 0, 0.0s]
+2026-12-08T07:33:20 INFO === task venv_eval: ok (89.7s)
+2026-12-08T07:33:20 INFO === task awq_quantize: start
+2026-12-08T07:34:50 INFO [awq_quantize] QL_STAGE loaded 71.5 rss=17.2GiB
+2026-12-08T07:34:55 INFO [awq_quantize] QL_STAGE awq_subgraph 1/41 | decoder layer 0/40 done in 2 s | elapsed 0.00 h | RAM 16.83 GiB (free 12.78) | cuda0 0.77/0.79 GiB | cuda1 0.0/0.0 GiB
+2026-12-08T07:37:35 INFO [awq_quantize] QL_STAGE awq_subgraph 2/41 | decoder layer 1/40 done in 162 s | elapsed 0.05 h | RAM 19.01 GiB (free 11.18) | cuda0 0.39/3.12 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:40:25 INFO [awq_quantize] QL_STAGE awq_subgraph 3/41 | decoder layer 2/40 done in 171 s | elapsed 0.09 h | est. remaining 1.81 h | RAM 19.58 GiB (free 10.62) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:43:15 INFO [awq_quantize] QL_STAGE awq_subgraph 4/41 | decoder layer 3/40 done in 171 s | elapsed 0.14 h | est. remaining 1.76 h | RAM 20.13 GiB (free 10.06) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:46:10 INFO [awq_quantize] QL_STAGE awq_subgraph 5/41 | decoder layer 4/40 done in 171 s | elapsed 0.19 h | est. remaining 1.71 h | RAM 20.3 GiB (free 9.9) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:46:10 INFO [awq_quantize] QL_STAGE projection {"after_subgraphs": 5, "per_layer_s": 171.0, "projected_total_s": 6835}
+2026-12-08T07:49:00 INFO [awq_quantize] QL_STAGE awq_subgraph 6/41 | decoder layer 5/40 done in 171 s | elapsed 0.24 h | est. remaining 1.66 h | RAM 20.31 GiB (free 9.89) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:51:50 INFO [awq_quantize] QL_STAGE awq_subgraph 7/41 | decoder layer 6/40 done in 171 s | elapsed 0.28 h | est. remaining 1.61 h | RAM 20.31 GiB (free 9.9) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:54:40 INFO [awq_quantize] QL_STAGE awq_subgraph 8/41 | decoder layer 7/40 done in 171 s | elapsed 0.33 h | est. remaining 1.57 h | RAM 20.14 GiB (free 10.07) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T07:57:30 INFO [awq_quantize] QL_STAGE awq_subgraph 9/41 | decoder layer 8/40 done in 171 s | elapsed 0.38 h | est. remaining 1.52 h | RAM 20.1 GiB (free 10.1) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:00:20 INFO [awq_quantize] QL_STAGE awq_subgraph 10/41 | decoder layer 9/40 done in 171 s | elapsed 0.43 h | est. remaining 1.47 h | RAM 20.14 GiB (free 10.06) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:03:10 INFO [awq_quantize] QL_STAGE awq_subgraph 11/41 | decoder layer 10/40 done in 171 s | elapsed 0.47 h | est. remaining 1.42 h | RAM 20.21 GiB (free 10.0) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:06:05 INFO [awq_quantize] QL_STAGE awq_subgraph 12/41 | decoder layer 11/40 done in 171 s | elapsed 0.52 h | est. remaining 1.38 h | RAM 20.24 GiB (free 9.96) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:08:55 INFO [awq_quantize] QL_STAGE awq_subgraph 13/41 | decoder layer 12/40 done in 172 s | elapsed 0.57 h | est. remaining 1.33 h | RAM 20.23 GiB (free 9.98) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:11:45 INFO [awq_quantize] QL_STAGE awq_subgraph 14/41 | decoder layer 13/40 done in 170 s | elapsed 0.62 h | est. remaining 1.28 h | RAM 20.15 GiB (free 10.06) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:14:35 INFO [awq_quantize] QL_STAGE awq_subgraph 15/41 | decoder layer 14/40 done in 171 s | elapsed 0.66 h | est. remaining 1.23 h | RAM 20.17 GiB (free 10.04) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:17:25 INFO [awq_quantize] QL_STAGE awq_subgraph 16/41 | decoder layer 15/40 done in 171 s | elapsed 0.71 h | est. remaining 1.19 h | RAM 20.22 GiB (free 9.99) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:20:15 INFO [awq_quantize] QL_STAGE awq_subgraph 17/41 | decoder layer 16/40 done in 170 s | elapsed 0.76 h | est. remaining 1.14 h | RAM 20.21 GiB (free 10.0) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:23:05 INFO [awq_quantize] QL_STAGE awq_subgraph 18/41 | decoder layer 17/40 done in 170 s | elapsed 0.80 h | est. remaining 1.09 h | RAM 20.21 GiB (free 9.99) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:26:00 INFO [awq_quantize] QL_STAGE awq_subgraph 19/41 | decoder layer 18/40 done in 171 s | elapsed 0.85 h | est. remaining 1.04 h | RAM 20.25 GiB (free 9.97) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:28:50 INFO [awq_quantize] QL_STAGE awq_subgraph 20/41 | decoder layer 19/40 done in 170 s | elapsed 0.90 h | est. remaining 1.00 h | RAM 20.17 GiB (free 10.04) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:31:40 INFO [awq_quantize] QL_STAGE awq_subgraph 21/41 | decoder layer 20/40 done in 170 s | elapsed 0.95 h | est. remaining 0.95 h | RAM 20.23 GiB (free 9.98) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:34:30 INFO [awq_quantize] QL_STAGE awq_subgraph 22/41 | decoder layer 21/40 done in 170 s | elapsed 0.99 h | est. remaining 0.90 h | RAM 20.22 GiB (free 9.98) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:37:20 INFO [awq_quantize] QL_STAGE awq_subgraph 23/41 | decoder layer 22/40 done in 171 s | elapsed 1.04 h | est. remaining 0.85 h | RAM 20.25 GiB (free 9.96) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:40:10 INFO [awq_quantize] QL_STAGE awq_subgraph 24/41 | decoder layer 23/40 done in 171 s | elapsed 1.09 h | est. remaining 0.81 h | RAM 20.31 GiB (free 9.89) | cuda0 0.39/3.13 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:43:00 INFO [awq_quantize] QL_STAGE awq_subgraph 25/41 | decoder layer 24/40 done in 171 s | elapsed 1.14 h | est. remaining 0.76 h | RAM 20.35 GiB (free 9.86) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:45:50 INFO [awq_quantize] QL_STAGE awq_subgraph 26/41 | decoder layer 25/40 done in 170 s | elapsed 1.18 h | est. remaining 0.71 h | RAM 20.27 GiB (free 9.95) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:48:45 INFO [awq_quantize] QL_STAGE awq_subgraph 27/41 | decoder layer 26/40 done in 170 s | elapsed 1.23 h | est. remaining 0.66 h | RAM 20.34 GiB (free 9.87) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:51:35 INFO [awq_quantize] QL_STAGE awq_subgraph 28/41 | decoder layer 27/40 done in 170 s | elapsed 1.28 h | est. remaining 0.62 h | RAM 20.28 GiB (free 9.93) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:54:25 INFO [awq_quantize] QL_STAGE awq_subgraph 29/41 | decoder layer 28/40 done in 170 s | elapsed 1.33 h | est. remaining 0.57 h | RAM 20.34 GiB (free 9.87) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T08:57:15 INFO [awq_quantize] QL_STAGE awq_subgraph 30/41 | decoder layer 29/40 done in 170 s | elapsed 1.37 h | est. remaining 0.52 h | RAM 20.36 GiB (free 9.84) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:00:05 INFO [awq_quantize] QL_STAGE awq_subgraph 31/41 | decoder layer 30/40 done in 171 s | elapsed 1.42 h | est. remaining 0.47 h | RAM 20.38 GiB (free 9.83) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:02:55 INFO [awq_quantize] QL_STAGE awq_subgraph 32/41 | decoder layer 31/40 done in 170 s | elapsed 1.47 h | est. remaining 0.43 h | RAM 20.3 GiB (free 9.92) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:05:45 INFO [awq_quantize] QL_STAGE awq_subgraph 33/41 | decoder layer 32/40 done in 170 s | elapsed 1.52 h | est. remaining 0.38 h | RAM 20.35 GiB (free 9.87) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:08:35 INFO [awq_quantize] QL_STAGE awq_subgraph 34/41 | decoder layer 33/40 done in 171 s | elapsed 1.56 h | est. remaining 0.33 h | RAM 20.38 GiB (free 9.84) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:11:25 INFO [awq_quantize] QL_STAGE awq_subgraph 35/41 | decoder layer 34/40 done in 171 s | elapsed 1.61 h | est. remaining 0.28 h | RAM 20.45 GiB (free 9.75) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:14:20 INFO [awq_quantize] QL_STAGE awq_subgraph 36/41 | decoder layer 35/40 done in 171 s | elapsed 1.66 h | est. remaining 0.24 h | RAM 20.48 GiB (free 9.75) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:17:10 INFO [awq_quantize] QL_STAGE awq_subgraph 37/41 | decoder layer 36/40 done in 171 s | elapsed 1.71 h | est. remaining 0.19 h | RAM 20.4 GiB (free 9.8) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:20:00 INFO [awq_quantize] QL_STAGE awq_subgraph 38/41 | decoder layer 37/40 done in 171 s | elapsed 1.75 h | est. remaining 0.14 h | RAM 20.39 GiB (free 9.8) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:22:50 INFO [awq_quantize] QL_STAGE awq_subgraph 39/41 | decoder layer 38/40 done in 171 s | elapsed 1.80 h | est. remaining 0.09 h | RAM 20.46 GiB (free 9.74) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:25:45 INFO [awq_quantize] QL_STAGE awq_subgraph 40/41 | decoder layer 39/40 done in 172 s | elapsed 1.85 h | est. remaining 0.05 h | RAM 20.45 GiB (free 9.75) | cuda0 0.39/3.14 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:28:40 INFO [awq_quantize] QL_STAGE awq_subgraph 41/41 | decoder layer 40/40 done in 177 s | elapsed 1.90 h | est. remaining 0.00 h | RAM 19.71 GiB (free 10.49) | cuda0 1.17/3.92 GiB | cuda1 0.0/6.53 GiB
+2026-12-08T09:29:00 INFO [awq_quantize] QL_STAGE oneshot_done 6847.8
+2026-12-08T09:29:15 INFO [awq_quantize] QL_STAGE saved 16.9 5792381928
+2026-12-08T09:29:15 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:29:16 INFO   [exit 0, 1.0s]
+2026-12-08T09:29:16 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:29:16 INFO   [exit 0, 0.0s]
+2026-12-08T09:29:16 INFO === task awq_quantize: ok (6956.5s)
+2026-12-08T09:29:16 INFO === task awq_manifest: start
+2026-12-08T09:29:34 INFO === task awq_manifest: ok (17.9s)
+2026-12-08T09:29:34 INFO === task vllm_awq_smoke: start
+2026-12-08T09:33:04 INFO [vllm_awq_smoke] QL_STAGE loaded 200.1
+2026-12-08T09:33:34 INFO [vllm_awq_smoke] QL_STAGE speed_done
+2026-12-08T09:34:59 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:34:59 INFO   [exit 0, 0.0s]
+2026-12-08T09:34:59 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:35:00 INFO   [exit 0, 0.1s]
+2026-12-08T09:35:00 INFO === task vllm_awq_smoke: ok (325.1s)
+2026-12-08T09:35:00 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:35:00 INFO   [exit 0, 0.0s]
+2026-12-08T09:35:00 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:35:00 INFO   [exit 0, 0.0s]
+2026-12-08T09:35:00 INFO 05a_quantize_awq done in 7594s: ok

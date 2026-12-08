@@ -379,3 +379,21 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - Batching changes log-likelihoods slightly and deterministically (CPU, 3B Q4_K_M): HellaSwag identical,
   MMLU up to 0.9 nat on single choices (long 5-shot prompts batched together), no changed answer.
   1-token steps batched together are bitwise identical. Accepted by the owner; not investigated further.
+
+## 16. Step 5a results (runs/2026-12-08_05a_quantize_awq_4, Kaggle T4×2, all 9 tasks ok, 7594 s)
+
+- AWQ W4A16 asym g128, full calibration 256×1024 (D24), duo_scaling, lm_head 16-bit; FP32 loss (D21):
+  2400 loss calls, 0 non-finite values (max |reference| 12,368 — would overflow FP16 sums).
+- Time: load 71.5 s, `oneshot` 6848 s (1.90 h; 41 subgraphs, decoder layer median 170.6 s, range
+  ~160–177 s; the projection after 5 subgraphs said 6835 s — exact), save 16.9 s.
+- Memory: peak RSS 23.2 GiB (min available 9.5 GiB of ~32); VRAM peak cuda0 3.92 GiB (layer +
+  activations), cuda1 6.53 GiB (AWQ parent-input cache, `offload_device=cuda:1`).
+- Checkpoint `granite-4.2-8b-AWQ-W4A16`: 5,792,381,928 B total (model.safetensors 5,785,211,592 B),
+  i.e. 32.9 % of BF16 (17.58 GB). SHA-256 of every file: `output/small/awq/awq_files.json`.
+- AWQ search, best/initial output error per mapping (40 layers each): input_layernorm→q/k/v median
+  0.43 (0.13–0.78); post_attention_layernorm→gate/up median 0.91; up→down median 0.83 (min 0.007).
+  Per-mapping values in `awq_quantize.json` → error_metrics.
+- vLLM 0.34 smoke (TP=1, one T4): MarlinLinearKernel (CompressedTensorsWNA16), load 200 s, 12.6 GiB
+  used after load (weights + KV cache at gpu_memory_utilization 0.9); chat answers correct;
+  lm-eval smoke: 3 MMLU items, HellaSwag 10 (acc_norm 0.7), GSM8K 3 (3/3).
+- GPU quota after both Step 5 sessions and part of Step 6 q4km: timeUsed 19,666 s (5.46 h).

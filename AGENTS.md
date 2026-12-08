@@ -184,7 +184,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
-| 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **5b DONE** (runs/2026-12-08_05b_quantize_gguf_1, verified_facts §14); 5a running (run 4); approved 2026-12-08; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
+| 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **DONE** — 5b (runs/2026-12-08_05b_quantize_gguf_1, verified_facts §14), 5a run 4 (runs/2026-12-08_05a_quantize_awq_4, verified_facts §16); approved 2026-12-08; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
 | 6 | Evaluations: bf16, awq, q4km | q4km part A approved 2026-12-08 (`kaggle/06_eval_q4km`, `quantlab.steps.eval_q4km`); bf16/awq pending |
 | 7 | HF upload, collect results, tidy tables | pending |
 | 8 | Analysis/diagrams (later, with the owner) | pending |

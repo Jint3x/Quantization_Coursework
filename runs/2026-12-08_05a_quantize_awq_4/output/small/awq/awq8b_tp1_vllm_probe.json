@@ -1,0 +1,190 @@
+{
+  "model": "/kaggle/working/cache/granite-4.2-8b-AWQ-W4A16",
+  "name": "awq8b_tp1",
+  "tp": 1,
+  "errors": {},
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "lm_eval": "0.4.14.dev0"
+  },
+  "load_s": 200.1,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 12639,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "chat": [
+    {
+      "prompt": "What is the capital of Bulgaria? Answer in one sentence.",
+      "output": "The capital of Bulgaria is Sofia.",
+      "tokens": 8,
+      "prompt_tokens": 27
+    },
+    {
+      "prompt": "A shop sells pens at 3 for $2. How much do 12 pens cost? Show the steps briefly.",
+      "output": "We are told that pens are sold at 3 for $2.\n\nStep 1: Find the cost of 1 pen.  \nCost of 3 pens = $2 → Cost of 1 pen = $2 ÷ 3 = $2/3 ≈ $0.67 (but we'll keep it exact for accuracy).\n\nStep 2: Find the cost of 12 pens.  \nCost of 12 pens = 12 × ($2/3) = (12 × 2)/3 = 24/3 = $8.\n\nAlternatively, since 3 pens cost $2, how many groups of 3 pens are in 12 pens?  \n12 ÷ 3 = 4 groups.  \nEach group costs $2, so total cost = 4 × $2 = $8.\n\nFinal answer: $8.\n\n\\boxed{8}",
+      "tokens": 193,
+      "prompt_tokens": 39
+    },
+    {
+      "prompt": "Write one sentence explaining what quantization of a neural network is.",
+      "output": "Quantization of a neural network is the process of converting its weights and activations from high-precision (e.g., floating-point) representations to lower-precision (e.g., integers or reduced-bit formats) to improve inference speed, reduce model size, and lower computational and memory costs.",
+      "tokens": 62,
+      "prompt_tokens": 28
+    }
+  ],
+  "speed": [
+    {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 128,
+      "prefill_s": 0.492,
+      "prefill_tok_per_s": 1040.8,
+      "ttft_s_approx": 0.492,
+      "full_s": 3.9721,
+      "decode_tok_per_s_aggregate": 36.5,
+      "decode_tok_per_s_per_seq": 36.49,
+      "tpot_ms_approx": 27.4,
+      "power": {
+        "gpu0": {
+          "samples": 31,
+          "power_w_mean": 68.1,
+          "power_w_max": 70.51,
+          "util_mean": 99.8,
+          "mem_mib_max": 12639.0,
+          "sm_mhz_mean": 1130,
+          "energy_j": 270.4
+        },
+        "gpu1": {
+          "samples": 31,
+          "power_w_mean": 9.5,
+          "power_w_max": 10.14,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 37.8
+        },
+        "energy_j_total": 308.2
+      },
+      "joules_per_generated_token": 2.408
+    },
+    {
+      "batch": 8,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "generated_total": 1024,
+      "prefill_s": 3.9869,
+      "prefill_tok_per_s": 1027.4,
+      "ttft_s_approx": 3.9869,
+      "full_s": 9.6627,
+      "decode_tok_per_s_aggregate": 179.0,
+      "decode_tok_per_s_per_seq": 22.38,
+      "tpot_ms_approx": 44.69,
+      "power": {
+        "gpu0": {
+          "samples": 78,
+          "power_w_mean": 66.3,
+          "power_w_max": 84.31,
+          "util_mean": 99.9,
+          "mem_mib_max": 13225.0,
+          "sm_mhz_mean": 1209,
+          "energy_j": 640.6
+        },
+        "gpu1": {
+          "samples": 78,
+          "power_w_mean": 9.5,
+          "power_w_max": 10.73,
+          "util_mean": 0.0,
+          "mem_mib_max": 3.0,
+          "sm_mhz_mean": 300,
+          "energy_j": 91.9
+        },
+        "energy_j_total": 732.5
+      },
+      "joules_per_generated_token": 0.715
+    }
+  ],
+  "gpu_mem_after_speed": {
+    "gpu0": {
+      "used_mib": 13225,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "lm_eval": {
+    "mmlu_5shot": {
+      "seconds": 31.7,
+      "n": 3,
+      "s_per_item": 10.575,
+      "results": {
+        "mmlu_abstract_algebra": {
+          "name": "mmlu_abstract_algebra",
+          "alias": "abstract_algebra",
+          "sample_len": 1,
+          "acc,none": 1.0,
+          "acc_stderr,none": "N/A"
+        },
+        "mmlu_anatomy": {
+          "name": "mmlu_anatomy",
+          "alias": "anatomy",
+          "sample_len": 1,
+          "acc,none": 0.0,
+          "acc_stderr,none": "N/A"
+        },
+        "mmlu_astronomy": {
+          "name": "mmlu_astronomy",
+          "alias": "astronomy",
+          "sample_len": 1,
+          "acc,none": 1.0,
+          "acc_stderr,none": "N/A"
+        }
+      },
+      "config_gen_kwargs": null
+    },
+    "hellaswag_0shot": {
+      "seconds": 27.2,
+      "n": 10,
+      "s_per_item": 2.72,
+      "results": {
+        "hellaswag": {
+          "name": "hellaswag",
+          "alias": "hellaswag",
+          "sample_len": 10,
+          "acc,none": 0.6,
+          "acc_stderr,none": 0.16329931618554522,
+          "acc_norm,none": 0.7,
+          "acc_norm_stderr,none": 0.15275252316519466
+        }
+      },
+      "config_gen_kwargs": null
+    },
+    "gsm8k_cot_chat": {
+      "seconds": 19.9,
+      "n": 3,
+      "s_per_item": 6.62,
+      "results": {
+        "gsm8k_cot": {
+          "name": "gsm8k_cot",
+          "alias": "gsm8k_cot",
+          "sample_len": 3,
+          "exact_match,strict-match": 1.0,
+          "exact_match_stderr,strict-match": 0.0,
+          "exact_match,flexible-extract": 1.0,
+          "exact_match_stderr,flexible-extract": 0.0
+        }
+      },
+      "config_gen_kwargs": "max_gen_toks=500"
+    }
+  }
+}
