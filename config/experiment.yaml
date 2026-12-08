@@ -112,7 +112,7 @@ evaluation:
     prepend_bos: false             # model is used without BOS; first token of each window is context only
     max_windows: null              # null = all
   kl_divergence:
-    reference: bf16
+    reference: bf16                # D23 (confirmed 2026-12-08): FP16 logits of the original saved on local disk
     same_tokens_as: perplexity
     vocab: full                    # exact KL over all 100352 tokens
     per_token_outputs: [nll, kld, top1_match, p_correct_ref, p_correct_q]
@@ -156,27 +156,10 @@ evaluation:
       - "load time to GPU (cold page cache and warm), CPU RAM peak while loading"
       - "VRAM per GPU after loading (weights only) and framework/runtime overhead"
     memory:
-      - "peak VRAM per GPU during prefill and decode for every case below"
-      - "KV cache bytes per token (theory vs measured); max context and max batch that fit"
-      - "single-GPU fit: quantized models are also run on ONE T4 (bf16 cannot fit)"
-    speed:                         # every (gpus, batch, prompt) case, 3 repeats + 1 warm-up
-      gpus: [1, 2]                 # 1 only where the model fits
-      batch_sizes: [1, 8, 32]
-      prompt_tokens: [128, 512, 2048]
-      gen_tokens: 128
-      repeats: 3
-      metrics:
-        - "prefill tokens/s and time to first token (TTFT)"
-        - "decode tokens/s per sequence and aggregate; time per output token (TPOT) p50/p90/p99"
-        - "end-to-end latency per request"
-        - "effective memory bandwidth in decode (weight bytes x steps/s) vs T4 peak 320 GB/s (roofline)"
-    server_throughput:             # offline batch: fixed set of requests, max throughput
-      num_requests: 64
-      prompt_tokens: 512
-      gen_tokens: 256
-    power:                         # nvidia-smi sampled at 10 Hz during every speed case
-      - "GPU power (W), utilisation (%), memory used, SM clock, temperature"
-      - "energy per generated token (J/token)"
+      - "VRAM per GPU while the evaluations run (logged by the evaluation jobs)"
+      - "KV cache bytes per token (theory) and single-GPU fit: quantized models also fit on ONE T4 (bf16 cannot)"
+    # speed grid (TTFT/TPOT/prefill/decode at batch 1/8/32 x prompt 128/512/2048), offline throughput
+    # and power/energy (W, J/token): DROPPED for all models by the owner on 2026-12-08 (D27)
     quantization_process:          # Step 5
       - "wall time, peak CPU RAM, peak VRAM, calibration time (AWQ), per-layer timing"
     quality_detail:
@@ -185,15 +168,11 @@ evaluation:
       - "per-subject MMLU accuracy, 95% confidence intervals for every accuracy"
       - "answer flips vs bf16 (right->wrong, wrong->right) per benchmark"
       - "GSM8K output length distribution and truncation rate"
-    engines_for_speed: "vLLM for all three if it loads the GGUF on T4; also llama.cpp
-      (llama-bench / llama-batched-bench) for an F16 GGUF and Q4_K_M as a second view;
-      decided in the pilot"
-    record: [file_size_bytes, bits_per_weight, load_time_s, peak_vram_bytes_per_gpu,
-             prefill_tokens_per_s, decode_tokens_per_s, ttft_s, tpot_s, power_w, joules_per_token]
+    record: [file_size_bytes, bits_per_weight, load_time_s, vram_bytes_per_gpu]
 
 engines:                           # confirmed by the pilot (runs/2026-12-07_04_pilot_gpu_16), D22
   ppl_kld:
-    bf16: transformers               # FP16, device_map over 2 GPUs; writes the reference logits
+    bf16: transformers               # FP16, device_map over 2 GPUs; writes the reference logits to disk (D23)
     awq: transformers
     q4km: "transformers (GGUF dequantized) if it loads Granite GGUF, else llama.cpp llama-perplexity"
     f16_gguf_baseline: llama.cpp     # llama-perplexity --kl-divergence-base (reference for q4km in llama.cpp)
@@ -201,7 +180,7 @@ engines:                           # confirmed by the pilot (runs/2026-12-07_04_
     bf16: vllm                       # 0.34.0 cu130, TP=2
     awq: vllm                        # MarlinLinearKernel on sm75
     q4km: llama.cpp                  # llama-server + lm-eval; vllm-gguf-plugin 0.0.5 is broken for this model
-    f16_gguf_baseline: "llama.cpp, speed only (llama-bench / llama-batched-bench), no benchmarks"
+    f16_gguf_baseline: "none (D27: no speed benchmarking); the F16 GGUF is only the llama.cpp PPL/KLD reference"
 
 logging:
   per_sample: true                 # lm-eval --log_samples

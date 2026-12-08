@@ -52,6 +52,9 @@ three models can be shown: storage and bits/weight per component, load time, VRA
 GPU (idle/prefill/decode), KV cache, max context/batch, TTFT/TPOT/prefill/decode at
 batch 1/8/32 and prompt 128/512/2048, offline throughput, power and J/token, 1×T4 vs
 2×T4, quantization cost. Full list: `config/experiment.yaml` → `evaluation.performance` (D20).
+**2026-12-08, D27: NO speed and NO power benchmarking for any model** (owner): no TTFT/TPOT/
+prefill/decode grid, no throughput, no W or J/token, no llama-bench. What stays: storage and
+bits/weight per component, load time, VRAM, KV cache size (theory), quantization time/memory.
 
 Workflow: **get model → quantize → evaluate → save everything**.
 
@@ -83,9 +86,9 @@ Workflow: **get model → quantize → evaluate → save everything**.
   (chat, maths/reasoning, code, English web, multilingual), no overlap with any eval set.
   Mix details in `config/experiment.yaml`.
 - Perplexity + KLD: WikiText-2 (raw) test, 2048-token non-overlapping windows,
-  identical token IDs for all models. **KLD is exact over the full vocabulary**:
-  the FP16 reference is loaded in the same session as the quantized model and
-  per-token values are saved (no on-disk reference logits, ~58 GB would be needed).
+  identical token IDs for all models. **KLD is exact over the full vocabulary**, per-token values
+  saved. Reference: **FP16 logits of the original saved on local disk (~58 GB), D23 — confirmed by
+  the owner 2026-12-08** (replaces D7 co-loading, which does not fit in VRAM).
 - Benchmarks (fixed subsets, same items for all models, seed 1234; sizes are
   provisional and may be enlarged after the pilot measures throughput):
   - MMLU 5-shot, 20 questions × 57 subjects = 1140, log-likelihood scoring.
@@ -98,11 +101,9 @@ Workflow: **get model → quantize → evaluate → save everything**.
     reproducibility (documented deviation).
 - **Q4_K_M is evaluated with llama.cpp** (llama-server + lm-eval; llama-perplexity for PPL/KLD),
   because the vLLM GGUF plugin is broken for this model (pilot 16). A **minimal F16 GGUF baseline**
-  of the original runs in llama.cpp too (PPL, KLD, speed only — no benchmarks). PPL/KLD of all
+  of the original runs in llama.cpp too (PPL/KLD reference only — no benchmarks, no speed, D27). PPL/KLD of all
   three also in one engine (HF, GGUF dequantized) if transformers can load the Granite GGUF (D22,
   owner-approved 2026-12-07). Check tokenization/BOS identity llama.cpp vs HF first.
-- KLD reference: D7 (co-loading) does not fit in VRAM; proposed D23 = FP16 reference logits on
-  local disk (~58 GB). **Confirm with the owner when planning Step 6.**
 - Statistical caveat to report: with n≈1000, accuracy SE ≈ 1.5 pp, so benchmark
   differences may be insignificant; PPL/KLD are the sensitive metrics.
 - Model weights go to **Hugging Face (public)**: `Jint3x/granite-4.2-8b-AWQ-W4A16`
@@ -281,9 +282,13 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
    - Push timeouts: 5a none (Kaggle max 12 h), 5b 7,200 s. Estimated GPU: 5a ≈ 3–3.3 h, 5b ≈ 0.5–0.7 h (BF16 convert is ~5× slower than F16).
    - Afterwards (agent container): fetch only `small/` (`--pattern '^(small/|<slug>\.log)'`); big
      artifacts are downloaded later for the HF upload (Step 7).
-2. **Step 6 — evaluations** (≈ 2.5–3.5 h GPU total, sessions split by model): bf16 + awq in vLLM
-   (benchmarks + D20 speed grid) and HF (PPL, reference logits, KLD — confirm D23 with the owner first);
-   q4km + F16 GGUF baseline in llama.cpp (llama-server + GGUFChatLM; llama-perplexity KLD; llama-bench).
+2. **Step 6 — evaluations** (sessions split by model): bf16 + awq in vLLM (benchmarks only, no speed
+   grid, D27) and HF (PPL, reference logits on disk, KLD — D23 confirmed 2026-12-08); q4km + F16 GGUF
+   in llama.cpp (llama-server + GGUFChatLM benchmarks; llama-perplexity PPL/KLD vs F16; no llama-bench).
+   GGUF benchmark time: lm-eval's own scheduling overlaps slots badly (~1.08x at 2 slots, 5b log);
+   `GGUFChatLM(group_slots=True)` gives each worker its own slot and whole questions. Simulated T4
+   time for HellaSwag 1000 + MMLU 1140: ~100 min (lm-eval, 2 slots) vs ~14 min (group_slots, 8 slots,
+   `-c 32768`, KV 5 GiB; batch speed-up assumed) — `tools/gguf_sched_sim.py`, `tests/test_gguf_slots_cpu.py`.
 3. Step 7: HF upload from the agent container; tidy tables. Step 8: analysis with the owner.
 
 ### Working-style notes (implicit until 2026-12-08)

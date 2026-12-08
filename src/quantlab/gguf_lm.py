@@ -10,17 +10,30 @@ tokenizer of the original model - the same call that lm-eval's vLLM model makes
 The rendered prompt is sent to llama-server as text; the server parses special tokens
 (<|im_start|> ...) itself. tests/test_gguf_lmeval_cpu.py checks that the server's token ids
 equal the HF tokenizer's ids for such prompts and that no BOS is added (D16).
+
+Scheduling of log-likelihood requests (`group_slots=True`, default): lm-eval's GGUFLM pins every
+(context, continuation) pair of one question to one server slot, but hands consecutive pairs to
+different worker threads, so the workers mostly wait on the same slot (and evict each other's
+cached prompt). Measured in Step 5b on the T4: 2 slots overlapped only ~1.08x. Here each worker
+owns one slot and takes whole questions (all pairs that share the context) from a shared queue.
+Every pair is still scored by lm-eval's own `_loglikelihood_one`; only who runs it, and when,
+changes. `group_slots=False` restores lm-eval's scheduling.
 """
 from __future__ import annotations
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
 from lm_eval.api.registry import register_model
 from lm_eval.models.gguf import GGUFLM
+from tqdm import tqdm
 
 
 @register_model("gguf-chat")
 class GGUFChatLM(GGUFLM):
-    def __init__(self, base_url=None, tokenizer=None, enable_thinking=False, **kwargs):
+    def __init__(self, base_url=None, tokenizer=None, enable_thinking=False, group_slots=True, **kwargs):
         super().__init__(base_url=base_url, **kwargs)
+        self.group_slots = group_slots in (True, "True", "true", 1, "1")
         assert tokenizer, "pass tokenizer=<HF model dir or repo> for the chat template"
         from transformers import AutoTokenizer  # noqa: PLC0415
 
@@ -43,3 +56,37 @@ class GGUFChatLM(GGUFLM):
 
     def chat_template(self, chat_template: bool | str = False) -> str | None:
         return self.hf_tokenizer.chat_template if chat_template else None
+
+    def loglikelihood(self, requests, disable_tqdm: bool = False):
+        if not self.group_slots or not requests:
+            return super().loglikelihood(requests, disable_tqdm)
+        args = [r.args for r in requests]
+        groups: list[list[int]] = []
+        prev = object()
+        for i, (context, _) in enumerate(args):
+            if context != prev:
+                groups.append([])
+                prev = context
+            groups[-1].append(i)
+        out: list = [None] * len(args)
+        nxt = iter(groups)
+        lock = threading.Lock()
+        bar = tqdm(total=len(args), disable=disable_tqdm)
+
+        def worker(slot: int) -> None:
+            while True:
+                with lock:
+                    g = next(nxt, None)
+                if g is None:
+                    return
+                for i in g:
+                    out[i] = self._loglikelihood_one((args[i], slot))
+                with lock:
+                    bar.update(len(g))
+
+        n = max(1, min(self._resolve_parallel(), len(groups)))
+        with ThreadPoolExecutor(max_workers=n) as ex:
+            for f in [ex.submit(worker, w) for w in range(n)]:
+                f.result()
+        bar.close()
+        return out
