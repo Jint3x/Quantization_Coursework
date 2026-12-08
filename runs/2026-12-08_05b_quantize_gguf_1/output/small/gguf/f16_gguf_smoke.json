@@ -1,0 +1,108 @@
+{
+  "model": "/tmp/granite-4.2-8b-F16.gguf",
+  "gpus": "0,1",
+  "split_layer": true,
+  "server_start_s": 75.2,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 8995,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 8881,
+      "total_mib": 15360
+    }
+  },
+  "props": {
+    "total_slots": 2,
+    "model_path": "/tmp/granite-4.2-8b-F16.gguf",
+    "build_info": "b1-1579b02"
+  },
+  "tokens": {
+    "wikitext": {
+      "n_server": 1402,
+      "n_hf": 1402,
+      "identical": true,
+      "first_server": [
+        271,
+        284,
+        8563
+      ],
+      "bos_added": false
+    },
+    "chat_prompt": {
+      "n_server": 39,
+      "n_hf": 39,
+      "identical": true,
+      "first_server": [
+        100256,
+        9125,
+        198
+      ],
+      "bos_added": false
+    }
+  },
+  "chat": [
+    {
+      "prompt": "What is the capital of Bulgaria? Answer in one sentence.",
+      "output": "The capital of Bulgaria is Sofia.",
+      "seconds": 0.73,
+      "tokens_predicted": 8,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 27,
+        "prompt_ms": 250.285,
+        "prompt_per_token_ms": 9.269814814814815,
+        "prompt_per_second": 107.87702019697545,
+        "predicted_n": 8,
+        "predicted_ms": 471.126,
+        "predicted_per_token_ms": 67.30371428571428,
+        "predicted_per_second": 14.858020996506243
+      }
+    },
+    {
+      "prompt": "A shop sells pens at 3 for $2. How much do 12 pens cost? Show the steps briefly.",
+      "output": "We are told that pens are sold at **3 for $2**.\n\nStep 1: Find the cost of 1 pen.  \nCost of 3 pens = $2 → Cost of 1 pen = $2 ÷ 3 = $2/3 ≈ $0.67 (but we'll keep it exact for accuracy).\n\nStep 2: Find the cost of 12 pens.  \nCost of 12 pens = 12 × ($2/3) = (12 × 2) / 3 = 24 / 3 = $8.\n\nAlternatively, since 3 pens cost $2, how many groups of 3 pens are in 12 pens?  \n12 ÷ 3 = 4 groups.  \nEach group costs $2, so total cost = 4 × $2 = $8.\n\n✅ Final answer: **$8**.",
+      "seconds": 12.45,
+      "tokens_predicted": 194,
+      "timings": {
+        "cache_n": 8,
+        "prompt_n": 31,
+        "prompt_ms": 102.211,
+        "prompt_per_token_ms": 3.2971290322580646,
+        "prompt_per_second": 303.294165989962,
+        "predicted_n": 194,
+        "predicted_ms": 12337.72,
+        "predicted_per_token_ms": 63.9260103626943,
+        "predicted_per_second": 15.643084783898486
+      }
+    },
+    {
+      "prompt": "Write one sentence explaining what quantization of a neural network is.",
+      "output": "Quantization of a neural network is the process of reducing the precision of the model's weights and activations (e.g., from 32-bit floating-point to 8-bit integers) to decrease model size, speed up inference, and reduce memory and computational requirements.",
+      "seconds": 3.7,
+      "tokens_predicted": 57,
+      "timings": {
+        "cache_n": 8,
+        "prompt_n": 20,
+        "prompt_ms": 91.792,
+        "prompt_per_token_ms": 4.5896,
+        "prompt_per_second": 217.88391145197838,
+        "predicted_n": 57,
+        "predicted_ms": 3578.712,
+        "predicted_per_token_ms": 63.90557142857143,
+        "predicted_per_second": 15.648087915428793
+      }
+    }
+  ],
+  "gpu_mem_end": {
+    "gpu0": {
+      "used_mib": 9009,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 8895,
+      "total_mib": 15360
+    }
+  }
+}

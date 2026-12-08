@@ -1,0 +1,178 @@
+{
+  "model": "/kaggle/working/cache/granite-4.2-8b-Q4_K_M.gguf",
+  "gpus": "0",
+  "split_layer": false,
+  "server_start_s": 27.1,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 6395,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "props": {
+    "total_slots": 2,
+    "model_path": "/kaggle/working/cache/granite-4.2-8b-Q4_K_M.gguf",
+    "build_info": "b1-1579b02"
+  },
+  "tokens": {
+    "wikitext": {
+      "n_server": 1402,
+      "n_hf": 1402,
+      "identical": true,
+      "first_server": [
+        271,
+        284,
+        8563
+      ],
+      "bos_added": false
+    },
+    "chat_prompt": {
+      "n_server": 39,
+      "n_hf": 39,
+      "identical": true,
+      "first_server": [
+        100256,
+        9125,
+        198
+      ],
+      "bos_added": false
+    }
+  },
+  "chat": [
+    {
+      "prompt": "What is the capital of Bulgaria? Answer in one sentence.",
+      "output": "The capital of Bulgaria is Sofia.",
+      "seconds": 0.35,
+      "tokens_predicted": 8,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 27,
+        "prompt_ms": 134.484,
+        "prompt_per_token_ms": 4.980888888888889,
+        "prompt_per_second": 200.76737753189968,
+        "predicted_n": 8,
+        "predicted_ms": 216.834,
+        "predicted_per_token_ms": 30.976285714285716,
+        "predicted_per_second": 32.2827600837507
+      }
+    },
+    {
+      "prompt": "A shop sells pens at 3 for $2. How much do 12 pens cost? Show the steps briefly.",
+      "output": "We are told that pens are sold at **3 for $2**.\n\nStep 1: Find the cost of 1 pen.  \nCost of 3 pens = $2 → Cost of 1 pen = $2 / 3 ≈ $0.67 (but we don't need decimals; better to use ratios).\n\nStep 2: Find how many groups of 3 pens are in 12 pens.  \n12 pens ÷ 3 pens per group = 4 groups.\n\nStep 3: Each group costs $2, so total cost = 4 × $2 = $8.\n\n✅ Answer: 12 pens cost **$8**.\n\n(Brief steps: 3 pens = $2 → 12 pens = 4 × 3 pens → 4 × $2 = $8.)",
+      "seconds": 4.84,
+      "tokens_predicted": 180,
+      "timings": {
+        "cache_n": 8,
+        "prompt_n": 31,
+        "prompt_ms": 55.473,
+        "prompt_per_token_ms": 1.7894516129032259,
+        "prompt_per_second": 558.8304220071025,
+        "predicted_n": 180,
+        "predicted_ms": 4771.904,
+        "predicted_per_token_ms": 26.658681564245814,
+        "predicted_per_second": 37.51123241372835
+      }
+    },
+    {
+      "prompt": "Write one sentence explaining what quantization of a neural network is.",
+      "output": "Quantization of a neural network is the process of reducing the precision of its weights and activations (e.g., from 32-bit floating point to 8-bit integers) to lower memory usage and computational cost while maintaining acceptable accuracy.",
+      "seconds": 1.38,
+      "tokens_predicted": 50,
+      "timings": {
+        "cache_n": 8,
+        "prompt_n": 20,
+        "prompt_ms": 46.32,
+        "prompt_per_token_ms": 2.316,
+        "prompt_per_second": 431.77892918825563,
+        "predicted_n": 50,
+        "predicted_ms": 1311.759,
+        "predicted_per_token_ms": 26.770591836734695,
+        "predicted_per_second": 37.35442257304886
+      }
+    }
+  ],
+  "lm_eval": {
+    "mmlu_5shot": {
+      "seconds": 22.3,
+      "n": 3,
+      "results": {
+        "mmlu_abstract_algebra": {
+          "name": "mmlu_abstract_algebra",
+          "alias": "abstract_algebra",
+          "sample_len": 1,
+          "acc,none": 1.0,
+          "acc_stderr,none": "N/A"
+        },
+        "mmlu_anatomy": {
+          "name": "mmlu_anatomy",
+          "alias": "anatomy",
+          "sample_len": 1,
+          "acc,none": 1.0,
+          "acc_stderr,none": "N/A"
+        },
+        "mmlu_astronomy": {
+          "name": "mmlu_astronomy",
+          "alias": "astronomy",
+          "sample_len": 1,
+          "acc,none": 1.0,
+          "acc_stderr,none": "N/A"
+        }
+      },
+      "loglikelihoods": 12,
+      "all_finite": true
+    },
+    "hellaswag_0shot": {
+      "seconds": 47.7,
+      "n": 10,
+      "results": {
+        "hellaswag": {
+          "name": "hellaswag",
+          "alias": "hellaswag",
+          "sample_len": 10,
+          "acc,none": 0.5,
+          "acc_stderr,none": 0.16666666666666666,
+          "acc_norm,none": 0.6,
+          "acc_norm_stderr,none": 0.16329931618554522
+        }
+      },
+      "loglikelihoods": 40,
+      "all_finite": true
+    },
+    "gsm8k_cot_chat": {
+      "seconds": 19.9,
+      "n": 3,
+      "results": {
+        "gsm8k_cot": {
+          "name": "gsm8k_cot",
+          "alias": "gsm8k_cot",
+          "sample_len": 3,
+          "exact_match,strict-match": 1.0,
+          "exact_match_stderr,strict-match": 0.0,
+          "exact_match,flexible-extract": 1.0,
+          "exact_match_stderr,flexible-extract": 0.0
+        }
+      },
+      "loglikelihoods": 0,
+      "all_finite": true,
+      "responses": [
+        "A robe takes 2 bolts of blue fiber. It takes half that much white fiber, so white fiber = 2 / 2 = 1 bolt. Total bolts = 2 (blue) + 1 (white) = 3. The answer is 3.",
+        "Seattle has 20 sheep.  \nCharleston has 4 times as many as Seattle: 4 × 20 = 80 sheep.  \nToulouse has twice as many as Charleston: 2 × 80 = 160 sheep.  \n\nTotal sheep together: 20 + 80 + 160 = 260.  \n\nThe answer is 260.",
+        "Toula bought:\n\n- 3 dozen donuts at $68 per dozen → 3 × $68 = $204  \n- 2 dozen mini cupcakes at $80 per dozen → 2 × $80 = $160  \n- 6 dozen mini cheesecakes at $55 per dozen → 6 × $55 = $330  \n\nNow add them up: $204 + $160 = $364; $364 + $330 = $694.\n\nThe total cost was $694. The answer is 694."
+      ]
+    }
+  },
+  "gpu_mem_end": {
+    "gpu0": {
+      "used_mib": 6421,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  }
+}

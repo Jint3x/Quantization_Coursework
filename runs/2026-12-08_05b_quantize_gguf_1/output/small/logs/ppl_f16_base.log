@@ -1,0 +1,12 @@
+$ CUDA_VISIBLE_DEVICES=0,1 /tmp/llama-cuda/bin/llama-perplexity -m /tmp/granite-4.2-8b-F16.gguf -f /tmp/wiki.test.raw -c 2048 --chunks 8 -ngl 99 --seed 1234 -sm layer --kl-divergence-base /tmp/granite-4.2-8b-F16.kld-base.bin
+0.05.411.665 I cmn          init: llama threadpool init, n_threads = 2
+0.05.641.351 I 
+0.05.641.437 I system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CUDA : ARCHS = 750 | NO_VMM = 1 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.05.647.595 I perplexity: saving all logits to /tmp/granite-4.2-8b-F16.kld-base.bin
+0.05.647.609 I perplexity: tokenizing the input ..
+0.06.158.393 I perplexity: tokenization took 510.774 ms
+0.06.158.764 I perplexity: calculating perplexity over 8 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.08.117.322 I perplexity: 1.66 seconds per pass - ETA 0.22 minutes
+[1]40.5973,[2]34.3012,[3]33.7356,[4]29.5625,[5]27.3879,[6]21.8893,[7]19.8090,[8]18.8869,
+0.20.258.558 I Final estimate: PPL = 18.8869 +/- 0.84305
+

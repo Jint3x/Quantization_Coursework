@@ -1,0 +1,15 @@
+$ PYTHONPATH=/tmp/llama.cpp-src/gguf-py:/tmp/repo/src /tmp/venv-convert/bin/python -m quantlab.jobs.gguf_info /kaggle/working/cache/granite-4.2-8b-Q4_K_M.gguf /kaggle/working/small/gguf/q4km_gguf_info.json
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+{"file": "granite-4.2-8b-Q4_K_M.gguf", "file_bytes": 5347917984, "tensor_count": 363, "bpw_overall": 4.8631}
+{"F32": {"tensors": 81, "elements": 331776, "bytes": 1327104, "bpw": 32.0}, "Q4_K": {"tensors": 241, "elements": 7247757312, "bytes": 4076863488, "bpw": 4.5}, "Q6_K": {"tensors": 41, "elements": 1543503872, "bytes": 1266155520, "bpw": 6.5625}}
+$ PYTHONPATH=/tmp/llama.cpp-src/gguf-py:/tmp/repo/src /tmp/venv-convert/bin/python -m quantlab.jobs.gguf_info /tmp/granite-4.2-8b-BF16.gguf /kaggle/working/small/gguf/bf16_gguf_info.json
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+{"file": "granite-4.2-8b-BF16.gguf", "file_bytes": 17587421344, "tensor_count": 363, "bpw_overall": 16.0006}
+{"BF16": {"tensors": 282, "elements": 8791261184, "bytes": 17582522368, "bpw": 16.0}, "F32": {"tensors": 81, "elements": 331776, "bytes": 1327104, "bpw": 32.0}}
+$ PYTHONPATH=/tmp/llama.cpp-src/gguf-py:/tmp/repo/src /tmp/venv-convert/bin/python -m quantlab.jobs.gguf_info /tmp/granite-4.2-8b-F16.gguf /kaggle/working/small/gguf/f16_gguf_info.json
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+{"file": "granite-4.2-8b-F16.gguf", "file_bytes": 17587421344, "tensor_count": 363, "bpw_overall": 16.0006}
+{"F16": {"tensors": 282, "elements": 8791261184, "bytes": 17582522368, "bpw": 16.0}, "F32": {"tensors": 81, "elements": 331776, "bytes": 1327104, "bpw": 32.0}}

@@ -1,0 +1,5 @@
+$ /tmp/venv-eval/bin/python -m quantlab.jobs.gguf_smoke --server /tmp/llama-cuda/bin/llama-server --model /tmp/granite-4.2-8b-F16.gguf --tokenizer /tmp/granite-4.2-8b-bf16 --out /kaggle/working/small/gguf --name f16 --gpus 0,1 --split-layer
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+QL_STAGE loaded 75.2
+QL_STAGE chat_done

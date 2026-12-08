@@ -25,5 +25,26 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 7200,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05b-quantize-gguf",
-  "kernel_version": 1
+  "kernel_version": 1,
+  "fetch_output_tail": "0:00, 1.52MB/s]\n\n  0%|          | 0.00/5.66k [00:00<?, ?B/s]\n100%|██████████| 5.66k/5.66k [00:00<00:00, 29.3MB/s]\n\n  0%|          | 0.00/521k [00:00<?, ?B/s]\n100%|██████████| 521k/521k [00:00<00:00, 5.07MB/s]\n100%|██████████| 521k/521k [00:00<00:00, 5.05MB/s]\n\n  0%|          | 0.00/34.0k [00:00<?, ?B/s]\n100%|██████████| 34.0k/34.0k [00:00<00:00, 1.89MB/s]\n\n  0%|          | 0.00/34.0k [00:00<?, ?B/s]\n100%|██████████| 34.0k/34.0k [00:00<00:00, 139MB/s]\n\n  0%|          | 0.00/31.5k [00:00<?, ?B/s]\n100%|██████████| 31.5k/31.5k [00:00<00:00, 1.94MB/s]\n\n  0%|          | 0.00/707 [00:00<?, ?B/s]\n100%|██████████| 707/707 [00:00<00:00, 3.18MB/s]\n\n  0%|          | 0.00/57.3k [00:00<?, ?B/s]\n100%|██████████| 57.3k/57.3k [00:00<00:00, 1.78MB/s]\n\n  0%|          | 0.00/57.0k [00:00<?, ?B/s]\n100%|██████████| 57.0k/57.0k [00:00<00:00, 1.63MB/s]\n\n  0%|          | 0.00/142 [00:00<?, ?B/s]\n100%|██████████| 142/142 [00:00<00:00, 450kB/s]\n\n  0%|          | 0.00/1.73k [00:00<?, ?B/s]\n100%|██████████| 1.73k/1.73k [00:00<00:00, 6.30MB/s]\n\n  0%|          | 0.00/49.0 [00:00<?, ?B/s]\n100%|██████████| 49.0/49.0 [00:00<00:00, 362kB/s]\n\n  0%|          | 0.00/1.11k [00:00<?, ?B/s]\n100%|██████████| 1.11k/1.11k [00:00<00:00, 3.59MB/s]\n\n  0%|          | 0.00/3.03k [00:00<?, ?B/s]\n100%|██████████| 3.03k/3.03k [00:00<00:00, 10.8MB/s]\n\n  0%|          | 0.00/56.1k [00:00<?, ?B/s]\n100%|██████████| 56.1k/56.1k [00:00<00:00, 1.64MB/s]\n\n  0%|          | 0.00/11.5k [00:00<?, ?B/s]\n100%|██████████| 11.5k/11.5k [00:00<00:00, 38.0MB/s]\n\n  0%|          | 0.00/383 [00:00<?, ?B/s]\n100%|██████████| 383/383 [00:00<00:00, 2.00MB/s]\n\n  0%|          | 0.00/10.9k [00:00<?, ?B/s]\n100%|██████████| 10.9k/10.9k [00:00<00:00, 46.6MB/s]\n\n  0%|          | 0.00/1.40k [00:00<?, ?B/s]\n100%|██████████| 1.40k/1.40k [00:00<00:00, 3.84MB/s]\n\n  0%|          | 0.00/10.7k [00:00<?, ?B/s]\n100%|██████████| 10.7k/10.7k [00:00<00:00, 52.4MB/s]\n\n  0%|          | 0.00/16.5k [00:00<?, ?B/s]\n100%|██████████| 16.5k/16.5k [00:00<00:00, 51.9MB/s]\n",
+  "quota_after": {
+    "queried_utc": "2026-12-08T07:41:05+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "9108.822783.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "fetched_utc": "2026-12-08T07:41:05+00:00",
+  "final_status": "complete: all 17 tasks ok (session 1730 s)",
+  "notes": "Q4_K_M 5,347,917,984 B (4.863 bpw), sha256 f2d471d9...; quantize from BF16 GGUF 490 s; smoke Q4_K_M (1 GPU) and F16 (2 GPUs) ok, tokens identical to HF, no BOS; lm-eval 52 log-likelihoods finite; KLD 8x2048 mean 0.267, median 0.037, p99 5.30, max 28.3, same top 85.0 %. quota_after was queried while AWQ run 4 may have been running, so the difference also includes 5a runs."
 }

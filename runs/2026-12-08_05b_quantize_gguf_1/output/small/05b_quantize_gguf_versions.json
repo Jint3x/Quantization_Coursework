@@ -1,0 +1,25 @@
+{
+  "uv": "0.13.13",
+  "venvs": {
+    "eval": {
+      "pkgs": [
+        "vllm==0.34.0",
+        "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+        "pyyaml"
+      ],
+      "torch_backend": "cu130",
+      "min_driver": 580
+    },
+    "quant": {
+      "pkgs": [
+        "llmcompressor==0.15.0",
+        "pyyaml"
+      ],
+      "torch_backend": "cu129",
+      "min_driver": 525
+    }
+  },
+  "lm_eval_commit": "ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+  "q4_name": "granite-4.2-8b-Q4_K_M.gguf",
+  "kld_chunks": 8
+}

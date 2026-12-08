@@ -338,3 +338,29 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   `llama-quantize` from BF16 69 s (4 threads).
 - `gguf_smoke` on the 3B Q4_K_M with the CPU llama-server (local): tokens identical (no BOS),
   chat answers fine, lm-eval MMLU 3 / HellaSwag 10 / GSM8K 3 — 52 log-likelihoods, all finite.
+
+## 14. Step 5b results (runs/2026-12-08_05b_quantize_gguf_1, Kaggle T4×2, all 17 tasks ok, 1730 s)
+
+- Timings: copy BF16 to /tmp 130 s; HF→BF16 GGUF 240 s; `llama-quantize` BF16→Q4_K_M (4 threads)
+  490 s; HF→F16 GGUF 197 s; sha256 of the 3 files 171 s; venv-eval 106 s.
+- **Q4_K_M: 5,347,917,984 B = 30.4 % of the BF16 GGUF (17,587,421,344 B), 4.863 bpw overall**,
+  sha256 `f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616`.
+  Mix: Q4_K (4.5 bpw) ×241 — q/k/o, gate/up, token_embd, half of attn_v and ffn_down; Q6_K
+  (6.5625 bpw) ×41 — `output` + the other half of attn_v/ffn_down (component bpw 5.53); F32 ×81 norms.
+  Intermediates (not kept): BF16 GGUF sha256 `a63b023b…`, F16 GGUF `c49175a5…` (full hashes in
+  `small/gguf/gguf_files.json`). `general.name` = granite-4.2-8b.
+- **CUDA llama-server, 8B**: Q4_K_M on 1 T4 loads in 27 s, 6.4 GiB used (c 8192, 2 slots);
+  F16 split over 2 T4 (`-sm layer`) loads in 75 s, 8.8 + 8.7 GiB. Token ids identical to HF for
+  1402 WikiText tokens and the chat prompt, **no BOS** (both files). Greedy chat answers correct.
+  Single-request speed from the chat timings: Q4_K_M decode ≈ 37 tok/s (prompt 430–560 tok/s on
+  short prompts); F16 (2 GPUs) decode ≈ 15.6 tok/s.
+- **lm-eval @ ad8737ae + GGUFChatLM on the 8B Q4_K_M**: MMLU 3 items (22 s), HellaSwag 10 (48 s),
+  GSM8K 3 (20 s; answers end with "The answer is N"); all 52 log-likelihoods finite.
+- **First 8B KLD (llama-perplexity, 8 × 2048, second half of each window scored), F16 → Q4_K_M:**
+  mean KLD 0.267 ± 0.014, median 0.037, p99 5.30, **max 28.3**, same top token 85.0 %, RMS Δp 10.3 %;
+  PPL(Q4_K_M)/PPL(F16) = **0.963 ± 0.012** (Q4_K_M *lower*); F16 "final estimate" PPL 18.89 ± 0.84.
+  Open: mean KLD is ~1.8× the 3B's (0.149), the tail (p99 5.3, max 28) is heavy, and the quantized
+  model has lower PPL than F16 on these 8 windows. The early chunks are worst (chunk 1 KLD 0.50).
+  Candidate causes to check in Step 6 (do not assume): FP16 accumulation/overflow in the F16
+  baseline on CUDA (massive activations ~12k, §4), few windows, llama.cpp scoring only the second
+  halves. The full run (all windows) and the HF FP16 reference (D23) will tell.
