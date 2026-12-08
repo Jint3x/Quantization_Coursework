@@ -218,3 +218,31 @@ Quota numbers come from `quota_before` / `quota_after` in each `runs/*/run.json`
   sentencepiece, protobuf<5, gguf (from `gguf-py`).
 - Older full notes (pre-pilot research, pilot design) are in git history of AGENTS.md §10
   (commit `67e8fc1`).
+
+## 10. lm-eval GGUF client vs llama-server (checked in source, 2026-12-08)
+
+Prompted by the owner's other agent. **Source-checked, not run yet.**
+
+- **lm-eval 0.4.13 (`lm_eval/models/gguf.py`) cannot score MMLU/HellaSwag against our llama-server.**
+  `loglikelihood` posts `/v1/completions` with `echo=True, max_tokens=1, logprobs=10` and parses
+  the legacy OpenAI format (`text_offset`, `tokens`, `token_logprobs`, `top_logprobs`).
+  llama.cpp v1.1.1 (commit 1579b02) **rejects `echo`** (`tools/server/server-common.cpp`:
+  "Only no echo is supported") and returns logprobs as `logprobs.content[{id, token, logprob,
+  top_logprobs}]`. Result: every log-likelihood request errors (3 retries, then RuntimeError).
+- 0.4.13 `generate_until` also sends **no `max_tokens`** → GSM8K's 500-token cap (D10) would be ignored.
+- **Fix:** lm-eval PR #4012 "gguf: support modern llama.cpp logprobs format", merged to main as
+  **`ad8737ae`** (2026-09-10), i.e. *after* v0.4.13 (2026-09-01); no release contains it yet
+  (main = 0.4.14.dev0). It tokenizes via the server's `/tokenize`, then scores each continuation
+  token with one `/v1/completions` call (`prompt` = token ids, `max_tokens=1`, `logprobs=2`,
+  `logit_bias=[[target, 100]]`), relying on llama.cpp reporting the **pre-sampling** logprob; it
+  honours `max_gen_toks`; requests run in parallel over server slots with prefix reuse.
+- Between v0.4.13 and ad8737ae the MMLU/HellaSwag/GSM8K task files and `vllm_causallms.py` are
+  **unchanged** (only `api/registry.py`, 2 lines of `evaluator.py`, `models/gguf.py` and unrelated
+  files) → pinning the eval venv to `lm-eval @ git+…@ad8737ae` keeps the vLLM path identical.
+- **Still missing even after the fix:** `GGUFLM` has no `apply_chat_template` (base `LM` raises
+  NotImplementedError) → GSM8K with the chat template and `enable_thinking=False` (D10) needs a
+  small subclass that renders prompts with the HF tokenizer's chat template, exactly like the vLLM path.
+- **BOS:** the Granite GGUF has `tokenizer.ggml.pre = granite-docling` and no
+  `tokenizer.ggml.add_bos_token` key (pilot 16 log); for that pre-tokenizer llama.cpp keeps
+  `add_bos = false` (`src/llama-vocab.cpp`). So `/tokenize` with `add_special=true` adds **no BOS**
+  → consistent with D16. To be confirmed empirically together with token-id identity vs HF.
