@@ -31,7 +31,7 @@ run,step,kernel,kernel_version,code_commit,accelerator,overall,outcome_note,star
 2026-12-08_06_eval_q4km_1,06_eval_q4km,jint3x/qc-06-eval-q4km,1,12f3083baa,NvidiaTeslaT4,partial,,2026-12-08T08:40:39+00:00,5826.0,True
 2026-12-08_06_eval_vllm_1,06_eval_vllm,jint3x/qc-06-eval-vllm,1,a3f861de84,NvidiaTeslaT4,,AWQ MMLU killed by the 3600 s per-benchmark limit at 3191/4560 prompts (my mistake); AWQ HellaSwag acc_norm 0.740 and GSM8K 0.736/0.768 completed (scores in owner_console_log.txt); owner asked to cancel the run during BF16 MMLU (2026-12-08 ~14:20 UTC); rerun as 06_eval_vllmawq + 06_eval_vllmbf16 without time limits,,,False
 2026-12-08_06_eval_vllmawq_1,06_eval_vllmawq,jint3x/qc-06-eval-vllmawq,1,91f33b8a63,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 2,,,False
-2026-12-08_06_eval_vllmawq_2,06_eval_vllmawq,jint3x/qc-06-eval-vllmawq,2,e2f2c66981,NvidiaTeslaT4,,,,,True
+2026-12-08_06_eval_vllmawq_2,06_eval_vllmawq,jint3x/qc-06-eval-vllmawq,2,e2f2c66981,NvidiaTeslaT4,ok,,2026-12-08T14:26:46+00:00,5705.0,True
 2026-12-08_06_eval_vllmbf16_1,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,1,91f33b8a63,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 2,,,False
 2026-12-08_06_eval_vllmbf16_2,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,2,e2f2c66981,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 3,,,False
 2026-12-08_06_eval_vllmbf16_3,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,3,48d70a46d2,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 4,,,False

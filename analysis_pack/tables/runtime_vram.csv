@@ -2,6 +2,9 @@ model,job,engine,gpus_used,load_s,lm_eval_s,gpu0_after_load_mib,gpu1_after_load_
 bf16,mmlu_5shot,vLLM,2,265.6,2198.5,12883.0,12883.0,14027,14027
 bf16,hellaswag_0shot,vLLM,2,152.2,200.6,12883.0,12883.0,13823,13823
 bf16,gsm8k_cot_chat,vLLM,2,128.9,425.2,12883.0,12883.0,13567,13567
+awq,mmlu_5shot,vLLM,1,194.7,4114.0,12639.0,3.0,13789,3
+awq,hellaswag_0shot,vLLM,1,121.6,316.0,12639.0,3.0,13555,3
+awq,gsm8k_cot_chat,vLLM,1,96.8,674.6,12639.0,3.0,13649,3
 q4km,mmlu_5shot,llama-server,1,24.1,777.5,10235.0,3.0,10265,3
 q4km,hellaswag_0shot,llama-server,1,26.1,1804.5,10235.0,3.0,10249,3
 q4km,gsm8k_cot_chat,llama-server,1,3.0,995.8,10235.0,3.0,10263,3

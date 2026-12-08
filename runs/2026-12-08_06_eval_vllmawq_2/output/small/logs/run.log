@@ -1,0 +1,87 @@
+2026-12-08T14:26:46 INFO === task environment: start
+2026-12-08T14:26:46 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T14:26:48 INFO   [exit 0, 2.2s]
+2026-12-08T14:26:48 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T14:26:48 INFO   [exit 0, 0.4s]
+2026-12-08T14:26:48 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:48 INFO $ lscpu
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:48 INFO $ free -m
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:48 INFO $ df -h
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:48 INFO $ cat /etc/os-release; uname -a
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:48 INFO $ git rev-parse HEAD
+2026-12-08T14:26:48 INFO   e2f2c66981d9a866e73ebd8d92eabc679c71d0ad
+2026-12-08T14:26:48 INFO   [exit 0, 0.0s]
+2026-12-08T14:26:54 INFO === task environment: ok (7.9s)
+2026-12-08T14:26:54 INFO === task locate_cache: start
+2026-12-08T14:26:55 INFO === task locate_cache: ok (1.5s)
+2026-12-08T14:26:55 INFO === task locate_awq: start
+2026-12-08T14:27:33 INFO === task locate_awq: ok (37.6s)
+2026-12-08T14:27:33 INFO === task install_uv: start
+2026-12-08T14:27:38 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:27:38 INFO   [exit 0, 0.0s]
+2026-12-08T14:27:38 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:27:38 INFO   [exit 0, 0.0s]
+2026-12-08T14:27:38 INFO === task install_uv: ok (5.1s)
+2026-12-08T14:27:38 INFO === task venv_eval: start
+2026-12-08T14:27:38 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T14:27:38 INFO   580.178.04
+2026-12-08T14:27:38 INFO   580.178.04
+2026-12-08T14:27:38 INFO   [exit 0, 0.0s]
+2026-12-08T14:27:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:27:43 INFO   [exit 0, 0.0s]
+2026-12-08T14:27:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:27:43 INFO   [exit 0, 0.0s]
+2026-12-08T14:29:08 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:29:08 INFO   [exit 0, 0.0s]
+2026-12-08T14:29:08 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:29:08 INFO   [exit 0, 0.0s]
+2026-12-08T14:29:15 INFO === task venv_eval: ok (97.6s)
+2026-12-08T14:29:15 INFO === task awq_mmlu_5shot: start
+2026-12-08T14:29:15 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:29:15 INFO   [exit 0, 0.0s]
+2026-12-08T14:29:15 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:29:15 INFO   [exit 0, 0.0s]
+2026-12-08T14:32:35 INFO [awq_mmlu_5shot] QL_STAGE loaded 194.7
+2026-12-08T14:32:35 INFO [awq_mmlu_5shot] QL_STAGE mmlu_5shot started (quantization compressed-tensors, tp 1)
+2026-12-08T15:41:11 INFO [awq_mmlu_5shot] QL_STAGE mmlu_5shot done in 4114.0 s: {"mmlu_abstract_algebra": {"name": "mmlu_abstract_algebra", "alias": "abstract_algebra", "sample_len": 20, "acc,none": 0.35, "acc_stderr,none": 0.1094243309804831}, "mmlu_anatomy": {"name": "mmlu_anatomy", "alias": "anatomy", "sample_len": 20, "acc,none": 0.45, "acc_stderr,none": 0.11413288653790232}, "mmlu_astronomy": {"name": "mmlu_astronomy", "alias": "astronomy", "sample_len": 20, "acc,none":
+2026-12-08T15:41:16 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:41:16 INFO   [exit 0, 0.0s]
+2026-12-08T15:41:16 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:41:16 INFO   [exit 0, 0.0s]
+2026-12-08T15:41:16 INFO === task awq_mmlu_5shot: ok (4320.4s)
+2026-12-08T15:41:16 INFO === task awq_hellaswag_0shot: start
+2026-12-08T15:41:16 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:41:16 INFO   [exit 0, 0.0s]
+2026-12-08T15:41:16 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:41:16 INFO   [exit 0, 0.0s]
+2026-12-08T15:43:21 INFO [awq_hellaswag_0shot] QL_STAGE loaded 121.6
+2026-12-08T15:43:21 INFO [awq_hellaswag_0shot] QL_STAGE hellaswag_0shot started (quantization compressed-tensors, tp 1)
+2026-12-08T15:48:36 INFO [awq_hellaswag_0shot] QL_STAGE hellaswag_0shot done in 316.0 s: {"hellaswag": {"name": "hellaswag", "alias": "hellaswag", "sample_len": 1000, "acc,none": 0.57, "acc_stderr,none": 0.01566350361015521, "acc_norm,none": 0.74, "acc_norm_stderr,none": 0.013877773329774218}}
+2026-12-08T15:48:46 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:48:46 INFO   [exit 0, 0.0s]
+2026-12-08T15:48:46 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:48:46 INFO   [exit 0, 0.0s]
+2026-12-08T15:48:46 INFO === task awq_hellaswag_0shot: ok (450.2s)
+2026-12-08T15:48:46 INFO === task awq_gsm8k_cot_chat: start
+2026-12-08T15:48:46 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:48:46 INFO   [exit 0, 0.0s]
+2026-12-08T15:48:46 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T15:48:46 INFO   [exit 0, 0.0s]
+2026-12-08T15:50:26 INFO [awq_gsm8k_cot_chat] QL_STAGE loaded 96.8
+2026-12-08T15:50:26 INFO [awq_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat started (quantization compressed-tensors, tp 1)
+2026-12-08T16:01:41 INFO [awq_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat done in 674.6 s: {"gsm8k_cot": {"name": "gsm8k_cot", "alias": "gsm8k_cot", "sample_len": 250, "exact_match,strict-match": 0.736, "exact_match_stderr,strict-match": 0.027934518957690908, "exact_match,flexible-extract": 0.768, "exact_match_stderr,flexible-extract": 0.026750070374865164}}
+2026-12-08T16:01:51 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T16:01:51 INFO   [exit 0, 0.0s]
+2026-12-08T16:01:51 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T16:01:51 INFO   [exit 0, 0.0s]
+2026-12-08T16:01:51 INFO === task awq_gsm8k_cot_chat: ok (785.2s)
+2026-12-08T16:01:51 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T16:01:51 INFO   [exit 0, 0.0s]
+2026-12-08T16:01:51 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T16:01:51 INFO   [exit 0, 0.0s]
+2026-12-08T16:01:51 INFO 06_eval_vllmawq done in 5706s: ok

@@ -1,21 +1,9 @@
 {
- "missing_inputs": [
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_results.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_samples.json.gz",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_summary.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_vram.csv",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_results.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_samples.json.gz",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_summary.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_vram.csv",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_results.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_samples.json.gz",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_summary.json",
-  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_vram.csv"
- ],
+ "missing_inputs": [],
  "prompt_identity": {
   "mmlu": {
    "models": [
+    "awq",
     "bf16",
     "q4km"
    ],
@@ -24,6 +12,7 @@
   },
   "hellaswag": {
    "models": [
+    "awq",
     "bf16",
     "q4km"
    ],
@@ -32,6 +21,7 @@
   },
   "gsm8k": {
    "models": [
+    "awq",
     "bf16",
     "q4km"
    ],
@@ -40,6 +30,7 @@
   }
  },
  "models_with_benchmarks": [
+  "awq",
   "bf16",
   "q4km"
  ],

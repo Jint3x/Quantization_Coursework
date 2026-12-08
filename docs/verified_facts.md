@@ -499,3 +499,14 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - AWQ storage from the compressed-tensors layout (int4 packed, FP16 scale, packed int4 zero point per 128, FP16
   embed/lm_head/norms) = 5,785,072,000 B, 139,592 B below model.safetensors (header). Linear layers 4.156 bpw
   (Q4_K_M linear layers 4.79 bpw); overall 5.26 vs 4.86 bpw.
+
+## 25. Step 6b rerun, AWQ (runs/2026-12-08_06_eval_vllmawq_2, kernel qc-06-eval-vllmawq v2)
+- Overall ok, 14:26:46 → 16:01:51 UTC (95 min). vLLM 0.34, compressed-tensors W4A16 (Marlin), TP=1 on GPU 0.
+- **MMLU 5-shot: 67.81 %** (773 / 1140); lm-eval 4114 s (BF16 TP=2: 2199 s). Load 195 s.
+- **HellaSwag: acc_norm 74.0 %, acc 57.0 %** (316 s); **GSM8K: 73.6 % strict / 76.8 % flexible** (675 s) —
+  identical to the cancelled run 1 (deterministic).
+- GSM8K truncation **64 / 250 = 25.6 %**; completion tokens mean 249.2, median 170.5; max prompt 941.
+- VRAM GPU 0: 12,639 MiB after load (weights + KV pool at 0.9), peak 13,789 MiB; GPU 1 unused.
+- Exact McNemar (discordant pairs): BF16 vs AWQ MMLU 61/38 p=0.027, GSM8K 22/6 p=0.004, HellaSwag 24/18 p=0.44;
+  AWQ vs Q4_K_M: no difference (MMLU 60/65, HellaSwag 26/25, GSM8K 15/20).
+- Quota after: timeUsed 44,070 s (12.2 h) for the whole project.

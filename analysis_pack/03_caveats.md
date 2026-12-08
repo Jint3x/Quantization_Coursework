@@ -85,7 +85,16 @@ reference is an F16 GGUF, a BF16→F16 conversion that is not bit-exact.
   - BF16 vs Q4_K_M differ by 1.6 pp (MMLU), 0.7 pp (HellaSwag) and 4.4 pp (GSM8K strict).
   - Use **paired** tests on the same items (McNemar on the discordant counts in
     `tables/answer_agreement.csv`), not unpaired SEs.
-  - Example: MMLU BF16-only correct 60 vs Q4_K_M-only correct 42.
+  - Exact two-sided McNemar p-values (binomial on the discordant pairs), for orientation:
+
+    | Pair | MMLU | HellaSwag (acc_norm) | GSM8K (strict) |
+    |---|---|---|---|
+    | BF16 vs AWQ | 61 vs 38, p = 0.027 | 24 vs 18, p = 0.44 | 22 vs 6, p = 0.004 |
+    | BF16 vs Q4_K_M | 60 vs 42, p = 0.092 | 16 vs 9, p = 0.23 | 19 vs 8, p = 0.052 |
+    | AWQ vs Q4_K_M | 60 vs 65, p = 0.72 | 26 vs 25, p = 1.0 | 15 vs 20, p = 0.50 |
+
+    Nine tests at once: correct for multiple comparisons before calling anything significant. AWQ and
+    Q4_K_M are statistically indistinguishable on all three benchmarks.
 - **Engine differences inside the benchmark numbers:**
   - Q4_K_M log-likelihoods come from llama-server, one forced token per request, with 8 parallel slots.
     Batching changes log-likelihoods slightly and deterministically: up to 0.9 nats on single MMLU choices
@@ -126,10 +135,9 @@ in different places: calibration-based scaling (AWQ) vs a data-free mixed-precis
 - The fair "does it fit" statement is from the file sizes: 17.6 GB needs two T4s; 5.3–5.8 GB fits one.
 - KV cache per token is the same for all three models (160 KiB FP16, theory).
 
-## 9. Pending / incomplete
+## 9. Not measured
 
-- **AWQ benchmarks:** running at the time of writing. Only the cancelled run 1's HellaSwag (74.0 %) and
-  GSM8K (73.6 / 76.8 %) are known, from `data/benchmarks/awq/run1_partial_console_log.txt`.
-  Re-run `build_pack.py` after fetching `runs/2026-12-08_06_eval_vllmawq_2`.
+- All planned measurements are complete. The AWQ benchmark session (`runs/2026-12-08_06_eval_vllmawq_2`)
+  reproduced the cancelled run 1's HellaSwag and GSM8K scores exactly.
 - **No HF numbers for Q4_K_M:** transformers 5.22 has no Granite GGUF loader. **No speed or power data**
   (D27).

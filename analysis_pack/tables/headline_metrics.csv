@@ -5,6 +5,12 @@ bf16,hellaswag_acc,0.574,0.0156373,1000,"vLLM 0.34, FP16, TP=2",data/benchmarks/
 bf16,gsm8k_strict,0.8,0.0252982,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
 bf16,gsm8k_flexible,0.796,0.025486,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
 bf16,gsm8k_truncation_rate,0.22,0.0261992,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+awq,mmlu_acc,0.67807,0.0138378,1140,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
+awq,hellaswag_acc_norm,0.74,0.0138708,1000,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
+awq,hellaswag_acc,0.57,0.0156557,1000,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
+awq,gsm8k_strict,0.736,0.0278786,250,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
+awq,gsm8k_flexible,0.768,0.0266965,250,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
+awq,gsm8k_truncation_rate,0.256,0.0276017,250,"vLLM 0.34, Marlin W4A16, TP=1",data/benchmarks/awq/
 q4km,mmlu_acc,0.682456,0.0137875,1140,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
 q4km,hellaswag_acc_norm,0.739,0.0138881,1000,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
 q4km,hellaswag_acc,0.566,0.015673,1000,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/

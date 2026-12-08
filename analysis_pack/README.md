@@ -29,26 +29,25 @@ against the original, MMLU (1140 questions, 5-shot), HellaSwag (1000, 0-shot), G
 ≤ 500 tokens), plus storage, bits per weight, VRAM, load time and the cost of quantizing. **No speed or power
 benchmarks** (owner decision D27).
 
-## Status (2026-12-08, ~16:00 UTC)
+## Status (2026-12-08, ~16:30 UTC): all measurements complete
 
 | Part | bf16 | awq | q4km |
 |---|---|---|---|
 | Quantization artifacts + storage stats | done | done | done |
 | Perplexity / KLD | done (HF) | done (HF) | done (llama.cpp) |
-| MMLU / HellaSwag / GSM8K | done | **running on Kaggle** (`runs/2026-12-08_06_eval_vllmawq_2`); `build_pack.py` adds it automatically once fetched | done |
+| MMLU / HellaSwag / GSM8K | done | done | done |
 
-Until the AWQ session is fetched, the only AWQ benchmark numbers are HellaSwag acc_norm 74.0 % and GSM8K
-73.6 / 76.8 % from a cancelled earlier run (console log only, no per-item data; see `02_history.md`).
-`tables/pack_status.json` lists which inputs are still missing.
+No inputs are missing (`tables/pack_status.json`). The AWQ HellaSwag and GSM8K scores repeat those of the
+cancelled run 1 exactly (deterministic greedy / log-likelihood scoring in vLLM).
 
 ## Headline numbers (from `tables/headline_metrics.csv`)
 
 | | bf16 | awq | q4km |
 |---|---|---|---|
-| MMLU 5-shot acc (n=1140, SE ≈ 1.4 pp) | 69.82 % | pending | 68.25 % |
-| HellaSwag acc_norm (n=1000, SE ≈ 1.4 pp) | 74.6 % | pending (74.0 % in cancelled run 1) | 73.9 % |
-| GSM8K strict / flexible (n=250, SE ≈ 2.6 pp) | 80.0 / 79.6 % | pending (73.6 / 76.8 % in run 1) | 75.6 / 77.6 % |
-| GSM8K answers cut at 500 tokens | 22.0 % | pending | 24.0 % |
+| MMLU 5-shot acc (n=1140, SE ≈ 1.4 pp) | 69.82 % | 67.81 % | 68.25 % |
+| HellaSwag acc_norm (n=1000, SE ≈ 1.4 pp) | 74.6 % | 74.0 % | 73.9 % |
+| GSM8K strict / flexible (n=250, SE ≈ 2.6 pp) | 80.0 / 79.6 % | 73.6 / 76.8 % | 75.6 / 77.6 % |
+| GSM8K answers cut at 500 tokens | 22.0 % | 25.6 % | 24.0 % |
 | WikiText-2 PPL, HF, all positions | 20.754 | 21.355 (×1.029) | n/a (no HF loader) |
 | WikiText-2 PPL, positions 1025–2047 only | 22.21 (HF) / 22.15 (llama.cpp F16 GGUF) | 22.40 (HF, ×1.009) | 21.28 (llama.cpp, ×0.961 vs F16) |
 | Mean KLD vs original (nats/token) | – | 0.319 all positions, 0.399 on 1025–2047 | 0.324 (1025–2047) |

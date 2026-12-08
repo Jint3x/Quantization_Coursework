@@ -15,10 +15,10 @@ Only the events that matter for understanding the data or that illustrate the th
 | 5b GGUF Q4_K_M | `05b_quantize_gguf_1` | ok, 1729 s | 490 s of CPU quantization, no data needed |
 | 6 Q4_K_M eval (llama.cpp) | `06_eval_q4km_1`, `06_eval_hellaswag_1/_2` | MMLU, GSM8K, PPL/KLD ok; HellaSwag crashed, rerun ok | the UTF-8 token crash (below) |
 | 6c HF PPL/KLD (bf16, awq) | `06_eval_hfppl_1`…`_4` | ok at run 4 | three loader problems with compressed-tensors (below) |
-| 6b vLLM benchmarks (bf16, awq) | `06_eval_vllm_1` (cancelled), `06_eval_vllmbf16_1`…`_4`, `06_eval_vllmawq_1`/`_2` | BF16 ok (run 4); AWQ running | AWQ MMLU killed by a time limit in run 1 (below) |
+| 6b vLLM benchmarks (bf16, awq) | `06_eval_vllm_1` (cancelled), `06_eval_vllmbf16_1`…`_4`, `06_eval_vllmawq_1`/`_2` | BF16 ok (run 4, 61 min); AWQ ok (run 2, 95 min) | AWQ MMLU killed by a time limit in run 1 (below) |
 
-GPU quota used in total: about 11.5 h by 16:00 UTC on 2026-12-08, against the owner's budget of 10–15 h.
-Kaggle's `timeUsed` was 41,575 s, with the AWQ benchmark session still running. Sessions often overlapped
+GPU quota used in total: Kaggle's `timeUsed` was 44,070 s ≈ 12.2 h after the last session (2026-12-08
+16:02 UTC), against the owner's budget of 10–15 h. Sessions often overlapped
 (at most 2 GPU sessions at a time), so the before/after quota of one session is not that session's cost;
 use `wall_s` in `tables/sessions.csv`.
 
@@ -61,7 +61,7 @@ use `wall_s` in `tables/sessions.csv`.
    - All time limits were then removed.
    - The benchmarks were rerun as two parallel sessions: one for BF16, one for AWQ.
    - AWQ HellaSwag and GSM8K had finished in run 1, but only the console log survived (a cancelled
-     Kaggle session saves no files). They are being rerun for per-item data.
+     Kaggle session saves no files). The rerun (AWQ run 2) gave exactly the same scores, now with per-item data.
 9. **Queue:** many T4×2 sessions stayed queued; the owner cancelled and re-pushed them. These are the
    `outcome: cancelled` rows in `tables/sessions.csv`. They hold no data.
 
