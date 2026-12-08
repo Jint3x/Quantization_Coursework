@@ -53,9 +53,30 @@ def mem_available_gib() -> float:
     return -1.0
 
 
+def reset_vram_peaks() -> None:
+    """Start the peak-VRAM counters at calibration start. A device that has not been used yet
+    has no allocator state and torch raises "Invalid device argument" (run 05a_2 failed on this
+    for cuda:1), so a tiny tensor is created on each device first; diagnostics never stop the job."""
+    if not torch.cuda.is_available():
+        return
+    for i in range(torch.cuda.device_count()):
+        try:
+            torch.zeros(1, device=f"cuda:{i}")
+            torch.cuda.reset_peak_memory_stats(i)
+        except Exception as e:  # noqa: BLE001
+            print(f"QL_WARN reset_peak_memory_stats(cuda:{i}) failed: {e!r}", flush=True)
+
+
 def vram() -> dict:
     if not torch.cuda.is_available():
         return {}
+    try:
+        return _vram()
+    except Exception as e:  # noqa: BLE001 - diagnostics must never stop the job
+        return {"error": repr(e)}
+
+
+def _vram() -> dict:
     return {f"cuda{i}": {"alloc_gib": round(torch.cuda.memory_allocated(i) / 2**30, 2),
                          "reserved_gib": round(torch.cuda.memory_reserved(i) / 2**30, 2),
                          "peak_gib": round(torch.cuda.max_memory_allocated(i) / 2**30, 2)}
@@ -111,6 +132,14 @@ def instrument(out: Path, n_subgraphs: int, warmup: int, max_hours: float, stats
         t0 = time.time()
         orig_smooth(self, model)
         now = time.time()
+        try:
+            _record(t0, now)
+        except SystemExit:
+            raise
+        except Exception as e:  # noqa: BLE001 - diagnostics must never stop the calibration
+            print(f"QL_WARN progress record failed: {e!r}", flush=True)
+
+    def _record(t0: float, now: float) -> None:
         prev = ends[-1] if ends else stats["calibration_start"]
         ends.append(now)
         i = len(ends)
@@ -129,7 +158,8 @@ def instrument(out: Path, n_subgraphs: int, warmup: int, max_hours: float, stats
               f"in {rec['subgraph_s']:.0f} s | elapsed {el / 3600:.2f} h"
               + (f" | est. remaining {eta / 3600:.2f} h" if eta is not None else "")
               + f" | RAM {rec['rss_gib']} GiB (free {rec['mem_available_gib']})"
-              + "".join(f" | {d} {v['alloc_gib']}/{v['peak_gib']} GiB" for d, v in g.items()), flush=True)
+              + "".join(f" | {d} {v['alloc_gib']}/{v['peak_gib']} GiB" for d, v in g.items() if isinstance(v, dict)),
+              flush=True)
         if i == warmup:
             per = (now - ends[1]) / (i - 2)
             proj = (now - stats["calibration_start"]) + per * (n_subgraphs - i)
@@ -226,15 +256,13 @@ def main() -> None:
         recipe = [AWQModifier(duo_scaling=True, offload_device=awq_offload),
                   QuantizationModifier(ignore=["lm_head"], scheme="W4A16_ASYM", targets=["Linear"])]
         res["recipe"] = [repr(m) for m in recipe]
-        if torch.cuda.is_available():
-            for i in range(torch.cuda.device_count()):
-                torch.cuda.reset_peak_memory_stats(i)
+        reset_vram_peaks()
         stats["calibration_start"] = time.time()
         oneshot(model=model, dataset=ds, recipe=recipe, max_seq_length=a.seq_len,
                 num_calibration_samples=a.n, shuffle_calibration_samples=False,
                 sequential_offload_device=a.seq_offload)
         res["oneshot_s"] = round(time.time() - stats["calibration_start"], 1)
-        res["vram_peak_gib"] = {k: v["peak_gib"] for k, v in vram().items()}
+        res["vram_peak_gib"] = {k: v["peak_gib"] for k, v in vram().items() if isinstance(v, dict)}
         print("QL_STAGE oneshot_done", res["oneshot_s"], flush=True)
 
         t0 = time.time()

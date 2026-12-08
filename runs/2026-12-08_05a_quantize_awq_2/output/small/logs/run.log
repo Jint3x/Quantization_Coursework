@@ -1,0 +1,74 @@
+2026-12-08T07:14:39 INFO === task environment: start
+2026-12-08T07:14:39 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T07:14:42 INFO   [exit 0, 2.6s]
+2026-12-08T07:14:42 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T07:14:42 INFO   [exit 0, 0.4s]
+2026-12-08T07:14:42 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T07:14:42 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:42 INFO $ lscpu
+2026-12-08T07:14:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:43 INFO $ free -m
+2026-12-08T07:14:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:43 INFO $ df -h
+2026-12-08T07:14:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:43 INFO $ cat /etc/os-release; uname -a
+2026-12-08T07:14:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:43 INFO $ git rev-parse HEAD
+2026-12-08T07:14:43 INFO   47543a829aece8b77a63f1fedd0c0663d44632d6
+2026-12-08T07:14:43 INFO   [exit 0, 0.0s]
+2026-12-08T07:14:48 INFO === task environment: ok (8.7s)
+2026-12-08T07:14:48 INFO === task locate_cache: start
+2026-12-08T07:14:49 INFO === task locate_cache: ok (1.2s)
+2026-12-08T07:14:49 INFO === task copy_bf16_local: start
+2026-12-08T07:16:29 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:29 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:29 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:29 INFO === task copy_bf16_local: ok (100.1s)
+2026-12-08T07:16:29 INFO === task install_uv: start
+2026-12-08T07:16:34 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:34 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:34 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:35 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:35 INFO === task install_uv: ok (5.1s)
+2026-12-08T07:16:35 INFO === task venv_quant: start
+2026-12-08T07:16:35 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T07:16:35 INFO   580.178.04
+2026-12-08T07:16:35 INFO   580.178.04
+2026-12-08T07:16:35 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:40 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:40 INFO   [exit 0, 0.0s]
+2026-12-08T07:16:40 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:16:40 INFO   [exit 0, 0.0s]
+2026-12-08T07:17:35 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:17:35 INFO   [exit 0, 0.0s]
+2026-12-08T07:17:35 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:17:35 INFO   [exit 0, 0.0s]
+2026-12-08T07:17:44 INFO === task venv_quant: ok (69.0s)
+2026-12-08T07:17:44 INFO === task venv_eval: start
+2026-12-08T07:17:44 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T07:17:44 INFO   580.178.04
+2026-12-08T07:17:44 INFO   580.178.04
+2026-12-08T07:17:44 INFO   [exit 0, 0.0s]
+2026-12-08T07:17:49 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:17:49 INFO   [exit 0, 0.0s]
+2026-12-08T07:17:49 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:17:49 INFO   [exit 0, 0.0s]
+2026-12-08T07:19:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:19:14 INFO   [exit 0, 0.1s]
+2026-12-08T07:19:14 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:19:14 INFO   [exit 0, 0.0s]
+2026-12-08T07:19:21 INFO === task venv_eval: ok (97.9s)
+2026-12-08T07:19:21 INFO === task awq_quantize: start
+2026-12-08T07:20:51 INFO [awq_quantize] QL_STAGE loaded 71.3 rss=17.19GiB
+2026-12-08T07:20:56 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:20:56 INFO   [exit 0, 0.1s]
+2026-12-08T07:20:56 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:20:57 INFO   [exit 0, 0.0s]
+2026-12-08T07:20:57 ERROR === task awq_quantize FAILED: RuntimeError('awq_quantize failed (exit 1) after 95.0s:\n��███▊    | 212/363 [00:45<00:26,  5.67it/s]\rLoading weights:  61%|██████    | 220/363 [00:46<00:25,  5.60it/s]\rLoading weights:  61%|██████    | 222/363 [00:46<00:23,  5.89it/s]\rLoading weights:  63%|██████▎   | 229/363 [00:48<00:24,  5.51it/s]\rLoading weights:  64%|██████▎   | 231/363 [00:48<00:21,  6.01it/s]\rLoading weights:  66%|██████▌   | 238/363 [00:49<00:22,  5.47it/s]\rLoading weights:  68%|██████▊   | 247/363 [00:51<00:20,  5.66it/s]\rLoading weights:  68%|██████▊   | 248/363 [00:51<00:20,  5.72it/s]\rLoading weights:  71%|███████   | 256/363 [00:53<00:19,  5.53it/s]\rLoading weights:  73%|███████▎  | 265/363 [00:54<00:17,  5.76it/s]\rLoading weights:  74%|███████▎  | 267/363 [00:54<00:16,  5.87it/s]\rLoading weights:  75%|███████▌  | 274/363 [00:56<00:16,  5.55it/s]\rLoading weights:  76%|███████▌  | 276/363 [00:56<00:14,  6.11it/s]\rLoading weights:  78%|███████▊  | 283/363 [00:57<00:14,  5.37it/s]\rLoading weights:  80%|████████  | 292/363 [00:59<00:12,  5.62it/s]\rLoading weights:  81%|████████  | 293/363 [00:59<00:12,  5.50it/s]\rLoading weights:  83%|████████▎ | 301/363 [01:00<00:10,  5.78it/s]\rLoading weights:  83%|████████▎ | 303/363 [01:01<00:10,  5.93it/s]\rLoading weights:  85%|████████▌ | 310/363 [01:02<00:09,  5.56it/s]\rLoading weights:  88%|████████▊ | 319/363 [01:04<00:08,  5.49it/s]\rLoading weights:  90%|█████████ | 328/363 [01:05<00:06,  5.72it/s]\rLoading weights:  91%|█████████ | 329/363 [01:05<00:05,  5.71it/s]\rLoading weights:  93%|█████████▎| 337/363 [01:07<00:04,  5.61it/s]\rLoading weights:  93%|█████████▎| 339/363 [01:07<00:04,  5.88it/s]\rLoading weights:  95%|█████████▌| 346/363 [01:08<00:02,  5.67it/s]\rLoading weights:  96%|█████████▌| 348/363 [01:08<00:02,  6.17it/s]\rLoading weights:  98%|█████████▊| 355/363 [01:10<00:01,  5.51it/s]\rLoading weights: 100%|██████████| 363/363 [01:10<00:00,  5.15it/s]\nQL_STAGE loaded 71.3 rss=17.19GiB\nTraceback (most recent call last):\n  File "<frozen runpy>", line 203, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/tmp/repo/src/quantlab/jobs/awq_quantize.py", line 261, in <module>\n    main()\n    ~~~~^^\n  File "/tmp/repo/src/quantlab/jobs/awq_quantize.py", line 231, in main\n    torch.cuda.reset_peak_memory_stats(i)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/cuda/memory.py", line 396, in reset_peak_memory_stats\n    return torch._C._cuda_resetPeakMemoryStats(device)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\nRuntimeError: Invalid device argument \n')
+2026-12-08T07:20:57 ERROR === run aborted after failed task awq_quantize (fail-fast)
+2026-12-08T07:20:57 INFO === task awq_quantize: failed (95.1s)
+2026-12-08T07:20:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:20:57 INFO   [exit 0, 0.0s]
+2026-12-08T07:20:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T07:20:57 INFO   [exit 0, 0.0s]

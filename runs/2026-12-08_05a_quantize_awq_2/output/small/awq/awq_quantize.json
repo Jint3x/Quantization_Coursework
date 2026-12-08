@@ -1,0 +1,66 @@
+{
+  "versions": {
+    "llmcompressor": "0.15.0",
+    "compressed_tensors": "0.20.1",
+    "transformers": "5.21.0",
+    "torch": "2.13.0+cu129"
+  },
+  "args": {
+    "model": "/tmp/granite-4.2-8b-bf16",
+    "save": "/kaggle/working/cache/granite-4.2-8b-AWQ-W4A16",
+    "out": "/kaggle/working/small/awq",
+    "n": 256,
+    "seq_len": 1024,
+    "dtype": "float16",
+    "awq_offload": "cuda:1",
+    "seq_offload": "cpu",
+    "max_hours": 0.0,
+    "warmup": 5
+  },
+  "patch": {
+    "patched": "AWQModifier._compute_loss: same MSE, accumulated in float32 per batch"
+  },
+  "calibration": {
+    "samples": 256,
+    "tokens": 161606,
+    "sources": {
+      "chat": 77,
+      "code": 38,
+      "english_web": 51,
+      "math_reasoning": 51,
+      "multilingual_web": 39
+    }
+  },
+  "load_s": 71.3,
+  "rss_after_load_gib": 17.19,
+  "n_layers": 40,
+  "recipe": [
+    "AWQModifier(requires_calibration_data=True, index=None, group=None, start=None, end=None, update=None, initialized_=False, finalized_=False, started_=False, ended_=False, mappings=None, offload_device=device(type='cuda', index=1), duo_scaling=True, n_grid=20)",
+    "QuantizationModifier(config_groups=None, targets=['Linear'], ignore=['lm_head'], scheme='W4A16_ASYM', kv_cache_scheme=None, weight_observer=None, input_observer=None, output_observer=None, observer=None, bypass_divisibility_checks=False, requires_calibration_data=False, index=None, group=None, start=None, end=None, update=None, initialized_=False, finalized_=False, started_=False, ended_=False)"
+  ],
+  "error": "RuntimeError('Invalid device argument ')",
+  "loss_stats": {
+    "calls": 0,
+    "nonfinite_reference_values": 0,
+    "nonfinite_quant_values": 0,
+    "max_abs_reference": 0.0
+  },
+  "error_metrics": null,
+  "projection": null,
+  "max_rss_gib": 23.24,
+  "min_mem_available_gib": 15.55,
+  "vram": {
+    "cuda0": {
+      "alloc_gib": 0.0,
+      "reserved_gib": 0.0,
+      "peak_gib": 0.0
+    },
+    "cuda1": {
+      "alloc_gib": 0.0,
+      "reserved_gib": 0.0,
+      "peak_gib": 0.0
+    }
+  },
+  "ru_maxrss_gib": 23.77,
+  "job_s": 86.4
+}

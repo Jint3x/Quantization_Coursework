@@ -1,0 +1,27 @@
+{
+  "uv": "0.13.13",
+  "venvs": {
+    "eval": {
+      "pkgs": [
+        "vllm==0.34.0",
+        "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+        "pyyaml"
+      ],
+      "torch_backend": "cu130",
+      "min_driver": 580
+    },
+    "quant": {
+      "pkgs": [
+        "llmcompressor==0.15.0",
+        "pyyaml"
+      ],
+      "torch_backend": "cu129",
+      "min_driver": 525
+    }
+  },
+  "lm_eval_commit": "ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+  "awq_name": "granite-4.2-8b-AWQ-W4A16",
+  "awq_time_limit": null,
+  "awq_cmd": "/tmp/venv-quant/bin/python -m quantlab.jobs.awq_quantize --model None --save /kaggle/working/cache/granite-4.2-8b-AWQ-W4A16 --out /kaggle/working/small/awq --n 256 --seq-len 1024 --awq-offload cuda:1 --seq-offload cpu --max-hours 0",
+  "vllm_smoke_cmd": "/tmp/venv-eval/bin/python -m quantlab.probes.vllm_probe --model /kaggle/working/cache/granite-4.2-8b-AWQ-W4A16 --out /kaggle/working/small/awq --name awq8b_tp1 --tp 1 --lm-eval --batches 1,8 --mmlu-subjects 3 --hellaswag-n 10 --gsm8k-n 3"
+}

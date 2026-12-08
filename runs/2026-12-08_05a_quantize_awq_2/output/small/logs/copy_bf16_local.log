@@ -1,0 +1,1 @@
+$ rm -rf /tmp/granite-4.2-8b-bf16 && cp -r '/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16' /tmp/granite-4.2-8b-bf16
