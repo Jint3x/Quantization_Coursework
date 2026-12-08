@@ -40,7 +40,7 @@ venvs:
   eval:      # driver >= 580 -> CUDA 13.0 variant
     vllm: "0.34.0"
     vllm-gguf-plugin: "0.0.5 (installed, but NOT usable: degenerate output, see D22)"
-    lm-eval: "0.4.13"
+    lm-eval: "git ad8737ae7fad24cf64e50fc7fc31397bff586b9e (main after v0.4.13, contains PR #4012; tasks identical to 0.4.13) - D25"
     torch: "2.14.0+cu130"
     transformers: "5.22.2"
     compressed-tensors: "0.17.0"

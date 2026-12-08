@@ -230,7 +230,13 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 - Kaggle notebooks run code from this public repo **at a pinned commit** (recorded in the run folder).
 - Commits end with the attribution trailer required by the session.
 
-## 10. State for resuming (updated 2026-12-07 ~19:45 UTC)
+## 10. State for resuming (updated 2026-12-08)
+
+**2026-12-08:** GGUF evaluation path fixed and verified on CPU (D25: lm-eval @ `ad8737ae` for all
+models, `quantlab.gguf_lm.GGUFChatLM` for Q4_K_M; `runs/2026-12-08_local_gguf_lmeval_check`,
+verified_facts §10–11). Next: write the Step 5 orchestrator + dry run, then ask for the go-ahead.
+
+Earlier state (2026-12-07 ~19:45 UTC):
 
 **Step 4 (pilot) is done** — attempt 16 (`runs/2026-12-07_04_pilot_gpu_16`) passed every task.
 All findings, numbers, pitfalls and open questions: **`docs/verified_facts.md`** (read it).

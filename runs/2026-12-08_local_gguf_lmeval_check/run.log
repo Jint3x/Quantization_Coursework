@@ -1,0 +1,58 @@
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+ 25%|██▌       | 1/4 [00:09<00:27,  9.05s/it]
+ 50%|█████     | 2/4 [00:09<00:07,  3.89s/it]
+ 75%|███████▌  | 3/4 [00:09<00:02,  2.24s/it]
+100%|██████████| 4/4 [00:09<00:00,  1.45s/it]
+100%|██████████| 4/4 [00:09<00:00,  2.46s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:04<00:12,  4.02s/it]
+ 50%|█████     | 2/4 [00:08<00:08,  4.31s/it]
+ 75%|███████▌  | 3/4 [00:09<00:02,  2.80s/it]
+100%|██████████| 4/4 [00:12<00:00,  2.78s/it]
+100%|██████████| 4/4 [00:12<00:00,  3.07s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:02<00:07,  2.54s/it]
+ 50%|█████     | 2/4 [00:07<00:07,  3.71s/it]
+ 75%|███████▌  | 3/4 [00:08<00:02,  2.50s/it]
+100%|██████████| 4/4 [00:10<00:00,  2.56s/it]
+100%|██████████| 4/4 [00:10<00:00,  2.70s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+ 25%|██▌       | 1/4 [00:03<00:09,  3.22s/it]
+ 50%|█████     | 2/4 [00:03<00:02,  1.42s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:01<00:05,  1.77s/it]
+ 50%|█████     | 2/4 [00:04<00:04,  2.24s/it]
+ 75%|███████▌  | 3/4 [00:04<00:01,  1.48s/it]
+100%|██████████| 4/4 [00:06<00:00,  1.53s/it]
+100%|██████████| 4/4 [00:06<00:00,  1.63s/it]
+fatal: not a git repository (or any of the parent directories): .git
+generation_kwargs: {'max_gen_toks': 500} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+100%|██████████| 1/1 [00:48<00:00, 48.90s/it]
+100%|██████████| 1/1 [00:48<00:00, 48.90s/it]
+fatal: not a git repository (or any of the parent directories): .git
+generation_kwargs: {'max_gen_toks': 16} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+100%|██████████| 1/1 [00:01<00:00,  1.98s/it]
+100%|██████████| 1/1 [00:01<00:00,  1.98s/it]
+fatal: not a git repository (or any of the parent directories): .git
+{
+ "tokenize_wikitext": true,
+ "mmlu_abstract_algebra_f16_finite_repeatable": false,
+ "hellaswag_f16_finite_repeatable": true,
+ "tokenize_requests": true,
+ "forced_vs_unbiased": true,
+ "mmlu_abstract_algebra_q4km_finite": true,
+ "hellaswag_q4km_finite": true,
+ "gsm8k_prompt_tokens": true,
+ "gsm8k_max_tokens_500": true,
+ "gsm8k_ends_without_thinking": true,
+ "gsm8k_prompt_equals_vllm_path": true,
+ "gsm8k_cap16": true,
+ "hf_vs_f16_close": true
+}
+SOME CHECKS FAILED

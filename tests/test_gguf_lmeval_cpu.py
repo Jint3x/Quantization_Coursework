@@ -214,7 +214,9 @@ def main() -> int:
         res["f16_run1"], res["f16_run2"] = r1, r2
         for t in r1:
             fin = all(math.isfinite(x) for x in lls(r1[t]))
-            rep = lls(r1[t]) == lls(r2[t])
+            # tolerance, not bit equality: llama-server's prompt cache reuses KV computed in another
+            # batch, which changes float rounding (5.7e-6 nats seen on 2026-12-08, ranking unchanged)
+            rep = max(abs(x - y) for x, y in zip(lls(r1[t]), lls(r2[t]))) < 1e-4
             res["checks"][f"{t}_f16"] = {"lls": lls(r1[t]), "finite": fin, "repeatable": rep}
             ok[f"{t}_f16_finite_repeatable"] = fin and rep
 

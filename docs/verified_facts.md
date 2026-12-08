@@ -221,7 +221,7 @@ Quota numbers come from `quota_before` / `quota_after` in each `runs/*/run.json`
 
 ## 10. lm-eval GGUF client vs llama-server (checked in source, 2026-12-08)
 
-Prompted by the owner's other agent. **Source-checked, not run yet.**
+Prompted by the owner's other agent. Source-checked, then **verified on CPU (see §11)**.
 
 - **lm-eval 0.4.13 (`lm_eval/models/gguf.py`) cannot score MMLU/HellaSwag against our llama-server.**
   `loglikelihood` posts `/v1/completions` with `echo=True, max_tokens=1, logprobs=10` and parses
@@ -246,3 +246,29 @@ Prompted by the owner's other agent. **Source-checked, not run yet.**
   `tokenizer.ggml.add_bos_token` key (pilot 16 log); for that pre-tokenizer llama.cpp keeps
   `add_bos = false` (`src/llama-vocab.cpp`). So `/tokenize` with `add_special=true` adds **no BOS**
   → consistent with D16. To be confirmed empirically together with token-id identity vs HF.
+
+## 11. GGUF evaluation path verified on CPU (2026-12-08, `runs/2026-12-08_local_gguf_lmeval_check`)
+
+Owner-approved local test (agent container, 4 CPU cores, 15 GB RAM) with the 3B stand-in:
+llama.cpp CPU build at the pinned commit, lm-eval @ `ad8737ae`, `quantlab.gguf_lm.GGUFChatLM`,
+`tests/test_gguf_lmeval_cpu.py`. Items: `mmlu_abstract_algebra` #9 (5-shot), `hellaswag` #10,
+`gsm8k_cot` #1 (8-shot, chat template, thinking off, max 500).
+
+| Check | Result |
+|---|---|
+| Token ids, WikiText (31,180 tokens) and all scored requests: server `/tokenize` vs HF | identical, 0 mismatches; **no BOS** |
+| Scores finite (F16 and Q4_K_M) | yes |
+| Repeatable (F16, 2 runs) | HellaSwag bit-identical; MMLU differs by 5.7e-6 nats in one choice (prompt-cache reuse in another batch) → tolerance 1e-4 |
+| Forced-token logprob (logit bias +100) vs unbiased top-1000 | 54 of 55 positions compared, max diff 8.0e-5 (1 target outside top-1000) → the trick returns the pre-sampling logprob |
+| F16 GGUF vs HF transformers (BF16 weights, FP32 compute), same ids, 8 choices | max diff **0.0071 nats**, same chosen answer for both items |
+| GSM8K prompt vs lm-eval's real `VLLM.apply_chat_template` | identical; ends with `<think></think>`; server prompt tokens 805 = HF 805 |
+| `max_gen_toks` honoured | 500 sent (generation stopped at 300 tokens, exact_match 1); forced cap 16 → exactly 16 |
+
+Other observations:
+- 3B Q4_K_M per-choice log-likelihoods differ from F16 by up to ~3 nats on HellaSwag (MMLU
+  answer for this item unchanged) — expected quantization effect, not a tooling issue.
+- The model keeps writing after "The answer is N." ("But let's double-check…") until a stop
+  string or the cap: GSM8K outputs may be long → generation time and truncation (D11) matter.
+- Speed on CPU: one MMLU item (4 choices, ~700-token prompt) ≈ 11 s first, < 1 s with the prompt
+  cache; HellaSwag item ≈ 13 s; GSM8K item ≈ 50 s (Q4_K_M). Not indicative of T4 speed.
+- Local 3B Q4_K_M quantization: 71 s on 4 cores (Kaggle: 185 s).

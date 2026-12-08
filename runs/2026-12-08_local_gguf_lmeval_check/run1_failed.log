@@ -1,0 +1,65 @@
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+ 25%|██▌       | 1/4 [00:10<00:32, 10.83s/it]
+ 50%|█████     | 2/4 [00:11<00:09,  4.61s/it]
+ 75%|███████▌  | 3/4 [00:11<00:02,  2.67s/it]
+100%|██████████| 4/4 [00:11<00:00,  1.76s/it]
+100%|██████████| 4/4 [00:11<00:00,  2.95s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:04<00:12,  4.30s/it]
+ 50%|█████     | 2/4 [00:08<00:08,  4.26s/it]
+ 75%|███████▌  | 3/4 [00:10<00:03,  3.09s/it]
+100%|██████████| 4/4 [00:13<00:00,  3.06s/it]
+100%|██████████| 4/4 [00:13<00:00,  3.31s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:03<00:09,  3.04s/it]
+ 50%|█████     | 2/4 [00:07<00:08,  4.16s/it]
+ 75%|███████▌  | 3/4 [00:09<00:02,  2.77s/it]
+100%|██████████| 4/4 [00:12<00:00,  2.93s/it]
+100%|██████████| 4/4 [00:12<00:00,  3.07s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+ 25%|██▌       | 1/4 [00:03<00:10,  3.41s/it]
+ 50%|█████     | 2/4 [00:03<00:03,  1.51s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Overwriting default num_fewshot of hellaswag from None to 0
+ 25%|██▌       | 1/4 [00:01<00:04,  1.63s/it]
+ 50%|█████     | 2/4 [00:04<00:04,  2.24s/it]
+ 75%|███████▌  | 3/4 [00:04<00:01,  1.48s/it]
+100%|██████████| 4/4 [00:06<00:00,  1.57s/it]
+100%|██████████| 4/4 [00:06<00:00,  1.65s/it]
+fatal: not a git repository (or any of the parent directories): .git
+generation_kwargs: {'max_gen_toks': 500} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+100%|██████████| 1/1 [00:49<00:00, 49.85s/it]
+100%|██████████| 1/1 [00:49<00:00, 49.85s/it]
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 407, in from_name
+    return next(iter(cls.discover(name=name)))
+StopIteration
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/home/user/quantization_coursework/tests/test_gguf_lmeval_cpu.py", line 315, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/quantization_coursework/tests/test_gguf_lmeval_cpu.py", line 271, in main
+    hist_prompt = vllm_path_prompt(tok, match[0]) if match else None
+                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/user/quantization_coursework/tests/test_gguf_lmeval_cpu.py", line 158, in vllm_path_prompt
+    from lm_eval.models.vllm_causallms import VLLM  # noqa: PLC0415
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/667719908794/scratchpad/venv-lmeval/lib/python3.13/site-packages/lm_eval/models/vllm_causallms.py", line 37, in <module>
+    if parse_version(version("vllm")) >= parse_version("0.8.3"):
+                     ~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 987, in version
+    return distribution(distribution_name).version
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 960, in distribution
+    return Distribution.from_name(distribution_name)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 409, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for vllm
