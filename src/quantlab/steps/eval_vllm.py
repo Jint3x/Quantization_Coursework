@@ -36,8 +36,9 @@ T_START = time.time()
 AWQ_LOCAL = Path("/tmp/granite-4.2-8b-AWQ-W4A16")
 BENCHES = ("mmlu_5shot", "hellaswag_0shot", "gsm8k_cot_chat")
 # No time limit on the benchmarks (run 1 lost AWQ MMLU at 70 % to a 3600 s limit: MMLU 5-shot is
-# ~3.3 M prompt tokens at ~720 tok/s on one T4). The watchdog still stops a job on fatal log patterns
-# and when the model has not loaded within 20 min; Kaggle's 12 h session limit is the outer bound.
+# ~3.3 M prompt tokens at ~720 tok/s on one T4). The watchdog still stops a job, but
+# only on fatal log patterns (owner 2026-12-08: no time limits at all, no load deadline either);
+# Kaggle's 12 h session limit is the outer bound.
 BENCH_TIMEOUT = {"mmlu_5shot": None, "hellaswag_0shot": None, "gsm8k_cot_chat": None}
 MODELS = {"awq": 1, "bf16": 2}                  # name -> tensor parallel size
 VENV_OF_TASK = {f"{m}_{b}": kt.VENV_PY["eval"] for m in MODELS for b in BENCHES}
@@ -91,8 +92,7 @@ def bench_cmd(ctx: kt.Ctx, model: str, bench: str) -> str:
 
 def run_bench(ctx: kt.Ctx, model: str, bench: str) -> dict:
     kt.free_gpus()
-    r = kt.run_logged(ctx, f"{model}_{bench}", bench_cmd(ctx, model, bench), timeout=BENCH_TIMEOUT[bench],
-                      milestones=[("QL_STAGE loaded", 1200)])
+    r = kt.run_logged(ctx, f"{model}_{bench}", bench_cmd(ctx, model, bench), timeout=None)
     p = out_dir(ctx) / f"{model}_{bench}_summary.json"
     rec = json.loads(p.read_text()) if p.exists() else {}
     res = {"seconds": r["seconds"], "lm_eval_s": rec.get("seconds"), "load_s": rec.get("load_s"), "n": rec.get("n"),

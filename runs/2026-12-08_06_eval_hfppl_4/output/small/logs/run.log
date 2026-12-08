@@ -1,0 +1,110 @@
+2026-12-08T13:44:29 INFO === task environment: start
+2026-12-08T13:44:29 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T13:44:34 INFO   [exit 0, 4.8s]
+2026-12-08T13:44:34 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T13:44:34 INFO   [exit 0, 0.4s]
+2026-12-08T13:44:34 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T13:44:34 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:34 INFO $ lscpu
+2026-12-08T13:44:34 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:34 INFO $ free -m
+2026-12-08T13:44:35 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:35 INFO $ df -h
+2026-12-08T13:44:35 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:35 INFO $ cat /etc/os-release; uname -a
+2026-12-08T13:44:35 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:35 INFO $ git rev-parse HEAD
+2026-12-08T13:44:35 INFO   60ef13d491558dea48523d2078bb8ac2ea266601
+2026-12-08T13:44:35 INFO   [exit 0, 0.0s]
+2026-12-08T13:44:48 INFO === task environment: ok (18.4s)
+2026-12-08T13:44:48 INFO === task locate_cache: start
+2026-12-08T13:44:49 INFO === task locate_cache: ok (1.6s)
+2026-12-08T13:44:49 INFO === task locate_awq: start
+2026-12-08T13:45:31 INFO === task locate_awq: ok (41.6s)
+2026-12-08T13:45:31 INFO === task install_uv: start
+2026-12-08T13:45:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:45:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:45:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:45:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:45:36 INFO === task install_uv: ok (5.1s)
+2026-12-08T13:45:36 INFO === task venv_quant: start
+2026-12-08T13:45:36 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T13:45:36 INFO   580.178.04
+2026-12-08T13:45:36 INFO   580.178.04
+2026-12-08T13:45:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:45:41 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:45:41 INFO   [exit 0, 0.0s]
+2026-12-08T13:45:41 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:45:41 INFO   [exit 0, 0.0s]
+2026-12-08T13:46:26 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:46:26 INFO   [exit 0, 0.0s]
+2026-12-08T13:46:26 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:46:26 INFO   [exit 0, 0.0s]
+2026-12-08T13:46:32 INFO === task venv_quant: ok (55.6s)
+2026-12-08T13:46:32 INFO === task copy_bf16_local: start
+2026-12-08T13:48:07 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:48:07 INFO   [exit 0, 0.0s]
+2026-12-08T13:48:07 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:48:07 INFO   [exit 0, 0.0s]
+2026-12-08T13:48:07 INFO === task copy_bf16_local: ok (95.1s)
+2026-12-08T13:48:07 INFO === task ppl_bf16_reference: start
+2026-12-08T13:48:07 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:48:07 INFO   [exit 0, 0.0s]
+2026-12-08T13:48:07 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:48:07 INFO   [exit 0, 0.0s]
+2026-12-08T13:49:32 INFO [ppl_bf16_reference] QL_STAGE loaded 61.2
+2026-12-08T13:49:37 INFO [ppl_bf16_reference] QL_STAGE window 1/141 | running PPL 28.8531 | 5 s
+2026-12-08T13:50:12 INFO [ppl_bf16_reference] QL_STAGE window 10/141 | running PPL 19.8858 | 39 s
+2026-12-08T13:50:52 INFO [ppl_bf16_reference] QL_STAGE window 20/141 | running PPL 20.4195 | 79 s
+2026-12-08T13:51:32 INFO [ppl_bf16_reference] QL_STAGE window 30/141 | running PPL 20.0438 | 120 s
+2026-12-08T13:52:12 INFO [ppl_bf16_reference] QL_STAGE window 40/141 | running PPL 18.4038 | 162 s
+2026-12-08T13:52:57 INFO [ppl_bf16_reference] QL_STAGE window 50/141 | running PPL 19.8579 | 205 s
+2026-12-08T13:53:37 INFO [ppl_bf16_reference] QL_STAGE window 60/141 | running PPL 19.0712 | 247 s
+2026-12-08T13:54:22 INFO [ppl_bf16_reference] QL_STAGE window 70/141 | running PPL 19.0420 | 290 s
+2026-12-08T13:55:02 INFO [ppl_bf16_reference] QL_STAGE window 80/141 | running PPL 19.5384 | 332 s
+2026-12-08T13:55:47 INFO [ppl_bf16_reference] QL_STAGE window 90/141 | running PPL 20.0414 | 377 s
+2026-12-08T13:56:32 INFO [ppl_bf16_reference] QL_STAGE window 100/141 | running PPL 20.6030 | 420 s
+2026-12-08T13:57:12 INFO [ppl_bf16_reference] QL_STAGE window 110/141 | running PPL 20.5664 | 463 s
+2026-12-08T13:57:57 INFO [ppl_bf16_reference] QL_STAGE window 120/141 | running PPL 20.6287 | 506 s
+2026-12-08T13:58:42 INFO [ppl_bf16_reference] QL_STAGE window 130/141 | running PPL 20.6434 | 550 s
+2026-12-08T13:59:22 INFO [ppl_bf16_reference] QL_STAGE window 140/141 | running PPL 20.6671 | 592 s
+2026-12-08T13:59:27 INFO [ppl_bf16_reference] QL_STAGE window 141/141 | running PPL 20.7542 | 597 s
+2026-12-08T13:59:37 INFO [ppl_bf16_reference] QL_STAGE done: PPL 20.7542
+2026-12-08T13:59:42 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:59:42 INFO   [exit 0, 0.1s]
+2026-12-08T13:59:42 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:59:42 INFO   [exit 0, 0.0s]
+2026-12-08T13:59:42 INFO === task ppl_bf16_reference: ok (695.2s)
+2026-12-08T13:59:42 INFO === task ppl_awq_kld: start
+2026-12-08T13:59:42 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:59:42 INFO   [exit 0, 0.0s]
+2026-12-08T13:59:42 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:59:42 INFO   [exit 0, 0.0s]
+2026-12-08T14:00:57 INFO [ppl_awq_kld] QL_STAGE loaded 66.8
+2026-12-08T14:01:02 INFO [ppl_awq_kld] QL_STAGE window 1/141 | running PPL 27.6516 | KLD mean 0.53365 | 5 s
+2026-12-08T14:01:47 INFO [ppl_awq_kld] QL_STAGE window 10/141 | running PPL 20.2046 | KLD mean 0.30789 | 52 s
+2026-12-08T14:02:42 INFO [ppl_awq_kld] QL_STAGE window 20/141 | running PPL 20.5740 | KLD mean 0.28132 | 105 s
+2026-12-08T14:03:37 INFO [ppl_awq_kld] QL_STAGE window 30/141 | running PPL 20.2532 | KLD mean 0.26898 | 158 s
+2026-12-08T14:04:27 INFO [ppl_awq_kld] QL_STAGE window 40/141 | running PPL 18.5610 | KLD mean 0.28305 | 211 s
+2026-12-08T14:05:22 INFO [ppl_awq_kld] QL_STAGE window 50/141 | running PPL 19.9842 | KLD mean 0.28783 | 264 s
+2026-12-08T14:06:17 INFO [ppl_awq_kld] QL_STAGE window 60/141 | running PPL 19.2075 | KLD mean 0.29021 | 317 s
+2026-12-08T14:07:07 INFO [ppl_awq_kld] QL_STAGE window 70/141 | running PPL 19.2668 | KLD mean 0.29985 | 371 s
+2026-12-08T14:08:02 INFO [ppl_awq_kld] QL_STAGE window 80/141 | running PPL 19.7678 | KLD mean 0.30827 | 423 s
+2026-12-08T14:08:52 INFO [ppl_awq_kld] QL_STAGE window 90/141 | running PPL 20.3624 | KLD mean 0.31306 | 476 s
+2026-12-08T14:09:47 INFO [ppl_awq_kld] QL_STAGE window 100/141 | running PPL 21.0231 | KLD mean 0.31302 | 529 s
+2026-12-08T14:10:42 INFO [ppl_awq_kld] QL_STAGE window 110/141 | running PPL 21.0119 | KLD mean 0.31416 | 582 s
+2026-12-08T14:11:32 INFO [ppl_awq_kld] QL_STAGE window 120/141 | running PPL 21.0947 | KLD mean 0.31711 | 635 s
+2026-12-08T14:12:27 INFO [ppl_awq_kld] QL_STAGE window 130/141 | running PPL 21.1238 | KLD mean 0.31821 | 688 s
+2026-12-08T14:13:17 INFO [ppl_awq_kld] QL_STAGE window 140/141 | running PPL 21.2521 | KLD mean 0.31885 | 741 s
+2026-12-08T14:13:22 INFO [ppl_awq_kld] QL_STAGE window 141/141 | running PPL 21.3547 | KLD mean 0.31947 | 746 s
+2026-12-08T14:13:27 INFO [ppl_awq_kld] QL_STAGE done: PPL 21.3547, KLD mean 0.31947, ratio 1.0289
+2026-12-08T14:13:27 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:13:27 INFO   [exit 0, 0.1s]
+2026-12-08T14:13:27 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:13:27 INFO   [exit 0, 0.0s]
+2026-12-08T14:13:27 INFO === task ppl_awq_kld: ok (825.2s)
+2026-12-08T14:13:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:13:28 INFO   [exit 0, 0.0s]
+2026-12-08T14:13:28 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T14:13:28 INFO   [exit 0, 0.0s]
+2026-12-08T14:13:28 INFO 06_eval_hfppl done in 1739s: ok

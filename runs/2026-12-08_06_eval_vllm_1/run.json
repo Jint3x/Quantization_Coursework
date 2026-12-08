@@ -25,5 +25,6 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": null,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-06-eval-vllm",
-  "kernel_version": 1
+  "kernel_version": 1,
+  "outcome": "AWQ MMLU killed by the 3600 s per-benchmark limit at 3191/4560 prompts (my mistake); AWQ HellaSwag acc_norm 0.740 and GSM8K 0.736/0.768 completed (scores in owner_console_log.txt); owner asked to cancel the run during BF16 MMLU (2026-12-08 ~14:20 UTC); rerun as 06_eval_vllmawq + 06_eval_vllmbf16 without time limits"
 }

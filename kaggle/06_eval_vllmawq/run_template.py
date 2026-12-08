@@ -1,8 +1,8 @@
-# Step 6b rerun - Kaggle T4x2: the vLLM benchmarks that 6b run 1 did not finish (no time limit).
+# Step 6b rerun, AWQ only - Kaggle T4x2: MMLU, HellaSwag, GSM8K in vLLM (no time limits).
 # The copy of this file in runs/<...>/kernel/run.py is exactly what ran on Kaggle;
 # tools/kaggle_run.py fills in COMMIT so the code that runs is pinned.
 # Needs only the standard library at this level: every heavy package is installed
-# by the step into its own uv virtual environment (see quantlab/steps/eval_vllmredo.py).
+# by the step into its own uv virtual environment (see quantlab/steps/eval_vllmawq.py).
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +19,6 @@ def run(cmd):
 run(f"git clone -q {REPO} /tmp/repo && git -C /tmp/repo checkout -q {COMMIT}")
 sys.path.insert(0, "/tmp/repo/src")
 
-from quantlab.steps import eval_vllmredo  # noqa: E402
+from quantlab.steps import eval_vllmawq  # noqa: E402
 
-eval_vllmredo.main(Path("/kaggle/working"), Path("/tmp/repo"))
+eval_vllmawq.main(Path("/kaggle/working"), Path("/tmp/repo"))

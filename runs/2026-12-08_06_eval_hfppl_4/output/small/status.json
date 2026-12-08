@@ -1,0 +1,195 @@
+{
+  "step": "06_eval_hfppl",
+  "started_utc": "2026-12-08T13:44:29+00:00",
+  "fail_fast": false,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-08T13:44:29+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "60ef13d491558dea48523d2078bb8ac2ea266601",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-08T13:44:48+00:00",
+      "seconds": 18.4
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-08T13:44:48+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-08T13:44:49+00:00",
+      "seconds": 1.6
+    },
+    "locate_awq": {
+      "start_utc": "2026-12-08T13:44:49+00:00",
+      "state": "ok",
+      "result": {
+        "mounted": "/kaggle/input/notebooks/jint3x/qc-05a-quantize-awq/cache/granite-4.2-8b-AWQ-W4A16",
+        "local": "/tmp/granite-4.2-8b-AWQ-W4A16",
+        "copy_s": 24.3,
+        "files_checked": 8,
+        "extra_files": []
+      },
+      "end_utc": "2026-12-08T13:45:31+00:00",
+      "seconds": 41.6
+    },
+    "install_uv": {
+      "start_utc": "2026-12-08T13:45:31+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 5.0
+      },
+      "end_utc": "2026-12-08T13:45:36+00:00",
+      "seconds": 5.1
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-08T13:45:36+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 45.0,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78,
+        "pkgs": [
+          "llmcompressor==0.15.0",
+          "pyyaml"
+        ],
+        "torch_backend": "cu129",
+        "min_driver": 525
+      },
+      "end_utc": "2026-12-08T13:46:32+00:00",
+      "seconds": 55.6
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-08T13:46:32+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2684.8,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 95.1,
+        "mb_per_s": 176.4,
+        "tmp_free_gb_after": 2667.2
+      },
+      "end_utc": "2026-12-08T13:48:07+00:00",
+      "seconds": 95.1
+    },
+    "ppl_bf16_reference": {
+      "start_utc": "2026-12-08T13:48:07+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 695.0,
+        "load_s": 61.2,
+        "ppl": 20.75423595222239,
+        "ppl_se_windows": 0.6782602059166619,
+        "scored_tokens": 288627,
+        "nonfinite_logits": 0,
+        "forward_s": 505.8,
+        "io_s": 83.3,
+        "vram_peak_mib": {
+          "gpu0": 10548,
+          "gpu1": 9762
+        },
+        "self_check": [
+          {
+            "window": 0,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          },
+          {
+            "window": 1,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          }
+        ],
+        "ref_bytes": 57928611456,
+        "layer_types": [
+          "GraniteAttention",
+          "GraniteDecoderLayer",
+          "GraniteMLP",
+          "GraniteRMSNorm",
+          "Linear",
+          "SiLUActivation"
+        ]
+      },
+      "end_utc": "2026-12-08T13:59:42+00:00",
+      "seconds": 695.2
+    },
+    "ppl_awq_kld": {
+      "start_utc": "2026-12-08T13:59:42+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 825.1,
+        "load_s": 66.8,
+        "ppl": 21.354746888646805,
+        "ppl_se_windows": 0.7042284526394104,
+        "scored_tokens": 288627,
+        "nonfinite_logits": 0,
+        "forward_s": 477.0,
+        "io_s": 218.8,
+        "vram_peak_mib": {
+          "gpu0": 9867,
+          "gpu1": 10638
+        },
+        "ppl_ref": 20.75423595222239,
+        "ppl_ratio": 1.0289343793626915,
+        "kld": {
+          "mean": 0.31947189569473267,
+          "median": 0.062333397567272186,
+          "p90": 0.4583436369895935,
+          "p99": 6.46776688575744,
+          "p99.9": 17.319522167205868,
+          "max": 32.796199798583984
+        },
+        "top1_agreement": 0.8173455705807149,
+        "kld_by_position": {
+          "1-63": 0.11707698553800583,
+          "64-255": 0.1586785465478897,
+          "256-511": 0.21622136235237122,
+          "512-1023": 0.29842787981033325,
+          "1024-1535": 0.3740770220756531,
+          "1536-2047": 0.422737717628479
+        },
+        "layer_types": [
+          "GraniteAttention",
+          "GraniteDecoderLayer",
+          "GraniteMLP",
+          "GraniteRMSNorm",
+          "Linear",
+          "SiLUActivation"
+        ]
+      },
+      "end_utc": "2026-12-08T14:13:27+00:00",
+      "seconds": 825.2
+    }
+  },
+  "elapsed_s": 1739,
+  "finished_utc": "2026-12-08T14:13:28+00:00",
+  "overall": "ok"
+}

@@ -278,7 +278,7 @@ def copy_bf16_local(ctx: Ctx) -> dict:
         raise RuntimeError(f"not enough local disk: {du.free / 1e9:.0f} GB free")
     t = time.time()
     try:
-        run_logged(ctx, "copy_bf16_local", f"rm -rf {LOCAL_BF16} && cp -r '{ctx.bf16}' {LOCAL_BF16}", timeout=1200)
+        run_logged(ctx, "copy_bf16_local", f"rm -rf {LOCAL_BF16} && cp -r '{ctx.bf16}' {LOCAL_BF16}")
     except Exception:
         shutil.rmtree(LOCAL_BF16, ignore_errors=True)
         raise
@@ -319,7 +319,7 @@ def make_venv(ctx: Ctx, name: str) -> dict:
     r1 = run_logged(ctx, f"venv_{name}", f"{UV} venv -q /tmp/venv-{name} --python {sys.executable}")
     quoted = " ".join(f'"{p}"' for p in spec["pkgs"])
     r2 = run_logged(ctx, f"venv_{name}", f"{UV} pip install --python {py} --torch-backend {spec['torch_backend']} "
-                                         f"{quoted}", timeout=1200)
+                                         f"{quoted}")
     freeze = _freeze(ctx, name)
     chk = subprocess.run([py, "-c", "import torch;print(torch.__version__, torch.version.cuda, "
                           "torch.cuda.is_available(), torch.cuda.device_count())"],
@@ -333,8 +333,7 @@ def venv_convert(ctx: Ctx) -> dict:
     req = ctx.llama_src / "requirements" / "requirements-convert_hf_to_gguf.txt"
     r1 = run_logged(ctx, "venv_convert", f"{UV} venv -q /tmp/venv-convert --python {sys.executable}")
     r2 = run_logged(ctx, "venv_convert", f"{UV} pip install --python {VENV_PY['convert']} "
-                                         f"--index-strategy unsafe-best-match -r {req}", cwd=str(req.parent),
-                    timeout=900)
+                                         f"--index-strategy unsafe-best-match -r {req}", cwd=str(req.parent))
     _freeze(ctx, "convert")
     return {"create_s": r1["seconds"], "install_s": r2["seconds"]}
 

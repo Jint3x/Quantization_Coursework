@@ -451,3 +451,24 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - Fix (run 4): `compressed_tensors.offload.remove_dispatch(model)` after decompression (plain parameters again).
   CPU checks: the loaded AWQ moves to the `meta` device (stands in for a GPU; failed before the fix), a
   compressed-tensors Linear and a whole decoder layer run on `meta` (nothing pulled back to the CPU), test numbers unchanged.
+
+## 21. Step 6c run 4 (runs/2026-12-08_06_eval_hfppl_4): AWQ vs BF16, PPL + exact KLD (HF transformers, FP16)
+- Overall ok. AWQ decompressed on the CPU, `remove_dispatch`, hand split: embed on cuda:0, last layer +
+  lm_head on cuda:1; VRAM peak 9.9 / 10.6 GiB; no non-finite logits; forward 477 s for 141 windows.
+- WikiText-2 test, 141 x 2048, 288,627 scored tokens: **PPL AWQ 21.355 vs BF16 20.754, ratio 1.029**.
+- **KLD(P_bf16 || P_awq) per token: mean 0.319, median 0.062, p90 0.458, p99 6.47, p99.9 17.3, max 32.8.**
+  Top-1 agreement **81.7 %**; Δp(correct) mean −1.1 %, median −0.0001.
+- KLD grows with position in the window: 0.117 (pos 1–63), 0.159 (64–255), 0.216 (256–511), 0.298
+  (512–1023), 0.374 (1024–1535), 0.423 (1536–2047). Not investigated (owner: no deep dives).
+- Not directly comparable with Q4_K_M's llama.cpp KLD (mean 0.324): different engine, reference (F16
+  GGUF in llama.cpp) and scored positions (second half of each window only, where AWQ's mean is ≈0.40).
+
+## 22. Step 6b run 1 (runs/2026-12-08_06_eval_vllm_1): partial, cancelled
+- AWQ (vLLM 0.34, TP=1, compressed-tensors / Marlin): **HellaSwag acc_norm 74.0 %** (acc 57.0 %, 311 s);
+  **GSM8K 73.6 % strict / 76.8 % flexible** (672 s). Scores from the console log only (owner_console_log.txt):
+  the run was cancelled, so no output files.
+- AWQ MMLU killed by my 3600 s per-benchmark limit at 3191 / 4560 prompts: prefill ~720 tok/s on one
+  T4 (4560 prompts x ~735 tokens ≈ 3.3 M tokens, no prefix caching, full-vocabulary prompt logprobs)
+  → ~65 min. Loads: AWQ 99–201 s, BF16 TP=2 205 s; local BF16 copy 100 s.
+- All time limits removed (benchmarks, PPL jobs, model-load deadlines, venv builds, BF16 copy);
+  only the fatal-log-pattern stop remains. Rerun as two parallel sessions: 06_eval_vllmawq, 06_eval_vllmbf16.

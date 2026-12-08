@@ -54,8 +54,7 @@ def run_ppl(ctx: kt.Ctx, name: str) -> dict:
         free = shutil.disk_usage("/tmp").free
         if free < 100e9:
             raise RuntimeError(f"only {free / 1e9:.0f} GB free on /tmp; the reference logits need ~58 GB")
-    r = kt.run_logged(ctx, f"ppl_{name}_{'reference' if name == 'bf16' else 'kld'}", ppl_cmd(ctx, name),
-                      timeout=TIMEOUT, milestones=[("QL_STAGE loaded", 900)])
+    r = kt.run_logged(ctx, f"ppl_{name}_{'reference' if name == 'bf16' else 'kld'}", ppl_cmd(ctx, name), timeout=None)
     p = out_dir(ctx) / f"{name}_hf_ppl.json"
     rec = json.loads(p.read_text()) if p.exists() else {}
     keys = ("load_s", "ppl", "ppl_se_windows", "scored_tokens", "nonfinite_logits", "forward_s", "io_s",
