@@ -186,7 +186,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
 | 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **DONE** — 5b (runs/2026-12-08_05b_quantize_gguf_1, verified_facts §14), 5a run 4 (runs/2026-12-08_05a_quantize_awq_4, verified_facts §16); approved 2026-12-08; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
 | 6 | Evaluations: bf16, awq, q4km | q4km: MMLU/GSM8K/PPL-KLD done (run 1), HellaSwag rerun running; bf16+awq: 6b (vLLM benchmarks) + 6c (HF PPL/KLD) approved, being written (see §10) |
-| 7 | HF upload, collect results, tidy tables | pending |
+| 7 | HF upload, collect results, tidy tables | **done** — HF upload 2026-12-08 (models/*/hf_upload.json, sha256 verified), tables in `analysis_pack/` |
 | 8 | Analysis/diagrams (later, with the owner) | pending |
 
 Open technical risks to check in the pilot: vLLM support on T4 (sm75) for this model;
@@ -234,6 +234,8 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 ## 10. State for resuming (updated 2026-12-08)
 
 **2026-12-08 15:30 UTC — UPDATE:** 6b rerun split in two sessions. **BF16 done** (`runs/2026-12-08_06_eval_vllmbf16_4`: MMLU 69.82 %, HellaSwag acc_norm 74.6 %, GSM8K 80.0/79.6 %, 22 % truncated; verified_facts §23). **AWQ running** (`runs/2026-12-08_06_eval_vllmawq_2`, fetch `--pattern '^(small/|qc-06-eval-vllmawq\.log)'`). 6c done (§21). NO time limits on any eval job (owner order). Then: CPU analysis (per-subject MMLU, CIs, answer flips), Step 7.
+
+**2026-12-08 ~16:45 UTC — Step 7 DONE:** models public on HF: `Jint3x/granite-4.2-8b-AWQ-W4A16` (commit 1768c33), `Jint3x/granite-4.2-8b-Q4_K_M-GGUF` (commit 0c59381); LFS sha256 = pinned; cards in models/*/hf_model_card.md, script tools/hf_upload.py.
 
 **2026-12-08 16:30 UTC — ALL MEASUREMENTS DONE.** AWQ benchmarks (`runs/2026-12-08_06_eval_vllmawq_2`): MMLU 67.81 %, HellaSwag acc_norm 74.0 %, GSM8K 73.6/76.8 %, 25.6 % truncated (verified_facts §25); `analysis_pack/` rebuilt and complete. Remaining: Step 7 (HF upload), Step 8 analysis (by the owner's analysis agent from `analysis_pack/`).
 

@@ -84,11 +84,13 @@ artifacts:                         # model files made in this project; checked b
     sha256: f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616
     kaggle_kernel: jint3x/qc-05b-quantize-gguf   # output of version 1 (do not re-run that kernel)
     run: runs/2026-12-08_05b_quantize_gguf_1
+    huggingface: {repo: Jint3x/granite-4.2-8b-Q4_K_M-GGUF, commit: 0c59381ef95b843c75e4b735be5c4490a5a8affa, uploaded: 2026-12-08}
   awq:
     dir: granite-4.2-8b-AWQ-W4A16
     total_bytes: 5792381928
     kaggle_kernel: jint3x/qc-05a-quantize-awq   # output of version 4 (do not re-run that kernel)
     run: runs/2026-12-08_05a_quantize_awq_4
+    huggingface: {repo: Jint3x/granite-4.2-8b-AWQ-W4A16, commit: 1768c3325440fdee868c5b670be78c2ced654829, uploaded: 2026-12-08}
     files:                         # from output/small/awq/awq_files.json
       chat_template.jinja: {bytes: 9013, sha256: f0ba43f79b3cabca5e5a7584c77aec92f49feae45cdf7779c87d9fc54cd90258}
       config.json: {bytes: 1726, sha256: b2970a4565f7ce7beef4851bb009217ae82bb3b2a5c7081897116a0bff30e590}

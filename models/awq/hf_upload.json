@@ -1,0 +1,47 @@
+{
+ "repo": "Jint3x/granite-4.2-8b-AWQ-W4A16",
+ "sha": "1768c3325440fdee868c5b670be78c2ced654829",
+ "private": false,
+ "files": {
+  ".gitattributes": {
+   "bytes": 1519,
+   "lfs_sha256": null
+  },
+  "README.md": {
+   "bytes": 3750,
+   "lfs_sha256": null
+  },
+  "chat_template.jinja": {
+   "bytes": 9013,
+   "lfs_sha256": null
+  },
+  "config.json": {
+   "bytes": 1726,
+   "lfs_sha256": null
+  },
+  "generation_config.json": {
+   "bytes": 207,
+   "lfs_sha256": null
+  },
+  "granite_thinking_parser.py": {
+   "bytes": 4649,
+   "lfs_sha256": null
+  },
+  "model.safetensors": {
+   "bytes": 5785211592,
+   "lfs_sha256": "8a1ee16dba4f2d897e577b3bc9d679c40cca5573c448300f89bb838293471c33"
+  },
+  "recipe.yaml": {
+   "bytes": 928,
+   "lfs_sha256": null
+  },
+  "tokenizer.json": {
+   "bytes": 7153414,
+   "lfs_sha256": null
+  },
+  "tokenizer_config.json": {
+   "bytes": 399,
+   "lfs_sha256": null
+  }
+ }
+}

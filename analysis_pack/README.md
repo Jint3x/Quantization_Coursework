@@ -18,6 +18,13 @@ record behind it and is referenced only for provenance.
 | `05_replication.md` | how the data were produced and how to reproduce them (Kaggle kernels, commits, commands) |
 | `build_pack.py` | regenerates `data/` and `tables/` from `runs/` (re-run after the AWQ benchmarks arrive) |
 
+## Published models
+
+- AWQ: https://huggingface.co/Jint3x/granite-4.2-8b-AWQ-W4A16
+- Q4_K_M: https://huggingface.co/Jint3x/granite-4.2-8b-Q4_K_M-GGUF
+
+The uploaded files are byte-identical (SHA-256) to the ones evaluated here (`models/*/hf_upload.json` in the repo root).
+
 ## The experiment in one paragraph
 
 `ibm-granite/granite-4.2-8b` (dense 8.8 B-parameter decoder, revision `a704214`) is compared in three forms:

@@ -1,0 +1,19 @@
+{
+ "repo": "Jint3x/granite-4.2-8b-Q4_K_M-GGUF",
+ "sha": "0c59381ef95b843c75e4b735be5c4490a5a8affa",
+ "private": false,
+ "files": {
+  ".gitattributes": {
+   "bytes": 1582,
+   "lfs_sha256": null
+  },
+  "README.md": {
+   "bytes": 3118,
+   "lfs_sha256": null
+  },
+  "granite-4.2-8b-Q4_K_M.gguf": {
+   "bytes": 5347917984,
+   "lfs_sha256": "f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616"
+  }
+ }
+}
