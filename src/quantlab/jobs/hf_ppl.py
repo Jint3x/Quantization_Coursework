@@ -14,11 +14,11 @@ window all tokens after the first are scored (2047 per window). FP16 compute (T4
                   p(correct token) under both models.
 Both modes write <name>_hf_ppl.json (summary) and <name>_hf_tokens.parquet (one row per scored token).
 
-Models are split over the two T4s by an explicit, balanced device map (embeddings + first half of
-the layers on GPU 0, the rest + norm + lm_head on GPU 1). An explicit map is needed for the AWQ
-model: compressed-tensors keeps its weights packed (5.8 GB) at load and decompresses every layer to
-FP16 at the first forward pass (CPU test 2026-12-08), so a map planned from the packed size would
-put everything on one GPU and run out of memory there.
+Models are split over the two T4s, balanced (embeddings + first half of the layers on GPU 0, the
+rest + norm + lm_head on GPU 1). BF16: accelerate with an explicit device map. AWQ: compressed-tensors
+keeps the weights packed (5.8 GB) at load and decompresses every layer to FP16 at the first forward,
+which breaks accelerate's dispatch hooks (Step 6c run 2); so the AWQ model is decompressed on the
+CPU first (dense FP16, numerically the W4A16 weights) and then split by hand (`place_split`).
 
 Usage: python -m quantlab.jobs.hf_ppl --model DIR --name bf16|awq --out DIR --ref-dir DIR
        --mode reference|compare [--windows N] [--self-check N] [--device-map two_gpus|cpu]
@@ -52,11 +52,65 @@ def device_map(model_dir: str, kind: str) -> dict | str:
     return m
 
 
+def _to(x, dev):
+    import torch  # noqa: PLC0415
+
+    if isinstance(x, torch.Tensor):
+        return x.to(dev)
+    if isinstance(x, (tuple, list)):
+        return type(x)(_to(v, dev) for v in x)
+    if isinstance(x, dict):
+        return {k: _to(v, dev) for k, v in x.items()}
+    return x
+
+
+def place_split(model, dev0, dev1) -> dict:
+    """Put a dense model on two devices by hand, the same split as `device_map` (embeddings + first
+    half of the layers on dev0, the rest + norm + lm_head on dev1); every decoder layer, the norm and
+    lm_head get a pre-hook that moves their inputs to their own device. No accelerate hooks: they clash
+    with compressed-tensors (Step 6c run 2: AttributeError '_hf_hook' at the AWQ's first forward)."""
+    layers = model.model.layers
+    half = len(layers) // 2
+    placement = {}
+    for name, mod, dev in ([("model.embed_tokens", model.model.embed_tokens, dev0),
+                            ("model.rotary_emb", model.model.rotary_emb, dev0)]
+                           + [(f"model.layers.{i}", m, dev0 if i < half else dev1) for i, m in enumerate(layers)]
+                           + [("model.norm", model.model.norm, dev1), ("lm_head", model.lm_head, dev1)]):
+        mod.to(dev)
+        placement[name] = str(dev)
+        if name.startswith(("model.layers.", "model.norm", "lm_head")):
+            mod.register_forward_pre_hook(lambda m, args, kwargs, d=dev: (_to(args, d), _to(kwargs, d)),
+                                          with_kwargs=True)
+    left = [n for n, p in model.named_parameters() if str(p.device) not in (str(dev0), str(dev1))]
+    if left:
+        raise RuntimeError(f"parameters left on other devices: {left[:5]}")
+    return placement
+
+
 def load(model_dir: str, kind: str):
+    """BF16 original: accelerate device map (as in the pilot probe and Step 6c run 2, worked).
+    Compressed-tensors model (AWQ): load packed on the CPU, decompress there to dense FP16 (~16 GB of
+    RAM), then split by hand (`place_split`). kind 'cpu2' = the same hand split with both halves on
+    the CPU (local tests)."""
     import torch  # noqa: PLC0415
     from transformers import AutoModelForCausalLM  # noqa: PLC0415
 
-    model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.float16, device_map=device_map(model_dir, kind))
+    compressed = "quantization_config" in json.loads((Path(model_dir) / "config.json").read_text())
+    if not compressed and kind != "cpu2":
+        model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.float16,
+                                                     device_map=device_map(model_dir, kind))
+        model.eval()
+        return model
+    model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.float16)
+    if compressed:
+        model.hf_quantizer.compressor.decompress_model(model=model)
+        packed = [n for n, _ in model.named_parameters() if n.endswith("weight_packed")]
+        if packed:
+            raise RuntimeError(f"still packed after decompression: {packed[:3]}")
+    if kind == "two_gpus":
+        place_split(model, torch.device("cuda:0"), torch.device("cuda:1"))
+    elif kind == "cpu2":
+        place_split(model, torch.device("cpu"), torch.device("cpu"))
     model.eval()
     return model
 
@@ -116,7 +170,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--mode", required=True, choices=("reference", "compare"))
     ap.add_argument("--windows", type=int, help="first N windows only (local tests)")
     ap.add_argument("--self-check", type=int, default=0)
-    ap.add_argument("--device-map", default="two_gpus", choices=("two_gpus", "cpu"))
+    ap.add_argument("--device-map", default="two_gpus", choices=("two_gpus", "cpu", "cpu2"))
     return ap
 
 
@@ -135,7 +189,7 @@ def main() -> None:
         res["versions"]["compressed_tensors"] = compressed_tensors.__version__
     except ImportError:
         pass
-    cuda = torch.cuda.is_available() and a.device_map != "cpu"
+    cuda = torch.cuda.is_available() and a.device_map == "two_gpus"
     try:
         W = windows(a.windows)
         res["n_windows"] = len(W)
@@ -143,6 +197,10 @@ def main() -> None:
         model = load(a.model, a.device_map)
         res["load_s"] = round(time.time() - t0, 1)
         res["layer_types"] = sorted({type(m).__name__ for m in model.model.layers[0].modules()})
+        res["param_dtypes"] = sorted({str(p.dtype) for p in model.parameters()})
+        res["device_of"] = {"embed": str(model.model.embed_tokens.weight.device),
+                            "last_layer": str(next(model.model.layers[-1].parameters()).device),
+                            "lm_head": str(model.lm_head.weight.device)}
         print("QL_STAGE loaded", res["load_s"], flush=True)
         if a.mode == "reference":
             ref_dir.mkdir(parents=True, exist_ok=True)

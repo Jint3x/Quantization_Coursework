@@ -1,0 +1,156 @@
+{
+  "step": "06_eval_hfppl",
+  "started_utc": "2026-12-08T12:55:02+00:00",
+  "fail_fast": false,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-08T12:55:02+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "922f3661b61b3a308109044a7568c128d8ebf5a6",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-08T12:55:11+00:00",
+      "seconds": 9.5
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-08T12:55:11+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-08T12:55:13+00:00",
+      "seconds": 2.0
+    },
+    "locate_awq": {
+      "start_utc": "2026-12-08T12:55:13+00:00",
+      "state": "ok",
+      "result": {
+        "mounted": "/kaggle/input/notebooks/jint3x/qc-05a-quantize-awq/cache/granite-4.2-8b-AWQ-W4A16",
+        "local": "/tmp/granite-4.2-8b-AWQ-W4A16",
+        "copy_s": 28.0,
+        "files_checked": 8,
+        "extra_files": []
+      },
+      "end_utc": "2026-12-08T12:56:00+00:00",
+      "seconds": 46.2
+    },
+    "install_uv": {
+      "start_utc": "2026-12-08T12:56:00+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 5.0
+      },
+      "end_utc": "2026-12-08T12:56:05+00:00",
+      "seconds": 5.1
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-08T12:56:05+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 50.0,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78,
+        "pkgs": [
+          "llmcompressor==0.15.0",
+          "pyyaml"
+        ],
+        "torch_backend": "cu129",
+        "min_driver": 525
+      },
+      "end_utc": "2026-12-08T12:57:05+00:00",
+      "seconds": 60.6
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-08T12:57:05+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2684.8,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 145.1,
+        "mb_per_s": 115.6,
+        "tmp_free_gb_after": 2667.2
+      },
+      "end_utc": "2026-12-08T12:59:30+00:00",
+      "seconds": 145.1
+    },
+    "ppl_bf16_reference": {
+      "start_utc": "2026-12-08T12:59:30+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 725.1,
+        "load_s": 63.4,
+        "ppl": 20.75423595222239,
+        "ppl_se_windows": 0.6782602059166619,
+        "scored_tokens": 288627,
+        "nonfinite_logits": 0,
+        "forward_s": 535.6,
+        "io_s": 86.5,
+        "vram_peak_mib": {
+          "gpu0": 10548,
+          "gpu1": 9762
+        },
+        "self_check": [
+          {
+            "window": 0,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          },
+          {
+            "window": 1,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          }
+        ],
+        "ref_bytes": 57928611456,
+        "layer_types": [
+          "GraniteAttention",
+          "GraniteDecoderLayer",
+          "GraniteMLP",
+          "GraniteRMSNorm",
+          "Linear",
+          "SiLUActivation"
+        ]
+      },
+      "end_utc": "2026-12-08T13:11:36+00:00",
+      "seconds": 725.2
+    },
+    "ppl_awq_kld": {
+      "start_utc": "2026-12-08T13:11:36+00:00",
+      "state": "failed",
+      "error": "RuntimeError('ppl_awq_kld stopped early after 35.0s: fatal log pattern \\'QL_FATAL\\'\\n^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\\n    return self._call_impl(*args, **kwargs)\\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1884, in _call_impl\\n    return inner()\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1832, in inner\\n    result = forward_call(*args, **kwargs)\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py\", line 180, in new_forward\\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\\n                   ^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1967, in __getattr__\\n    raise AttributeError(\\n        f\"\\'{type(self).__name__}\\' object has no attribute \\'{name}\\'\"\\n    )\\nAttributeError: \\'GraniteForCausalLM\\' object has no attribute \\'_hf_hook\\'\\n\\nTraceback (most recent call last):\\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 237, in <module>\\n    main()\\n    ~~~~^^\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 155, in main\\n    logits = forward_logits(model, w)\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 77, in forward_logits\\n    return model(ids, use_cache=False).logits[0, :-1]\\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\\n    return self._call_impl(*args, **kwargs)\\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1884, in _call_impl\\n    return inner()\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1832, in inner\\n    result = forward_call(*args, **kwargs)\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py\", line 180, in new_forward\\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\\n                   ^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1967, in __getattr__\\n    raise AttributeError(\\n        f\"\\'{type(self).__name__}\\' object has no attribute \\'{name}\\'\"\\n    )\\nAttributeError: \\'GraniteForCausalLM\\' object has no attribute \\'_hf_hook\\'\\n\\n[killed after 35s: fatal log pattern \\'QL_FATAL\\']\\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 85, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/eval_hfppl.py\", line 57, in run_ppl\n    r = kt.run_logged(ctx, f\"ppl_{name}_{'reference' if name == 'bf16' else 'kld'}\", ppl_cmd(ctx, name),\n                      timeout=TIMEOUT, milestones=[(\"QL_STAGE loaded\", 900)])\n  File \"/tmp/repo/src/quantlab/kaggle_tasks.py\", line 127, in run_logged\n    raise RuntimeError(f\"{name} stopped early after {took}s: {reason}\\n\" + _tail(logf, 2500))\nRuntimeError: ppl_awq_kld stopped early after 35.0s: fatal log pattern 'QL_FATAL'\n^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1884, in _call_impl\n    return inner()\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1832, in inner\n    result = forward_call(*args, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py\", line 180, in new_forward\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1967, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'GraniteForCausalLM' object has no attribute '_hf_hook'\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 237, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 155, in main\n    logits = forward_logits(model, w)\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 77, in forward_logits\n    return model(ids, use_cache=False).logits[0, :-1]\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1884, in _call_impl\n    return inner()\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1832, in inner\n    result = forward_call(*args, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py\", line 180, in new_forward\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1967, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'GraniteForCausalLM' object has no attribute '_hf_hook'\n\n[killed after 35s: fatal log pattern 'QL_FATAL']\n\n",
+      "end_utc": "2026-12-08T13:12:12+00:00",
+      "seconds": 36.2
+    }
+  },
+  "elapsed_s": 1030,
+  "finished_utc": "2026-12-08T13:12:12+00:00",
+  "overall": "partial"
+}

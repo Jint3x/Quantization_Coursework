@@ -1,0 +1,102 @@
+2026-12-08T12:55:02 INFO === task environment: start
+2026-12-08T12:55:02 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T12:55:05 INFO   [exit 0, 2.7s]
+2026-12-08T12:55:05 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T12:55:05 INFO   [exit 0, 0.4s]
+2026-12-08T12:55:05 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:05 INFO $ lscpu
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:05 INFO $ free -m
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:05 INFO $ df -h
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:05 INFO $ cat /etc/os-release; uname -a
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:05 INFO $ git rev-parse HEAD
+2026-12-08T12:55:05 INFO   922f3661b61b3a308109044a7568c128d8ebf5a6
+2026-12-08T12:55:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:55:11 INFO === task environment: ok (9.5s)
+2026-12-08T12:55:11 INFO === task locate_cache: start
+2026-12-08T12:55:13 INFO === task locate_cache: ok (2.0s)
+2026-12-08T12:55:13 INFO === task locate_awq: start
+2026-12-08T12:56:00 INFO === task locate_awq: ok (46.2s)
+2026-12-08T12:56:00 INFO === task install_uv: start
+2026-12-08T12:56:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:56:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:56:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:56:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:56:05 INFO === task install_uv: ok (5.1s)
+2026-12-08T12:56:05 INFO === task venv_quant: start
+2026-12-08T12:56:05 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T12:56:05 INFO   580.178.04
+2026-12-08T12:56:05 INFO   580.178.04
+2026-12-08T12:56:05 INFO   [exit 0, 0.0s]
+2026-12-08T12:56:10 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:56:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:56:10 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:56:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:57:00 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:57:01 INFO   [exit 0, 1.1s]
+2026-12-08T12:57:01 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:57:01 INFO   [exit 0, 0.0s]
+2026-12-08T12:57:05 INFO === task venv_quant: ok (60.6s)
+2026-12-08T12:57:05 INFO === task copy_bf16_local: start
+2026-12-08T12:59:30 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:59:30 INFO   [exit 0, 0.0s]
+2026-12-08T12:59:30 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:59:30 INFO   [exit 0, 0.0s]
+2026-12-08T12:59:30 INFO === task copy_bf16_local: ok (145.1s)
+2026-12-08T12:59:30 INFO === task ppl_bf16_reference: start
+2026-12-08T12:59:30 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:59:30 INFO   [exit 0, 0.0s]
+2026-12-08T12:59:30 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:59:31 INFO   [exit 0, 0.0s]
+2026-12-08T13:00:51 INFO [ppl_bf16_reference] QL_STAGE loaded 63.4
+2026-12-08T13:00:56 INFO [ppl_bf16_reference] QL_STAGE window 1/141 | running PPL 28.8531 | 5 s
+2026-12-08T13:01:36 INFO [ppl_bf16_reference] QL_STAGE window 10/141 | running PPL 19.8858 | 42 s
+2026-12-08T13:02:21 INFO [ppl_bf16_reference] QL_STAGE window 20/141 | running PPL 20.4195 | 86 s
+2026-12-08T13:03:06 INFO [ppl_bf16_reference] QL_STAGE window 30/141 | running PPL 20.0438 | 132 s
+2026-12-08T13:03:51 INFO [ppl_bf16_reference] QL_STAGE window 40/141 | running PPL 18.4038 | 176 s
+2026-12-08T13:04:31 INFO [ppl_bf16_reference] QL_STAGE window 50/141 | running PPL 19.8579 | 221 s
+2026-12-08T13:05:16 INFO [ppl_bf16_reference] QL_STAGE window 60/141 | running PPL 19.0712 | 265 s
+2026-12-08T13:06:01 INFO [ppl_bf16_reference] QL_STAGE window 70/141 | running PPL 19.0420 | 310 s
+2026-12-08T13:06:46 INFO [ppl_bf16_reference] QL_STAGE window 80/141 | running PPL 19.5384 | 354 s
+2026-12-08T13:07:36 INFO [ppl_bf16_reference] QL_STAGE window 90/141 | running PPL 20.0414 | 403 s
+2026-12-08T13:08:21 INFO [ppl_bf16_reference] QL_STAGE window 100/141 | running PPL 20.6030 | 449 s
+2026-12-08T13:09:06 INFO [ppl_bf16_reference] QL_STAGE window 110/141 | running PPL 20.5664 | 493 s
+2026-12-08T13:09:51 INFO [ppl_bf16_reference] QL_STAGE window 120/141 | running PPL 20.6287 | 537 s
+2026-12-08T13:10:31 INFO [ppl_bf16_reference] QL_STAGE window 130/141 | running PPL 20.6434 | 581 s
+2026-12-08T13:11:16 INFO [ppl_bf16_reference] QL_STAGE window 140/141 | running PPL 20.6671 | 625 s
+2026-12-08T13:11:21 INFO [ppl_bf16_reference] QL_STAGE window 141/141 | running PPL 20.7542 | 630 s
+2026-12-08T13:11:36 INFO [ppl_bf16_reference] QL_STAGE done: PPL 20.7542
+2026-12-08T13:11:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:11:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:11:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:11:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:11:36 INFO === task ppl_bf16_reference: ok (725.2s)
+2026-12-08T13:11:36 INFO === task ppl_awq_kld: start
+2026-12-08T13:11:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:11:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:11:36 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:11:36 INFO   [exit 0, 0.0s]
+2026-12-08T13:12:11 INFO [ppl_awq_kld] QL_STAGE loaded 27.7
+2026-12-08T13:12:11 INFO [ppl_awq_kld] QL_FATAL hf ppl failed
+2026-12-08T13:12:11 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:12:11 INFO   223, 9152
+2026-12-08T13:12:11 INFO   223, 9052
+2026-12-08T13:12:11 INFO   [exit 0, 0.1s]
+2026-12-08T13:12:11 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:12:11 INFO   223, 9152
+2026-12-08T13:12:11 INFO   223, 9052
+2026-12-08T13:12:11 INFO   [exit 0, 0.0s]
+2026-12-08T13:12:12 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:12:12 INFO   [exit 0, 0.0s]
+2026-12-08T13:12:12 WARNING killed leftover GPU processes: ['223, 9152', '223, 9052']
+2026-12-08T13:12:12 ERROR === task ppl_awq_kld FAILED: RuntimeError('ppl_awq_kld stopped early after 35.0s: fatal log pattern \'QL_FATAL\'\n^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl\n    return inner()\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1832, in inner\n    result = forward_call(*args, **kwargs)\n  File "/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py", line 180, in new_forward\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1967, in __getattr__\n    raise AttributeError(\n        f"\'{type(self).__name__}\' object has no attribute \'{name}\'"\n    )\nAttributeError: \'GraniteForCausalLM\' object has no attribute \'_hf_hook\'\n\nTraceback (most recent call last):\n  File "<frozen runpy>", line 203, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 237, in <module>\n    main()\n    ~~~~^^\n  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 155, in main\n    logits = forward_logits(model, w)\n  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 77, in forward_logits\n    return model(ids, use_cache=False).logits[0, :-1]\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl\n    return inner()\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1832, in inner\n    result = forward_call(*args, **kwargs)\n  File "/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py", line 180, in new_forward\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^\n  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1967, in __getattr__\n    raise AttributeError(\n        f"\'{type(self).__name__}\' object has no attribute \'{name}\'"\n    )\nAttributeError: \'GraniteForCausalLM\' object has no attribute \'_hf_hook\'\n\n[killed after 35s: fatal log pattern \'QL_FATAL\']\n')
+2026-12-08T13:12:12 INFO === task ppl_awq_kld: failed (36.2s)
+2026-12-08T13:12:12 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:12:12 INFO   [exit 0, 0.0s]
+2026-12-08T13:12:12 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T13:12:12 INFO   [exit 0, 0.0s]
+2026-12-08T13:12:12 INFO 06_eval_hfppl done in 1030s: partial

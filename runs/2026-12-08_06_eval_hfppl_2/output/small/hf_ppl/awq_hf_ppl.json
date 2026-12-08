@@ -1,0 +1,22 @@
+{
+  "model": "/tmp/granite-4.2-8b-AWQ-W4A16",
+  "name": "awq",
+  "mode": "compare",
+  "window": 2048,
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.21.0",
+    "compressed_tensors": "0.20.1"
+  },
+  "n_windows": 141,
+  "load_s": 27.7,
+  "layer_types": [
+    "GraniteAttention",
+    "GraniteDecoderLayer",
+    "GraniteMLP",
+    "GraniteRMSNorm",
+    "Linear",
+    "SiLUActivation"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 155, in main\n    logits = forward_logits(model, w)\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 77, in forward_logits\n    return model(ids, use_cache=False).logits[0, :-1]\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1884, in _call_impl\n    return inner()\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1832, in inner\n    result = forward_call(*args, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py\", line 180, in new_forward\n    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1967, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'GraniteForCausalLM' object has no attribute '_hf_hook'\n"
+}

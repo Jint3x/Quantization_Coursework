@@ -3,7 +3,9 @@
 Uses the tiny random Granite of the Step 5 CPU tests (3 layers, the real 100,352-token vocabulary)
 and its AWQ W4A16 asym g128 version made by our AWQ job (compressed-tensors pack-quantized, the
 same format as the 8B). Runs in the quant venv (transformers + compressed-tensors + accelerate, as
-on Kaggle), the job as a subprocess with --device-map cpu and the first 3 windows:
+on Kaggle), the job as a subprocess with the first 3 windows; the AWQ goes through the path used on
+Kaggle since run 3 (decompressed on the CPU, split by hand with input-moving hooks; --device-map cpu2
+puts both halves on the CPU), the independent check below loads it the default way:
   1. reference mode writes 3 logit files, PPL finite, self-check KL ~ 0;
   2. compare mode: PPL / ratio / KL statistics consistent with its own per-token parquet;
   3. independent recomputation in this process (both models, window 1, float64 numpy) of NLL,
@@ -51,7 +53,9 @@ def main() -> int:
     rep: dict = {}
     for name, model, mode in (("bf16", a.orig, "reference"), ("awq", a.awq, "compare")):
         cmd = [sys.executable, "-m", "quantlab.jobs.hf_ppl", "--model", model, "--name", name, "--out", str(out),
-               "--ref-dir", str(ref), "--mode", mode, "--windows", "3", "--device-map", "cpu"]
+               "--ref-dir", str(ref), "--mode", mode, "--windows", "3",
+               # AWQ: the Kaggle path (decompress on CPU, hand split + input-moving hooks), both halves on CPU
+               "--device-map", "cpu2" if name == "awq" else "cpu"]
         if mode == "reference":
             cmd += ["--self-check", "2"]
         p = subprocess.run(cmd, env=envv, capture_output=True, text=True)

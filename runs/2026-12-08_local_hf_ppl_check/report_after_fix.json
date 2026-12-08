@@ -1,0 +1,51 @@
+{
+ "bf16_exit": 0,
+ "awq_exit": 0,
+ "independent": {
+  "kl_max_abs_diff": 1.959431359109374e-06,
+  "kl_mean_here": 4.2077870645759635e-08,
+  "nll_max_abs_diff": 1.3311063717935667e-06,
+  "top1_agree_here": 0.9672691744015632,
+  "top1_agree_job": 0.9672691744015632
+ },
+ "synthetic": {
+  "kl_p_q": 1.3452590713420323,
+  "kl_q_p": 1.2330943601125604,
+  "job": 1.3452589511871338,
+  "max_abs_diff": 1.2312601529451683e-06
+ },
+ "checks": {
+  "1_reference": true,
+  "2_compare": true,
+  "3_independent": true,
+  "4_direction": true
+ },
+ "summary_awq": {
+  "ppl": 100502.28603793163,
+  "ppl_ref": 100500.75250644863,
+  "ppl_ratio": 1.0000152589054783,
+  "kld": {
+   "mean": 4.3399605687000076e-08,
+   "median": 4.6413305199166643e-08,
+   "p90": 7.9199776337191e-07,
+   "p99": 1.3616893738799289e-06,
+   "p99.9": 1.7505814821561204e-06,
+   "max": 1.9913470623578178e-06
+  },
+  "top1_agreement": 0.9703631330402215,
+  "layer_types": [
+   "GraniteAttention",
+   "GraniteDecoderLayer",
+   "GraniteMLP",
+   "GraniteRMSNorm",
+   "Linear",
+   "SiLUActivation"
+  ],
+  "versions": {
+   "torch": "2.14.1+cpu",
+   "transformers": "5.21.0",
+   "compressed_tensors": "0.20.1"
+  }
+ },
+ "ok": true
+}

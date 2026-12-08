@@ -1,0 +1,10 @@
+Filesystem              Size  Used Avail Use% Mounted on
+overlay                 8.0T  5.6T  2.5T  70% /
+tmpfs                    64M     0   64M   0% /dev
+shm                      14G     0   14G   0% /dev/shm
+/dev/sda1               122G  5.1G  117G   5% /opt/bin
+/dev/loop2               20G  224K   20G   1% /kaggle/lib
+kaggle-script-versions  1.0P     0  1.0P   0% /kaggle/input/notebooks/jint3x/qc-05a-quantize-awq
+kaggle-script-versions  1.0P     0  1.0P   0% /kaggle/input/notebooks/jint3x/qc-03-prep-cpu
+/dev/mapper/snap        8.0T  5.6T  2.5T  70% /etc/hosts
+tmpfs                   4.0K     0  4.0K   0% /proc/acpi

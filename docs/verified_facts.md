@@ -427,3 +427,17 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - `score_fallbacks`: exactly **8** (all target id 2188, the incomplete-UTF-8 token of §17), all finite —
   matches the request scan (8 positions in 7 pairs). The fix works on the 8B.
 - Q4_K_M part A is now complete: MMLU 68.25 %, HellaSwag acc_norm 73.9 %, GSM8K 75.6 / 77.6 %.
+
+## 19. Step 6c run 2 (runs/2026-12-08_06_eval_hfppl_2, kernel qc-06-eval-hfppl v2): BF16 reference ok, AWQ failed
+- **BF16 as FP16, HF transformers 5.21 (quant venv), all 141 windows x 2048, all tokens after the first
+  scored (288,627): PPL 20.754** (± 0.68 from the spread of per-window means); top-1 accuracy 47.3 %;
+  no non-finite logits; load 63 s, forward 536 s, logit writes 87 s (57.9 GB); VRAM peak 10.5 / 9.8 GiB;
+  self-check of 2 windows: KL exactly 0, top-1 agreement 100 % (the forward pass is deterministic).
+  (llama.cpp F16 PPL 22.15 is not comparable: it scores only the second half of each window.)
+- AWQ failed at its first forward (35 s): `AttributeError: 'GraniteForCausalLM' object has no attribute
+  '_hf_hook'` — compressed-tensors 0.20 decompresses the packed model in a pre-forward hook and its own
+  offload/dispatch code clashes with accelerate's dispatch hooks of the device map. The CPU test had used
+  a single device (no dispatch hooks), so it did not see this.
+- Fix (run 3): AWQ loaded on the CPU, decompressed there explicitly (`hf_quantizer.compressor.decompress_model`,
+  dense FP16 = the W4A16 weights), then split over the GPUs by hand (`hf_ppl.place_split`: same 20/20
+  split, pre-hooks move layer inputs; no accelerate). CPU test of this path: identical numbers.

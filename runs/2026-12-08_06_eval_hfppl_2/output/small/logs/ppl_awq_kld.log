@@ -1,0 +1,60 @@
+$ /tmp/venv-quant/bin/python -m quantlab.jobs.hf_ppl --model /tmp/granite-4.2-8b-AWQ-W4A16 --name awq --out /kaggle/working/small/hf_ppl --ref-dir /tmp/ref_logits_bf16 --mode compare
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Applying quantization config:   0%|          | 0/280 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 280/280 [00:00<00:00, 5269.42it/s]
+Compressing model:   0%|          | 0/280 [00:00<?, ?it/s]Compressing model: 100%|██████████| 280/280 [00:00<00:00, 9159.94it/s]
+Loading weights:   0%|          | 0/1203 [00:00<?, ?it/s]Loading weights:   0%|          | 1/1203 [00:06<2:03:33,  6.17s/it]Loading weights:   0%|          | 2/1203 [00:06<52:32,  2.62s/it]  Loading weights:   1%|          | 8/1203 [00:06<08:57,  2.22it/s]Loading weights:   1%|          | 12/1203 [00:06<05:13,  3.80it/s]Loading weights:   2%|▏         | 23/1203 [00:07<02:28,  7.93it/s]Loading weights:   3%|▎         | 33/1203 [00:07<01:31, 12.75it/s]Loading weights:   3%|▎         | 39/1203 [00:07<01:11, 16.30it/s]Loading weights:   4%|▎         | 44/1203 [00:07<00:59, 19.56it/s]Loading weights:   5%|▌         | 64/1203 [00:07<00:30, 37.10it/s]Loading weights:   6%|▌         | 71/1203 [00:07<00:27, 40.84it/s]Loading weights:   6%|▋         | 78/1203 [00:07<00:25, 44.51it/s]Loading weights:   8%|▊         | 94/1203 [00:08<00:19, 56.15it/s]Loading weights:   8%|▊         | 101/1203 [00:09<00:55, 20.02it/s]Loading weights:   9%|▉         | 110/1203 [00:09<00:42, 25.52it/s]Loading weights:  10%|█         | 124/1203 [00:09<00:30, 35.22it/s]Loading weights:  11%|█         | 131/1203 [00:09<00:27, 39.00it/s]Loading weights:  11%|█▏        | 138/1203 [00:09<00:26, 40.80it/s]Loading weights:  13%|█▎        | 152/1203 [00:09<00:19, 52.70it/s]Loading weights:  13%|█▎        | 160/1203 [00:10<00:18, 56.44it/s]Loading weights:  14%|█▍        | 168/1203 [00:10<00:17, 59.19it/s]Loading weights:  15%|█▌        | 184/1203 [00:10<00:15, 67.88it/s]Loading weights:  16%|█▌        | 192/1203 [00:10<00:17, 57.37it/s]Loading weights:  18%|█▊        | 214/1203 [00:10<00:13, 74.63it/s]Loading weights:  18%|█▊        | 222/1203 [00:10<00:15, 62.12it/s]Loading weights:  20%|██        | 243/1203 [00:11<00:10, 88.83it/s]Loading weights:  21%|██        | 254/1203 [00:11<00:14, 64.96it/s]Loading weights:  23%|██▎       | 274/1203 [00:11<00:12, 75.70it/s]Loading weights:  24%|██▎       | 284/1203 [00:11<00:13, 66.13it/s]Loading weights:  24%|██▍       | 292/1203 [00:12<00:18, 50.12it/s]Loading weights:  26%|██▌       | 308/1203 [00:12<00:15, 59.63it/s]Loading weights:  26%|██▋       | 316/1203 [00:12<00:14, 61.18it/s]Loading weights:  28%|██▊       | 333/1203 [00:12<00:12, 69.83it/s]Loading weights:  28%|██▊       | 341/1203 [00:12<00:12, 70.05it/s]Loading weights:  29%|██▉       | 349/1203 [00:14<01:01, 13.94it/s]Loading weights:  30%|███       | 364/1203 [00:15<00:40, 20.57it/s]Loading weights:  31%|███       | 371/1203 [00:15<00:35, 23.69it/s]Loading weights:  31%|███▏      | 378/1203 [00:15<00:30, 27.48it/s]Loading weights:  33%|███▎      | 393/1203 [00:15<00:21, 37.61it/s]Loading weights:  33%|███▎      | 400/1203 [00:15<00:19, 41.19it/s]Loading weights:  34%|███▍      | 407/1203 [00:15<00:17, 44.38it/s]Loading weights:  35%|███▌      | 423/1203 [00:15<00:13, 56.56it/s]Loading weights:  36%|███▌      | 431/1203 [00:15<00:13, 58.66it/s]Loading weights:  36%|███▋      | 439/1203 [00:16<00:12, 60.83it/s]Loading weights:  38%|███▊      | 454/1203 [00:16<00:11, 67.86it/s]Loading weights:  38%|███▊      | 462/1203 [00:16<00:13, 56.95it/s]Loading weights:  40%|████      | 484/1203 [00:16<00:09, 74.96it/s]Loading weights:  41%|████      | 492/1203 [00:16<00:11, 61.97it/s]Loading weights:  43%|████▎     | 514/1203 [00:17<00:08, 77.06it/s]Loading weights:  43%|████▎     | 522/1203 [00:17<00:10, 64.39it/s]Loading weights:  45%|████▌     | 543/1203 [00:17<00:08, 77.29it/s]Loading weights:  46%|████▌     | 551/1203 [00:17<00:10, 64.06it/s]Loading weights:  48%|████▊     | 574/1203 [00:17<00:07, 79.53it/s]Loading weights:  48%|████▊     | 583/1203 [00:18<00:09, 67.69it/s]Loading weights:  50%|█████     | 603/1203 [00:18<00:07, 78.75it/s]Loading weights:  51%|█████     | 612/1203 [00:18<00:08, 66.80it/s]Loading weights:  53%|█████▎    | 633/1203 [00:18<00:07, 78.03it/s]Loading weights:  53%|█████▎    | 641/1203 [00:18<00:07, 76.47it/s]Loading weights:  54%|█████▍    | 649/1203 [00:18<00:07, 75.78it/s]Loading weights:  55%|█████▌    | 663/1203 [00:19<00:07, 75.82it/s]Loading weights:  56%|█████▌    | 671/1203 [00:19<00:07, 74.96it/s]Loading weights:  56%|█████▋    | 679/1203 [00:19<00:07, 72.83it/s]Loading weights:  58%|█████▊    | 693/1203 [00:19<00:06, 74.66it/s]Loading weights:  58%|█████▊    | 701/1203 [00:19<00:06, 73.45it/s]Loading weights:  59%|█████▉    | 709/1203 [00:19<00:06, 72.00it/s]Loading weights:  60%|██████    | 724/1203 [00:19<00:06, 76.56it/s]Loading weights:  61%|██████    | 732/1203 [00:20<00:07, 60.90it/s]Loading weights:  63%|██████▎   | 753/1203 [00:20<00:05, 76.48it/s]Loading weights:  63%|██████▎   | 761/1203 [00:20<00:05, 74.80it/s]Loading weights:  64%|██████▍   | 769/1203 [00:20<00:05, 73.78it/s]Loading weights:  65%|██████▌   | 783/1203 [00:20<00:05, 74.79it/s]Loading weights:  66%|██████▌   | 791/1203 [00:20<00:06, 60.40it/s]Loading weights:  68%|██████▊   | 813/1203 [00:21<00:05, 77.48it/s]Loading weights:  68%|██████▊   | 821/1203 [00:21<00:05, 76.19it/s]Loading weights:  69%|██████▉   | 829/1203 [00:21<00:04, 75.38it/s]Loading weights:  70%|██████▉   | 842/1203 [00:21<00:04, 73.45it/s]Loading weights:  71%|███████   | 850/1203 [00:21<00:04, 72.96it/s]Loading weights:  71%|███████▏  | 858/1203 [00:21<00:04, 72.17it/s]Loading weights:  73%|███████▎  | 874/1203 [00:22<00:04, 74.55it/s]Loading weights:  73%|███████▎  | 882/1203 [00:22<00:05, 60.16it/s]Loading weights:  75%|███████▌  | 904/1203 [00:22<00:03, 76.83it/s]Loading weights:  76%|███████▌  | 912/1203 [00:22<00:04, 64.07it/s]Loading weights:  78%|███████▊  | 933/1203 [00:22<00:03, 77.46it/s]Loading weights:  78%|███████▊  | 941/1203 [00:22<00:03, 75.92it/s]Loading weights:  79%|███████▉  | 949/1203 [00:23<00:03, 73.93it/s]Loading weights:  80%|████████  | 963/1203 [00:23<00:03, 75.15it/s]Loading weights:  81%|████████  | 971/1203 [00:23<00:03, 73.62it/s]Loading weights:  81%|████████▏ | 979/1203 [00:23<00:03, 72.28it/s]Loading weights:  83%|████████▎ | 994/1203 [00:23<00:02, 76.74it/s]Loading weights:  83%|████████▎ | 1002/1203 [00:23<00:03, 61.55it/s]Loading weights:  85%|████████▌ | 1024/1203 [00:24<00:02, 66.30it/s]Loading weights:  86%|████████▌ | 1031/1203 [00:24<00:02, 65.58it/s]Loading weights:  88%|████████▊ | 1053/1203 [00:24<00:02, 68.24it/s]Loading weights:  88%|████████▊ | 1062/1203 [00:24<00:01, 71.66it/s]Loading weights:  90%|█████████ | 1084/1203 [00:24<00:01, 83.13it/s]Loading weights:  91%|█████████ | 1093/1203 [00:25<00:01, 70.45it/s]Loading weights:  93%|█████████▎| 1113/1203 [00:25<00:01, 79.93it/s]Loading weights:  93%|█████████▎| 1122/1203 [00:25<00:01, 67.69it/s]Loading weights:  95%|█████████▍| 1142/1203 [00:25<00:00, 77.04it/s]Loading weights:  96%|█████████▌| 1150/1203 [00:25<00:00, 76.30it/s]Loading weights:  96%|█████████▋| 1158/1203 [00:25<00:00, 75.36it/s]Loading weights:  98%|█████████▊| 1173/1203 [00:26<00:00, 77.89it/s]Loading weights:  98%|█████████▊| 1181/1203 [00:26<00:00, 75.68it/s]Loading weights:  99%|█████████▉| 1189/1203 [00:26<00:00, 74.04it/s]Loading weights: 100%|██████████| 1203/1203 [00:26<00:00, 45.50it/s]
+QL_STAGE loaded 27.7
+Dispatching model:   0%|          | 0/527 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 527/527 [00:00<00:00, 15018.33it/s]
+Decompressing model:   0%|          | 0/280 [00:00<?, ?it/s]Decompressing model:   0%|          | 1/280 [00:00<00:35,  7.76it/s]Decompressing model:  10%|▉         | 27/280 [00:00<00:01, 139.41it/s]Decompressing model:  18%|█▊        | 50/280 [00:00<00:01, 175.62it/s]Decompressing model:  28%|██▊       | 78/280 [00:00<00:00, 214.51it/s]Decompressing model:  39%|███▉      | 110/280 [00:00<00:00, 251.09it/s]Decompressing model:  50%|████▉     | 139/280 [00:00<00:00, 263.46it/s]Decompressing model:  59%|█████▉    | 166/280 [00:00<00:00, 251.18it/s]Decompressing model:  69%|██████▊   | 192/280 [00:00<00:00, 242.74it/s]Decompressing model:  78%|███████▊  | 218/280 [00:00<00:00, 245.62it/s]Decompressing model:  90%|████████▉ | 251/280 [00:01<00:00, 266.37it/s]Decompressing model: 100%|██████████| 280/280 [00:01<00:00, 238.23it/s]
+QL_FATAL hf ppl failed
+Traceback (most recent call last):
+  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 155, in main
+    logits = forward_logits(model, w)
+  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 77, in forward_logits
+    return model(ids, use_cache=False).logits[0, :-1]
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+    return inner()
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1832, in inner
+    result = forward_call(*args, **kwargs)
+  File "/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py", line 180, in new_forward
+    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1967, in __getattr__
+    raise AttributeError(
+        f"'{type(self).__name__}' object has no attribute '{name}'"
+    )
+AttributeError: 'GraniteForCausalLM' object has no attribute '_hf_hook'
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 237, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 155, in main
+    logits = forward_logits(model, w)
+  File "/tmp/repo/src/quantlab/jobs/hf_ppl.py", line 77, in forward_logits
+    return model(ids, use_cache=False).logits[0, :-1]
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+    return inner()
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1832, in inner
+    result = forward_call(*args, **kwargs)
+  File "/tmp/venv-quant/lib/python3.13/site-packages/accelerate/hooks.py", line 180, in new_forward
+    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^
+  File "/tmp/venv-quant/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1967, in __getattr__
+    raise AttributeError(
+        f"'{type(self).__name__}' object has no attribute '{name}'"
+    )
+AttributeError: 'GraniteForCausalLM' object has no attribute '_hf_hook'
+
+[killed after 35s: fatal log pattern 'QL_FATAL']
