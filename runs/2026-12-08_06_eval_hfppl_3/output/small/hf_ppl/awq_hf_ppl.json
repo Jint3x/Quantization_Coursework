@@ -1,0 +1,13 @@
+{
+  "model": "/tmp/granite-4.2-8b-AWQ-W4A16",
+  "name": "awq",
+  "mode": "compare",
+  "window": 2048,
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.21.0",
+    "compressed_tensors": "0.20.1"
+  },
+  "n_windows": 141,
+  "error": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 197, in main\n    model = load(a.model, a.device_map)\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 111, in load\n    place_split(model, torch.device(\"cuda:0\"), torch.device(\"cuda:1\"))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 86, in place_split\n    raise RuntimeError(f\"parameters left on other devices: {left[:5]}\")\nRuntimeError: parameters left on other devices: ['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.weight_scale', 'model.layers.0.self_attn.q_proj.weight_zero_point', 'model.layers.0.self_attn.q_proj.weight_shape', 'model.layers.0.self_attn.q_proj.weight']\n"
+}

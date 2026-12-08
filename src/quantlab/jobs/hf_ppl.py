@@ -107,6 +107,12 @@ def load(model_dir: str, kind: str):
         packed = [n for n, _ in model.named_parameters() if n.endswith("weight_packed")]
         if packed:
             raise RuntimeError(f"still packed after decompression: {packed[:3]}")
+        # transformers 5.21 + compressed-tensors 0.20 load every module into compressed-tensors' own
+        # offload cache: `.to(device)` then only writes into the CPU copy (Step 6c run 3:
+        # "parameters left on other devices"). remove_dispatch turns them back into plain parameters.
+        from compressed_tensors.offload import remove_dispatch  # noqa: PLC0415
+
+        remove_dispatch(model)
     if kind == "two_gpus":
         place_split(model, torch.device("cuda:0"), torch.device("cuda:1"))
     elif kind == "cpu2":

@@ -1,0 +1,156 @@
+{
+  "step": "06_eval_hfppl",
+  "started_utc": "2026-12-08T13:20:48+00:00",
+  "fail_fast": false,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-08T13:20:48+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "5be32a01a9a9a0f436bdc48602c3893ee7f395f6",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-08T13:21:07+00:00",
+      "seconds": 19.4
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-08T13:21:07+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-08T13:21:09+00:00",
+      "seconds": 1.7
+    },
+    "locate_awq": {
+      "start_utc": "2026-12-08T13:21:09+00:00",
+      "state": "ok",
+      "result": {
+        "mounted": "/kaggle/input/notebooks/jint3x/qc-05a-quantize-awq/cache/granite-4.2-8b-AWQ-W4A16",
+        "local": "/tmp/granite-4.2-8b-AWQ-W4A16",
+        "copy_s": 23.3,
+        "files_checked": 8,
+        "extra_files": []
+      },
+      "end_utc": "2026-12-08T13:21:51+00:00",
+      "seconds": 42.0
+    },
+    "install_uv": {
+      "start_utc": "2026-12-08T13:21:51+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 5.0
+      },
+      "end_utc": "2026-12-08T13:21:56+00:00",
+      "seconds": 5.1
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-08T13:21:56+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 70.0,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78,
+        "pkgs": [
+          "llmcompressor==0.15.0",
+          "pyyaml"
+        ],
+        "torch_backend": "cu129",
+        "min_driver": 525
+      },
+      "end_utc": "2026-12-08T13:23:23+00:00",
+      "seconds": 87.4
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-08T13:23:23+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2684.8,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 140.2,
+        "mb_per_s": 119.6,
+        "tmp_free_gb_after": 2667.2
+      },
+      "end_utc": "2026-12-08T13:25:44+00:00",
+      "seconds": 140.3
+    },
+    "ppl_bf16_reference": {
+      "start_utc": "2026-12-08T13:25:44+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 685.1,
+        "load_s": 64.9,
+        "ppl": 20.75423595222239,
+        "ppl_se_windows": 0.6782602059166619,
+        "scored_tokens": 288627,
+        "nonfinite_logits": 0,
+        "forward_s": 485.7,
+        "io_s": 88.3,
+        "vram_peak_mib": {
+          "gpu0": 10548,
+          "gpu1": 9762
+        },
+        "self_check": [
+          {
+            "window": 0,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          },
+          {
+            "window": 1,
+            "kld_max": 0.0,
+            "top1_agreement": 1.0
+          }
+        ],
+        "ref_bytes": 57928611456,
+        "layer_types": [
+          "GraniteAttention",
+          "GraniteDecoderLayer",
+          "GraniteMLP",
+          "GraniteRMSNorm",
+          "Linear",
+          "SiLUActivation"
+        ]
+      },
+      "end_utc": "2026-12-08T13:37:09+00:00",
+      "seconds": 685.3
+    },
+    "ppl_awq_kld": {
+      "start_utc": "2026-12-08T13:37:09+00:00",
+      "state": "failed",
+      "error": "RuntimeError('ppl_awq_kld stopped early after 95.0s: fatal log pattern \\'QL_FATAL\\'\\n6%|█████████▋| 270/280 [00:52<00:01,  7.61it/s]\\rDecompressing model:  97%|█████████▋| 272/280 [00:53<00:01,  4.91it/s]\\rDecompressing model:  98%|█████████▊| 273/280 [00:54<00:01,  4.32it/s]\\rDecompressing model:  98%|█████████▊| 274/280 [00:54<00:01,  4.83it/s]\\rDecompressing model:  99%|█████████▉| 277/280 [00:54<00:00,  7.64it/s]\\rDecompressing model: 100%|█████████▉| 279/280 [00:54<00:00,  5.02it/s]\\rDecompressing model: 100%|██████████| 280/280 [00:55<00:00,  4.38it/s]\\rDecompressing model: 100%|██████████| 280/280 [00:55<00:00,  5.06it/s]\\nQL_FATAL hf ppl failed\\nTraceback (most recent call last):\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 197, in main\\n    model = load(a.model, a.device_map)\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 111, in load\\n    place_split(model, torch.device(\"cuda:0\"), torch.device(\"cuda:1\"))\\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 86, in place_split\\n    raise RuntimeError(f\"parameters left on other devices: {left[:5]}\")\\nRuntimeError: parameters left on other devices: [\\'model.embed_tokens.weight\\', \\'model.layers.0.self_attn.q_proj.weight_scale\\', \\'model.layers.0.self_attn.q_proj.weight_zero_point\\', \\'model.layers.0.self_attn.q_proj.weight_shape\\', \\'model.layers.0.self_attn.q_proj.weight\\']\\n\\nTraceback (most recent call last):\\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 295, in <module>\\n    main()\\n    ~~~~^^\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 197, in main\\n    model = load(a.model, a.device_map)\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 111, in load\\n    place_split(model, torch.device(\"cuda:0\"), torch.device(\"cuda:1\"))\\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 86, in place_split\\n    raise RuntimeError(f\"parameters left on other devices: {left[:5]}\")\\nRuntimeError: parameters left on other devices: [\\'model.embed_tokens.weight\\', \\'model.layers.0.self_attn.q_proj.weight_scale\\', \\'model.layers.0.self_attn.q_proj.weight_zero_point\\', \\'model.layers.0.self_attn.q_proj.weight_shape\\', \\'model.layers.0.self_attn.q_proj.weight\\']\\n\\n[killed after 95s: fatal log pattern \\'QL_FATAL\\']\\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 85, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/eval_hfppl.py\", line 57, in run_ppl\n    r = kt.run_logged(ctx, f\"ppl_{name}_{'reference' if name == 'bf16' else 'kld'}\", ppl_cmd(ctx, name),\n                      timeout=TIMEOUT, milestones=[(\"QL_STAGE loaded\", 900)])\n  File \"/tmp/repo/src/quantlab/kaggle_tasks.py\", line 127, in run_logged\n    raise RuntimeError(f\"{name} stopped early after {took}s: {reason}\\n\" + _tail(logf, 2500))\nRuntimeError: ppl_awq_kld stopped early after 95.0s: fatal log pattern 'QL_FATAL'\n6%|█████████▋| 270/280 [00:52<00:01,  7.61it/s]\rDecompressing model:  97%|█████████▋| 272/280 [00:53<00:01,  4.91it/s]\rDecompressing model:  98%|█████████▊| 273/280 [00:54<00:01,  4.32it/s]\rDecompressing model:  98%|█████████▊| 274/280 [00:54<00:01,  4.83it/s]\rDecompressing model:  99%|█████████▉| 277/280 [00:54<00:00,  7.64it/s]\rDecompressing model: 100%|█████████▉| 279/280 [00:54<00:00,  5.02it/s]\rDecompressing model: 100%|██████████| 280/280 [00:55<00:00,  4.38it/s]\rDecompressing model: 100%|██████████| 280/280 [00:55<00:00,  5.06it/s]\nQL_FATAL hf ppl failed\nTraceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 197, in main\n    model = load(a.model, a.device_map)\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 111, in load\n    place_split(model, torch.device(\"cuda:0\"), torch.device(\"cuda:1\"))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 86, in place_split\n    raise RuntimeError(f\"parameters left on other devices: {left[:5]}\")\nRuntimeError: parameters left on other devices: ['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.weight_scale', 'model.layers.0.self_attn.q_proj.weight_zero_point', 'model.layers.0.self_attn.q_proj.weight_shape', 'model.layers.0.self_attn.q_proj.weight']\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 295, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 197, in main\n    model = load(a.model, a.device_map)\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 111, in load\n    place_split(model, torch.device(\"cuda:0\"), torch.device(\"cuda:1\"))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/repo/src/quantlab/jobs/hf_ppl.py\", line 86, in place_split\n    raise RuntimeError(f\"parameters left on other devices: {left[:5]}\")\nRuntimeError: parameters left on other devices: ['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.weight_scale', 'model.layers.0.self_attn.q_proj.weight_zero_point', 'model.layers.0.self_attn.q_proj.weight_shape', 'model.layers.0.self_attn.q_proj.weight']\n\n[killed after 95s: fatal log pattern 'QL_FATAL']\n\n",
+      "end_utc": "2026-12-08T13:38:45+00:00",
+      "seconds": 96.3
+    }
+  },
+  "elapsed_s": 1078,
+  "finished_utc": "2026-12-08T13:38:45+00:00",
+  "overall": "partial"
+}

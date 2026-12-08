@@ -13,6 +13,7 @@ puts both halves on the CPU), the independent check below loads it the default w
      Tolerance 1e-5 for the KL: the job sums 100,352 terms in float32, so its rounding error is
      ~1e-6 absolute (visible here only because the tiny random model's KL is ~4e-8; the 8B's
      per-token KL is 1e-3..1, measured 2026-12-08: max diff 2.0e-6, smallest value -2.0e-6);
+  5. the AWQ as loaded by the job can be moved to other devices ('meta' stands in for the GPUs);
   4. `token_stats` on synthetic, strongly peaked logits gives KL in the right direction
      (KL(P||Q), not KL(Q||P); the tiny random model's KL is too small to tell them apart).
 Usage: python tests/test_hf_ppl_cpu.py --orig <tiny dir> --awq <tiny AWQ dir> --out DIR
@@ -113,6 +114,18 @@ def main() -> int:
     rep["synthetic"] = {"kl_p_q": float(pq_.mean()), "kl_q_p": float(qp_.mean()), "job": float(st["kld"].mean()),
                         "max_abs_diff": float(np.abs(st["kld"] - pq_).max())}
     checks["4_direction"] = rep["synthetic"]["max_abs_diff"] < 1e-4 and abs(pq_.mean() - qp_.mean()) > 0.01
+    # 5. the AWQ as loaded by the job really moves to other devices (Step 6c run 3 failed here: CPU->CPU
+    #    cannot show it, so the 'meta' device stands in for the GPUs)
+    from quantlab.jobs.hf_ppl import load, place_split  # noqa: PLC0415
+
+    try:
+        mm = load(a.awq, "cpu")
+        place_split(mm, torch.device("meta"), torch.device("meta"))
+        rep["moves"] = sorted({str(p.device) for p in mm.parameters()})
+        checks["5_moves"] = rep["moves"] == ["meta"]
+    except Exception as e:  # noqa: BLE001
+        rep["moves"] = repr(e)[:300]
+        checks["5_moves"] = False
     rep["checks"] = {k: bool(v) for k, v in checks.items()}
     rep["summary_awq"] = {k: q.get(k) for k in ("ppl", "ppl_ref", "ppl_ratio", "kld", "top1_agreement", "layer_types",
                                                 "versions")}

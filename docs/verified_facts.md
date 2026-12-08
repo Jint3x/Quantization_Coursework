@@ -441,3 +441,13 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - Fix (run 3): AWQ loaded on the CPU, decompressed there explicitly (`hf_quantizer.compressor.decompress_model`,
   dense FP16 = the W4A16 weights), then split over the GPUs by hand (`hf_ppl.place_split`: same 20/20
   split, pre-hooks move layer inputs; no accelerate). CPU test of this path: identical numbers.
+
+## 20. Step 6c run 3 (runs/2026-12-08_06_eval_hfppl_3): BF16 reference again ok, AWQ failed at placement
+- BF16 reference identical to run 2 (PPL 20.754, self-check KL 0): the HF FP16 pipeline is reproducible across sessions.
+- AWQ: decompression on the CPU worked (280 modules, ~55 s); `place_split` then stopped with our own check
+  "parameters left on other devices". Cause: transformers 5.21 + compressed-tensors 0.20 load every module into
+  compressed-tensors' offload cache (`_parameters` is an OffloadCache), so `module.to("cuda")` only writes back
+  into the CPU copy. The CPU test could not show it (CPU -> CPU).
+- Fix (run 4): `compressed_tensors.offload.remove_dispatch(model)` after decompression (plain parameters again).
+  CPU checks: the loaded AWQ moves to the `meta` device (stands in for a GPU; failed before the fix), a
+  compressed-tensors Linear and a whole decoder layer run on `meta` (nothing pulled back to the CPU), test numbers unchanged.
