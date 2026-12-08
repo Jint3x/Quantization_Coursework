@@ -1,0 +1,18 @@
+{
+  "id": "jint3x/qc-06-eval-vllmawq",
+  "title": "qc-06-eval-vllmawq",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "jint3x/qc-03-prep-cpu",
+    "jint3x/qc-05a-quantize-awq"
+  ],
+  "model_sources": []
+}
