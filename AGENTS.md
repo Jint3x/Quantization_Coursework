@@ -185,7 +185,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
 | 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **5b DONE** (runs/2026-12-08_05b_quantize_gguf_1, verified_facts §14); 5a running (run 4); approved 2026-12-08; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
-| 6 | Evaluations: bf16, awq, q4km | pending |
+| 6 | Evaluations: bf16, awq, q4km | q4km part A approved 2026-12-08 (`kaggle/06_eval_q4km`, `quantlab.steps.eval_q4km`); bf16/awq pending |
 | 7 | HF upload, collect results, tidy tables | pending |
 | 8 | Analysis/diagrams (later, with the owner) | pending |
 
@@ -289,6 +289,12 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
    `GGUFChatLM(group_slots=True)` gives each worker its own slot and whole questions. Simulated T4
    time for HellaSwag 1000 + MMLU 1140: ~100 min (lm-eval, 2 slots) vs ~14 min (group_slots, 8 slots,
    `-c 32768`, KV 5 GiB; batch speed-up assumed) — `tools/gguf_sched_sim.py`, `tests/test_gguf_slots_cpu.py`.
+   **Q4_K_M = part A only (owner, 2026-12-08):** llama.cpp only, no HF/dequantized GGUF (transformers 5.22
+   has no Granite GGUF loader). `quantlab.steps.eval_q4km`: Q4_K_M from qc-05b (sha256 pinned in
+   `config/versions.yaml` → artifacts), 3 benchmark tasks (`quantlab.jobs.gguf_bench`, `quantlab.bench`
+   = shared benchmark definitions, also for vLLM later), then F16 GGUF → llama-perplexity base (all
+   141 windows, ~29 GB base file) → Q4_K_M KLD. fail_fast=False: benchmarks and PPL are independent.
+   Dry run: `tools/dryrun_eval.py`. Estimate ≈ 45–60 min GPU (worst ~1.5 h).
 3. Step 7: HF upload from the agent container; tidy tables. Step 8: analysis with the owner.
 
 ### Working-style notes (implicit until 2026-12-08)

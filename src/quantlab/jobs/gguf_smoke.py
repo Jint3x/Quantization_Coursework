@@ -43,9 +43,11 @@ def gpu_mem() -> dict:
             for l in q if l.strip()}
 
 
-def start_server(binary: str, model: str, gpus: str, split_layer: bool, log: Path) -> tuple[subprocess.Popen, float]:
-    cmd = [binary, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "-c", "8192", "--parallel", "2",
-           "-ngl", "99", "--seed", "1234"]
+def start_server(binary: str, model: str, gpus: str, split_layer: bool, log: Path, parallel: int = 2,
+                 ctx_per_slot: int = 4096) -> tuple[subprocess.Popen, float]:
+    # -c is the total context of all slots: ctx_per_slot tokens each (4096 = vLLM max_model_len)
+    cmd = [binary, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "-c", str(ctx_per_slot * parallel),
+           "--parallel", str(parallel), "-ngl", "99", "--seed", "1234"]
     if split_layer:
         cmd += ["-sm", "layer"]
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpus)

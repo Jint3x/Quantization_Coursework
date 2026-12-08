@@ -18,9 +18,14 @@ cached prompt). Measured in Step 5b on the T4: 2 slots overlapped only ~1.08x. H
 owns one slot and takes whole questions (all pairs that share the context) from a shared queue.
 Every pair is still scored by lm-eval's own `_loglikelihood_one`; only who runs it, and when,
 changes. `group_slots=False` restores lm-eval's scheduling.
+
+Generation metadata: lm-eval keeps only the text of a completion. For the GSM8K truncation rate
+(responses that hit max_gen_toks) `gen_meta` records, per prompt (SHA-1 of the prompt text), the
+server's finish_reason ("length" = cut off) and the number of generated tokens.
 """
 from __future__ import annotations
 
+import hashlib
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -34,6 +39,8 @@ class GGUFChatLM(GGUFLM):
     def __init__(self, base_url=None, tokenizer=None, enable_thinking=False, group_slots=True, **kwargs):
         super().__init__(base_url=base_url, **kwargs)
         self.group_slots = group_slots in (True, "True", "true", 1, "1")
+        self.gen_meta: dict[str, dict] = {}
+        self._meta_lock = threading.Lock()
         assert tokenizer, "pass tokenizer=<HF model dir or repo> for the chat template"
         from transformers import AutoTokenizer  # noqa: PLC0415
 
@@ -90,3 +97,19 @@ class GGUFChatLM(GGUFLM):
                 f.result()
         bar.close()
         return out
+
+    def gguf_completion(self, context, continuation=None, stop=None, max_tokens=None, id_slot=None, **kwargs):
+        # used by lm-eval only for generation (scoring posts its own requests in _score_position)
+        resp = super().gguf_completion(context, continuation, stop, max_tokens, id_slot, **kwargs)
+        if resp and resp.get("choices"):
+            usage = resp.get("usage") or {}
+            with self._meta_lock:
+                self.gen_meta[prompt_key(context)] = {
+                    "finish_reason": resp["choices"][0].get("finish_reason"),
+                    "completion_tokens": usage.get("completion_tokens"),
+                    "prompt_tokens": usage.get("prompt_tokens"), "max_tokens": max_tokens}
+        return resp
+
+
+def prompt_key(prompt) -> str:
+    return hashlib.sha1(str(prompt).encode("utf-8")).hexdigest()

@@ -76,3 +76,11 @@ llama_cpp:
 
 agent_side:              # full list: tools/requirements-agent.txt
   kaggle_cli: "2.2.5"   # used via tools/kaggle_cli.py from the agent container
+
+artifacts:                         # model files made in this project; checked before every use
+  q4km:
+    file: granite-4.2-8b-Q4_K_M.gguf
+    bytes: 5347917984
+    sha256: f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616
+    kaggle_kernel: jint3x/qc-05b-quantize-gguf   # output of version 1 (do not re-run that kernel)
+    run: runs/2026-12-08_05b_quantize_gguf_1
