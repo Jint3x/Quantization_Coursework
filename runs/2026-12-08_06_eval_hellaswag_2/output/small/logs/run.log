@@ -1,0 +1,61 @@
+2026-12-08T12:16:21 INFO === task environment: start
+2026-12-08T12:16:21 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T12:16:24 INFO   [exit 0, 3.2s]
+2026-12-08T12:16:24 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T12:16:24 INFO   [exit 0, 0.4s]
+2026-12-08T12:16:24 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T12:16:24 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:24 INFO $ lscpu
+2026-12-08T12:16:25 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:25 INFO $ free -m
+2026-12-08T12:16:25 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:25 INFO $ df -h
+2026-12-08T12:16:25 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:25 INFO $ cat /etc/os-release; uname -a
+2026-12-08T12:16:25 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:25 INFO $ git rev-parse HEAD
+2026-12-08T12:16:25 INFO   74683da56328e9dd71b3e2b8eb160cf50add20de
+2026-12-08T12:16:25 INFO   [exit 0, 0.0s]
+2026-12-08T12:16:32 INFO === task environment: ok (11.2s)
+2026-12-08T12:16:32 INFO === task locate_cache: start
+2026-12-08T12:16:37 INFO === task locate_cache: ok (4.9s)
+2026-12-08T12:16:37 INFO === task locate_q4km: start
+2026-12-08T12:17:27 INFO === task locate_q4km: ok (49.9s)
+2026-12-08T12:17:27 INFO === task llama_bins: start
+2026-12-08T12:17:28 INFO $ rm -rf /tmp/llama-cuda && mkdir -p /tmp/llama-cuda && tar -xzf '/kaggle/input/notebooks/jint3x/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz' -C /tmp/llama-cuda
+2026-12-08T12:17:34 INFO   [exit 0, 5.5s]
+2026-12-08T12:17:38 INFO === task llama_bins: ok (11.4s)
+2026-12-08T12:17:38 INFO === task install_uv: start
+2026-12-08T12:17:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:17:43 INFO   [exit 0, 0.0s]
+2026-12-08T12:17:43 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:17:43 INFO   [exit 0, 0.0s]
+2026-12-08T12:17:43 INFO === task install_uv: ok (5.1s)
+2026-12-08T12:17:43 INFO === task venv_eval: start
+2026-12-08T12:17:43 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T12:17:43 INFO   580.178.04
+2026-12-08T12:17:43 INFO   580.178.04
+2026-12-08T12:17:43 INFO   [exit 0, 0.0s]
+2026-12-08T12:17:48 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:17:48 INFO   [exit 0, 0.0s]
+2026-12-08T12:17:48 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:17:48 INFO   [exit 0, 0.0s]
+2026-12-08T12:19:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:19:20 INFO   [exit 0, 1.2s]
+2026-12-08T12:19:20 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:19:20 INFO   [exit 0, 0.0s]
+2026-12-08T12:19:24 INFO === task venv_eval: ok (100.7s)
+2026-12-08T12:19:24 INFO === task bench_hellaswag_0shot: start
+2026-12-08T12:19:54 INFO [bench_hellaswag_0shot] QL_STAGE loaded 26.1
+2026-12-08T12:19:59 INFO [bench_hellaswag_0shot] QL_STAGE hellaswag_0shot started (slots 8)
+2026-12-08T12:50:04 INFO [bench_hellaswag_0shot] QL_STAGE hellaswag_0shot done in 1804.5 s: {"hellaswag": {"name": "hellaswag", "alias": "hellaswag", "sample_len": 1000, "acc,none": 0.566, "acc_stderr,none": 0.01568087656637504, "acc_norm,none": 0.739, "acc_norm_stderr,none": 0.013895037677965183}}
+2026-12-08T12:50:09 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:50:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:50:10 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:50:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:50:10 INFO === task bench_hellaswag_0shot: ok (1845.6s)
+2026-12-08T12:50:10 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:50:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:50:10 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T12:50:10 INFO   [exit 0, 0.0s]
+2026-12-08T12:50:10 INFO 06_eval_hellaswag done in 2029s: ok

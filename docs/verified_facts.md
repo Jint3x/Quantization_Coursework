@@ -420,3 +420,10 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   Heavy KLD tail not investigated (owner); hypothesis: CUDA quantized matmul also quantizes
   activations to 8 bit (q8_1) and Granite has huge activation outliers (AWQ saw |x| up to 12,368).
 - Quota after the run: 21,788 s used (> the API's 21,600 s "totalTimeAllowed", session not stopped).
+
+## 18. Step 6 Q4_K_M, HellaSwag rerun (runs/2026-12-08_06_eval_hellaswag_2, kernel qc-06-eval-hellaswag v2)
+- Overall ok. HellaSwag 1000 (0-shot): **acc_norm 73.9 % ± 1.39**, acc 56.6 % ± 1.57; lm-eval 1804.5 s
+  (8 slots, group_slots), VRAM peak GPU0 10,249 MiB.
+- `score_fallbacks`: exactly **8** (all target id 2188, the incomplete-UTF-8 token of §17), all finite —
+  matches the request scan (8 positions in 7 pairs). The fix works on the 8B.
+- Q4_K_M part A is now complete: MMLU 68.25 %, HellaSwag acc_norm 73.9 %, GSM8K 75.6 / 77.6 %.

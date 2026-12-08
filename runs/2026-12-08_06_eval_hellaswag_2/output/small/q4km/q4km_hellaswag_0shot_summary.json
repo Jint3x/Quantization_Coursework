@@ -1,0 +1,116 @@
+{
+  "model": "/tmp/q4km/granite-4.2-8b-Q4_K_M.gguf",
+  "bench": "hellaswag_0shot",
+  "gpus": "0",
+  "parallel": 8,
+  "limit": null,
+  "server_start_s": 26.1,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 10235,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "props": {
+    "total_slots": 8,
+    "model_path": "/tmp/q4km/granite-4.2-8b-Q4_K_M.gguf",
+    "build_info": "b1-1579b02"
+  },
+  "seconds": 1804.5,
+  "n": 1000,
+  "results": {
+    "hellaswag": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 1000,
+      "acc,none": 0.566,
+      "acc_stderr,none": 0.01568087656637504,
+      "acc_norm,none": 0.739,
+      "acc_norm_stderr,none": 0.013895037677965183
+    }
+  },
+  "score_fallbacks": [
+    {
+      "slot": 7,
+      "target_id": 2188,
+      "prompt_tokens": 83,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -3.8986947536468506,
+      "is_greedy": false
+    },
+    {
+      "slot": 7,
+      "target_id": 2188,
+      "prompt_tokens": 86,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -0.8917727470397949,
+      "is_greedy": false
+    },
+    {
+      "slot": 2,
+      "target_id": 2188,
+      "prompt_tokens": 81,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -4.0734758377075195,
+      "is_greedy": false
+    },
+    {
+      "slot": 2,
+      "target_id": 2188,
+      "prompt_tokens": 69,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -1.4803435802459717,
+      "is_greedy": false
+    },
+    {
+      "slot": 3,
+      "target_id": 2188,
+      "prompt_tokens": 53,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -6.741619110107422,
+      "is_greedy": false
+    },
+    {
+      "slot": 7,
+      "target_id": 2188,
+      "prompt_tokens": 45,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -6.952169895172119,
+      "is_greedy": false
+    },
+    {
+      "slot": 5,
+      "target_id": 2188,
+      "prompt_tokens": 114,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -13.211325645446777,
+      "is_greedy": false
+    },
+    {
+      "slot": 3,
+      "target_id": 2188,
+      "prompt_tokens": 72,
+      "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+      "logprob": -1.6876626014709473,
+      "is_greedy": false
+    }
+  ],
+  "gpu_mem_end": {
+    "gpu0": {
+      "used_mib": 10249,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "vram_peak_mib": {
+    "0": 10249,
+    "1": 3
+  }
+}

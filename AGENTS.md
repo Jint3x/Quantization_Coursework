@@ -243,11 +243,11 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
   `src/quantlab/jobs/hf_ppl.py`, `src/quantlab/steps/eval_hfppl.py`, `kaggle/06_eval_hfppl` (qc-06-eval-hfppl),
   quant venv (accelerate needed for device_map; eval venv has none), explicit 20/20 layer split (AWQ decompresses
   to FP16 at first forward), CPU test `tests/test_hf_ppl_cpu.py`, `runs/2026-12-08_local_hf_ppl_check`.
-  **Push it after the HellaSwag rerun finishes** (`prepare 06_eval_hfppl` then push --accelerator NvidiaTeslaT4).
+  **6c run 1 pushed after HellaSwag finished** (see runs/*_06_eval_hfppl_1).
 - Step 5 DONE (5a AWQ run 4, 5b GGUF). Step 6 Q4_K_M: run 1 (`runs/2026-12-08_06_eval_q4km_1`) gave MMLU
   68.25 %, GSM8K 75.6/77.6 % (24 % truncated), llama.cpp PPL ratio 1.002, KLD mean 0.324 (verified_facts §17);
   HellaSwag crashed (incomplete-UTF-8 token, fixed + verified, `runs/2026-12-08_local_gguf_utf8_check`).
-  **HellaSwag rerun `runs/2026-12-08_06_eval_hellaswag_2` (kernel qc-06-eval-hellaswag v2) is RUNNING**
+  **HellaSwag rerun DONE: acc_norm 73.9 %, 8 fallbacks (verified_facts §18) — Q4_K_M part A complete.** (old note:)
   (~45 min); when the owner says it finished: fetch `--pattern '^(small/|qc-06-eval-hellaswag\.log)'`,
   gzip any server log > 50 MB before committing (GitHub 100 MB limit hit once), check `score_fallbacks`
   (expect 8), record acc_norm in verified_facts/JOURNAL, commit.

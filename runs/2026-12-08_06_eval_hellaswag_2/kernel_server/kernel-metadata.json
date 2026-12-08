@@ -1,0 +1,25 @@
+{
+  "id": "jint3x/qc-06-eval-hellaswag",
+  "id_no": 150495085,
+  "title": "qc-06-eval-hellaswag",
+  "code_file": "qc-06-eval-hellaswag.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "jint3x/qc-03-prep-cpu",
+    "jint3x/qc-04b-llamacpp-cuda",
+    "jint3x/qc-05b-quantize-gguf"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}
