@@ -121,8 +121,15 @@ def instrument(out: Path, n_subgraphs: int, warmup: int, max_hours: float, stats
                "nonfinite_ref_so_far": stats["patch"].get("nonfinite_reference_values")}
         with open(layers_f, "a") as f:
             f.write(json.dumps(rec) + "\n")
-        print(f"QL_STAGE awq_subgraph {i}/{n_subgraphs} {rec['subgraph_s']}s rss={rec['rss_gib']}GiB "
-              f"avail={rec['mem_available_gib']}GiB", flush=True)
+        el = now - stats["calibration_start"]
+        done = i - 1                         # subgraph 1 = embeddings, then one per decoder layer
+        eta = (now - ends[1]) / (i - 2) * (n_subgraphs - i) if i > 2 else None
+        g = rec["vram"]
+        print(f"QL_STAGE awq_subgraph {i}/{n_subgraphs} | decoder layer {done}/{n_subgraphs - 1} done "
+              f"in {rec['subgraph_s']:.0f} s | elapsed {el / 3600:.2f} h"
+              + (f" | est. remaining {eta / 3600:.2f} h" if eta is not None else "")
+              + f" | RAM {rec['rss_gib']} GiB (free {rec['mem_available_gib']})"
+              + "".join(f" | {d} {v['alloc_gib']}/{v['peak_gib']} GiB" for d, v in g.items()), flush=True)
         if i == warmup:
             per = (now - ends[1]) / (i - 2)
             proj = (now - stats["calibration_start"]) + per * (n_subgraphs - i)

@@ -72,6 +72,9 @@ def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: s
                milestones: list[tuple[str, int]] | None = None) -> dict:
     """Run a command, stream its output into small/logs/<name>.log, raise on failure.
 
+    Lines with QL_STAGE / QL_FATAL (progress markers of our job scripts) are echoed to the
+    console, i.e. the Kaggle log, so progress can be followed live.
+
     Fail-fast watchdog: the whole process group is killed as soon as
       * the hard `timeout` (s) passes,
       * a milestone marker (e.g. "QL_STAGE loaded") has not appeared within its deadline
@@ -89,6 +92,7 @@ def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: s
                              start_new_session=True)
         reason = None
         pos = start_pos
+        partial = ""
         while p.poll() is None:
             time.sleep(5)
             el = time.time() - t
@@ -96,6 +100,12 @@ def run_logged(ctx: Ctx, name: str, cmd: str, timeout: int | None = None, cwd: s
                 r.seek(pos)
                 new = r.read()
                 pos = r.tell()
+            # echo progress markers to the console (the Kaggle log), job output stays in the file
+            lines = (partial + new).split("\n")
+            partial = lines.pop()
+            for line in lines:
+                if "QL_STAGE" in line or "QL_FATAL" in line:
+                    log.info("[%s] %s", name, line.strip()[:500])
             hit = next((pat for pat in FATAL_PATTERNS if pat in new), None)
             if hit:
                 reason = f"fatal log pattern {hit!r}"

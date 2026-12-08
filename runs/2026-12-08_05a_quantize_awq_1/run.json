@@ -25,5 +25,7 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": 27000,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05a-quantize-awq",
-  "kernel_version": 1
+  "kernel_version": 1,
+  "final_status": "cancelled by the owner (not by the agent) right after start",
+  "notes": "Superseded before it did any work: owner asked to remove every AWQ time limit (projection stop 5.5 h, watchdog timeout 6.5 h, push timeout 7.5 h) and to show the current layer in the Kaggle console. Re-pushed as 05a_quantize_awq_2."
 }
