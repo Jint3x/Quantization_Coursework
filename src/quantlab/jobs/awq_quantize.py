@@ -15,12 +15,12 @@ the full calibration set (D24: 256 samples x <=1024 tokens = 161,606 tokens) and
 * D21 fix (`quantlab.awq_patches.apply`) plus instrumentation: one line per decoder layer
   (`QL_STAGE awq_subgraph i/N`, seconds, RAM, VRAM) appended to <out>/awq_layers.jsonl as it
   happens, and AWQ's own per-mapping errors (initial vs best grid-search MSE).
-* Time guard: after a few layers the total is projected; if it exceeds --max-hours the job
-  stops at once (QL_FATAL), so no quota is spent on a run that cannot finish in budget.
+* Projection: after a few layers the total time is projected and printed. No time limit by
+  default (owner, 2026-12-08: a stopped run loses all work); --max-hours > 0 would re-enable one.
 * RAM/VRAM sampled every 15 s to <out>/awq_memory.csv (quantization cost, D20).
 
 Usage: python -m quantlab.jobs.awq_quantize --model DIR --save DIR --out DIR
-       [--n 256 --seq-len 1024 --awq-offload cuda:1 --seq-offload cpu --max-hours 5.5]
+       [--n 256 --seq-len 1024 --awq-offload cuda:1 --seq-offload cpu --max-hours 0]
 """
 from __future__ import annotations
 
@@ -129,7 +129,7 @@ def instrument(out: Path, n_subgraphs: int, warmup: int, max_hours: float, stats
             stats["projection"] = {"after_subgraphs": i, "per_layer_s": round(per, 1),
                                    "projected_total_s": round(proj)}
             print(f"QL_STAGE projection {json.dumps(stats['projection'])}", flush=True)
-            if proj > max_hours * 3600:
+            if max_hours and proj > max_hours * 3600:
                 print(f"QL_FATAL projected AWQ time {proj / 3600:.2f} h > limit {max_hours} h", flush=True)
                 raise SystemExit(3)
 
@@ -151,7 +151,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--dtype", default="float16")
     ap.add_argument("--awq-offload", default="cuda:1", help="device of AWQ's per-layer input cache")
     ap.add_argument("--seq-offload", default="cpu", help="device of the activations between layers")
-    ap.add_argument("--max-hours", type=float, default=5.5, help="stop if the projected AWQ time is longer")
+    ap.add_argument("--max-hours", type=float, default=0.0,
+                    help="stop if the projected AWQ time is longer (0 = never; owner decision 2026-12-08: no limit)")
     ap.add_argument("--warmup", type=int, default=5, help="subgraph after which the total is projected (>=3)")
     return ap
 

@@ -7,8 +7,9 @@ Tasks (fail fast: the first failed task ends the session, Runner(fail_fast=True)
   environment, locate_cache  -> BF16 weights from kernel jint3x/qc-03-prep-cpu
   copy_bf16_local            -> /tmp (lazy reads from the FUSE mount are slow)
   install_uv, venv_quant, venv_eval
-  awq_quantize               -> quantlab.jobs.awq_quantize (full calibration, D24; ~2.8 h estimated;
-                                stops itself if the projected time exceeds MAX_AWQ_HOURS)
+  awq_quantize               -> quantlab.jobs.awq_quantize (full calibration, D24; ~2.8 h estimated).
+                                NO time limit (owner, 2026-12-08): only crashes stop it (out of memory,
+                                errors); Kaggle's own 12 h session maximum is the only cap.
   awq_manifest               -> size + SHA-256 of every file of the checkpoint
   vllm_awq_smoke             -> vLLM 0.34 TP=1: load, chat, speed b1/b8, a few lm-eval items
 
@@ -31,8 +32,6 @@ log = logging.getLogger("quantlab")
 STEP = "05a_quantize_awq"
 T_START = time.time()
 AWQ_NAME = "granite-4.2-8b-AWQ-W4A16"
-MAX_AWQ_HOURS = 5.5            # projected AWQ time above this -> stop (estimate 2.8 h)
-AWQ_TIMEOUT_S = int(6.5 * 3600)
 # Interpreter of each job; the dry run checks that the venv is built before the task.
 VENV_OF_TASK = {"awq_quantize": kt.VENV_PY["quant"], "vllm_awq_smoke": kt.VENV_PY["eval"]}
 
@@ -40,15 +39,13 @@ VENV_OF_TASK = {"awq_quantize": kt.VENV_PY["quant"], "vllm_awq_smoke": kt.VENV_P
 def awq_cmd(ctx: kt.Ctx) -> str:
     return (f"{kt.VENV_PY['quant']} -m quantlab.jobs.awq_quantize --model {ctx.bf16} "
             f"--save {ctx.cache_out / AWQ_NAME} --out {ctx.small / 'awq'} --n 256 --seq-len 1024 "
-            f"--awq-offload cuda:1 --seq-offload cpu --max-hours {MAX_AWQ_HOURS}")
+            f"--awq-offload cuda:1 --seq-offload cpu --max-hours 0")
 
 
 def awq_quantize(ctx: kt.Ctx) -> dict:
-    # milestones: model loaded; first decoder layer done (subgraph 2, includes cache set-up);
-    # time projection printed after subgraph 5 (the job itself stops if it is over budget)
-    r = kt.run_logged(ctx, "awq_quantize", awq_cmd(ctx), timeout=AWQ_TIMEOUT_S,
-                      milestones=[("QL_STAGE loaded", 1200), ("QL_STAGE awq_subgraph 2/", 3000),
-                                  ("QL_STAGE projection", 4500)])
+    # no timeout and no milestones (owner, 2026-12-08): only fatal log lines (out of memory,
+    # QL_FATAL, ...) or a non-zero exit end it
+    r = kt.run_logged(ctx, "awq_quantize", awq_cmd(ctx))
     rec = _read_json(ctx.small / "awq" / "awq_quantize.json")
     keep = ("load_s", "oneshot_s", "save_s", "saved_bytes", "max_rss_gib", "min_mem_available_gib",
             "vram_peak_gib", "projection", "calibration", "loss_stats", "saved_dtype")
@@ -86,7 +83,7 @@ def main(out_root: Path, repo_dir: Path) -> None:
     ctx = kt.Ctx(out_root, repo_dir)
     (ctx.small / "awq").mkdir(parents=True, exist_ok=True)
     setup_logging(ctx.small)
-    kt.write_session_info(ctx, STEP, {"awq_name": AWQ_NAME, "max_awq_hours": MAX_AWQ_HOURS,
+    kt.write_session_info(ctx, STEP, {"awq_name": AWQ_NAME, "awq_time_limit": None,
                                       "awq_cmd": awq_cmd(ctx), "vllm_smoke_cmd": vllm_smoke_cmd(ctx)})
     r = Runner(ctx.small, STEP, fail_fast=True)
     try:

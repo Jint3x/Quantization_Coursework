@@ -267,9 +267,10 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
      2 GiB self_attn + 2 GiB mlp + 6.25 GiB down_proj inputs; v→o mapping is skipped for GQA),
      **activations between layers on CPU** (`sequential_offload_device="cpu"`, 2 GiB), model FP16 on
      CPU (16.4 GiB). Per-subgraph line `QL_STAGE awq_subgraph i/41` (+ `awq_layers.jsonl`), RAM/VRAM
-     CSV every 15 s, AWQ per-mapping errors saved; after subgraph 5 the total is projected and the
-     job stops itself if > 5.5 h. Watchdog: loaded ≤ 1200 s, subgraph 2 ≤ 3000 s, projection ≤ 4500 s,
-     hard timeout 6.5 h. Then manifest (sha256) and vLLM TP=1 smoke (chat, b1/b8 speed, 3 MMLU
+     CSV every 15 s, AWQ per-mapping errors saved; after subgraph 5 the total is projected (printed
+     only). **NO time limit on AWQ** (owner, 2026-12-08, emphatic: a stopped run loses all work) —
+     no projection stop, no watchdog timeout/milestones, push without `--timeout` (Kaggle's 12 h
+     maximum is the only cap); only crashes (OOM, errors) end it. Then manifest (sha256) and vLLM TP=1 smoke (chat, b1/b8 speed, 3 MMLU
      subjects + 10 HellaSwag + 3 GSM8K). Output: `cache/granite-4.2-8b-AWQ-W4A16/` (~5.5 GB).
    - **5b GGUF** `kaggle/05b_quantize_gguf` → `quantlab.steps.quantize_gguf` (kernel_sources: qc-03 +
      qc-04b). HF → **BF16 GGUF** (`--outtype bf16`, lossless) → `llama-quantize Q4_K_M 4` (no imatrix);
@@ -277,7 +278,7 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
      dumps per-tensor types/bytes/bpw of all three files. Checks: `quantlab.jobs.gguf_smoke` with the
      CUDA llama-server (Q4_K_M on 1 GPU + GGUFChatLM lm-eval on 3+10+3 items; F16 split over 2 GPUs),
      llama-perplexity KLD F16→Q4_K_M on 8×2048. Output: `cache/granite-4.2-8b-Q4_K_M.gguf` (~5 GB).
-   - Push timeouts: 5a 27,000 s (7.5 h), 5b 7,200 s. Estimated GPU: 5a ≈ 3–3.3 h, 5b ≈ 0.5–0.7 h (BF16 convert is ~5× slower than F16).
+   - Push timeouts: 5a none (Kaggle max 12 h), 5b 7,200 s. Estimated GPU: 5a ≈ 3–3.3 h, 5b ≈ 0.5–0.7 h (BF16 convert is ~5× slower than F16).
    - Afterwards (agent container): fetch only `small/` (`--pattern '^(small/|<slug>\.log)'`); big
      artifacts are downloaded later for the HF upload (Step 7).
 2. **Step 6 — evaluations** (≈ 2.5–3.5 h GPU total, sessions split by model): bf16 + awq in vLLM
