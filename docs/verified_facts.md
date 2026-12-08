@@ -405,8 +405,14 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   **24 % of answers hit the 500-token cap** (finish_reason=length); tokens mean 244, median 172.5 (996 s).
 - HellaSwag: **failed at pair 3,972 / 4,000** after 2446 s — one scoring answer of llama-server had
   `logprobs: null`, lm-eval's `_score_position` raised AttributeError. Nothing saved (lm-eval writes at the
-  end). Fix: `GGUFChatLM._score_position` retries up to 5× and records retries; rerun as step
-  `06_eval_hellaswag`. Real T4 speed ≈ 1/3 of the simulated one (batching gain at 8 slots ≈ 1.5×, not 5×).
+  end). **Root cause:** the forced token ended inside a UTF-8 character (id 2188 = " "+0xC2, start of
+  "¼"/"¾"); llama-server holds such a token back (`if (!incomplete) slot.add_token(result)`), so no
+  probabilities → `logprobs: null`; deterministic (a retry fails the same way). HellaSwag has 8 such
+  positions in 7 pairs, MMLU none (MMLU results valid). **Fix:** `GGUFChatLM` falls back to forcing
+  " the" and reading the target from the full unbiased list (`logprobs` 2^20, capped at the vocab);
+  verified on the 3B (`runs/2026-12-08_local_gguf_utf8_check`): stock client reproduces the crash,
+  fixed client scores all items (8 fallbacks), fallback = normal path within 1.3e-4 nat (float32
+  softmax summation order), same is_greedy. Rerun as step `06_eval_hellaswag`. Real T4 speed ≈ 1/3 of the simulated one (batching gain at 8 slots ≈ 1.5×, not 5×).
 - llama-perplexity, all 141 windows of 2048 (second halves scored): F16 final PPL 22.15 ± 0.24;
   KLD run: PPL(Q) 21.278, PPL(base) 21.235, ratio **1.0020 ± 0.0034**, cor 94.75 %.
   KLD mean **0.324**, median 0.041, p90 0.348, p99 8.15, p99.9 18.4, max 31.6; same top token

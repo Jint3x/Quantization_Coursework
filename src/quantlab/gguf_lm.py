@@ -23,16 +23,21 @@ Generation metadata: lm-eval keeps only the text of a completion. For the GSM8K 
 (responses that hit max_gen_toks) `gen_meta` records, per prompt (SHA-1 of the prompt text), the
 server's finish_reason ("length" = cut off) and the number of generated tokens.
 
-Retries (2026-12-08, Step 6 run 1): once in ~118,500 scoring requests llama-server answered without
-`logprobs`, and lm-eval's `_score_position` crashed (HellaSwag lost at 3,972 of 4,000 pairs). A
-scoring request whose answer is unusable is sent again (up to 5 times); every retry is recorded in
-`score_retries`.
+Tokens that end inside a UTF-8 character (2026-12-08, Step 6 run 1): when the forced token is the
+first byte of a multi-byte character (in HellaSwag: id 2188 = " " + 0xC2, e.g. the start of "¼"),
+llama-server holds it back as incomplete UTF-8 and never records its probabilities, so the answer
+has `logprobs: null` (server-context.cpp: `if (!incomplete) slot.add_token(result)`; the OAI
+response then sets logprobs to null). lm-eval crashed on it (HellaSwag lost at pair 3,972 / 4,000).
+Such a request fails the same way every time. Fallback: force a plain ASCII token instead and read
+the target's log-probability from the full, unbiased probability list of the same position
+(`logprobs` = 2^20, capped by the server at the vocabulary size; the list is computed from the raw logits, before the logit bias).
+Every fallback is recorded in `score_fallbacks`. tests/test_gguf_utf8_fallback_cpu.py checks that
+the fallback gives exactly the normal value for ordinary tokens and works for the 0xC2 token.
 """
 from __future__ import annotations
 
 import hashlib
 import threading
-import time
 from concurrent.futures import ThreadPoolExecutor
 
 from lm_eval.api.registry import register_model
@@ -46,7 +51,8 @@ class GGUFChatLM(GGUFLM):
         super().__init__(base_url=base_url, **kwargs)
         self.group_slots = group_slots in (True, "True", "true", 1, "1")
         self.gen_meta: dict[str, dict] = {}
-        self.score_retries: list[dict] = []
+        self.score_fallbacks: list[dict] = []
+        self._safe_token = None
         self._meta_lock = threading.Lock()
         assert tokenizer, "pass tokenizer=<HF model dir or repo> for the chat template"
         from transformers import AutoTokenizer  # noqa: PLC0415
@@ -106,16 +112,33 @@ class GGUFChatLM(GGUFLM):
         return out
 
     def _score_position(self, prompt_ids, target_id, id_slot=None):
-        for attempt in range(5):
-            try:
-                return super()._score_position(prompt_ids, target_id, id_slot=id_slot)
-            except (RuntimeError, AttributeError, KeyError, TypeError, IndexError) as e:
-                with self._meta_lock:
-                    self.score_retries.append({"attempt": attempt + 1, "slot": id_slot, "target_id": target_id,
-                                               "prompt_tokens": len(prompt_ids), "error": repr(e)[:300]})
-                if attempt == 4:
-                    raise
-                time.sleep(1 + attempt)
+        try:
+            return super()._score_position(prompt_ids, target_id, id_slot=id_slot)
+        except (RuntimeError, AttributeError, TypeError) as e:
+            lp, greedy = self._score_from_full_list(prompt_ids, target_id, id_slot)
+            with self._meta_lock:
+                self.score_fallbacks.append({"slot": id_slot, "target_id": target_id, "prompt_tokens": len(prompt_ids),
+                                             "first_error": repr(e)[:200], "logprob": lp, "is_greedy": greedy})
+            return lp, greedy
+
+    def _score_from_full_list(self, prompt_ids, target_id, id_slot=None):
+        """Log-probability of `target_id` after `prompt_ids` from the unbiased full-vocabulary list,
+        with a plain ASCII token forced as the generated one (it is always reported)."""
+        if self._safe_token is None:
+            self._safe_token = self._tokenize(" the", add_special=False)[0]
+        safe = self._safe_token if target_id != self._safe_token else self._tokenize(" a", add_special=False)[0]
+        request = {"prompt": prompt_ids, "temperature": 0, "max_tokens": 1, "logprobs": 1 << 20,
+                   "logit_bias": [[safe, 100]]}
+        if id_slot is not None:
+            request["id_slot"] = id_slot
+        response = self._post_with_retries(self.completions_url, request)
+        entry = response["choices"][0]["logprobs"]["content"][0]
+        top = entry.get("top_logprobs") or []
+        match = [t for t in top if t.get("id") == target_id]
+        if not match:
+            raise RuntimeError(f"target {target_id} not in the full list ({len(top)} entries)")
+        best = max(top, key=lambda t: t["logprob"])
+        return match[0]["logprob"], best.get("id") == target_id
 
     def gguf_completion(self, context, continuation=None, stop=None, max_tokens=None, id_slot=None, **kwargs):
         # used by lm-eval only for generation (scoring posts its own requests in _score_position)

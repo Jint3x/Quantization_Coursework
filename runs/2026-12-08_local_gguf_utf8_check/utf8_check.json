@@ -1,0 +1,107 @@
+{
+  "items": [
+    361,
+    512,
+    633,
+    746,
+    878,
+    891,
+    903
+  ],
+  "doc_ids": [
+    3681,
+    5195,
+    6446,
+    7476,
+    8782,
+    8912,
+    8994
+  ],
+  "stock_gguflm": "failed: AttributeError(\"'NoneType' object has no attribute 'get'\")",
+  "fixed": {
+    "results": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 7,
+      "acc,none": 0.42857142857142855,
+      "acc_stderr,none": 0.20203050891044214,
+      "acc_norm,none": 0.8571428571428571,
+      "acc_norm_stderr,none": 0.14285714285714285
+    },
+    "n_loglikelihoods": 28,
+    "all_finite": true,
+    "fallbacks": [
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 83,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -3.3857674598693848,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 86,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -0.8464034199714661,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 81,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -5.300714492797852,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 69,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -3.2439699172973633,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 53,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -6.696145057678223,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 45,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -6.184393882751465,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 114,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -12.04538631439209,
+        "is_greedy": false
+      },
+      {
+        "slot": 0,
+        "target_id": 2188,
+        "prompt_tokens": 72,
+        "first_error": "AttributeError(\"'NoneType' object has no attribute 'get'\")",
+        "logprob": -2.500985860824585,
+        "is_greedy": false
+      }
+    ]
+  },
+  "exactness": {
+    "positions": 48,
+    "requests_checked_from": 7,
+    "max_abs_diff": 0.00013065338134765625,
+    "greedy_mismatch": 0
+  },
+  "ok": true
+}
