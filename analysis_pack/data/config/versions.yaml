@@ -1,0 +1,100 @@
+# Exact versions of everything used, frozen after the pilot (Step 4, runs/2026-12-07_04_pilot_gpu_16).
+# Each run also stores its own full `pip freeze` under runs/<...>/env/.
+
+model:
+  ibm-granite/granite-4.2-8b: a7042144125ce5ae64f89610e8289647fc000b9a
+
+datasets:                         # pinned Hugging Face dataset revisions
+  HuggingFaceH4/ultrachat_200k: 8049631c405ae6576f93f445c6b8166f76f5505a
+  project-numina/NuminaMath-CoT: 9d8d210c9f6a36c8f3cd84045668c9b7800ef517
+  bigcode/self-oss-instruct-sc2-exec-filter-50k: 356bb069eee815daa6e23e9a282eeefe1490ad44
+  HuggingFaceFW/fineweb-edu: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
+  HuggingFaceFW/fineweb-2: af9c13333eb981300149d5ca60a8e9d659b276b9
+  Salesforce/wikitext: b08601e04326c79dfdd32d625aee71d232d685c3
+  cais/mmlu: c30699e8356da336a370243923dbaf21066bb9fe
+  Rowan/hellaswag: 218ec52e09a7e7462a5400043bb9a69a41d06b76
+  openai/gsm8k: 740312add88f781978c0658806c59bc2815b9866
+
+kaggle_cpu:                       # Step 3 CPU session (runs/2026-12-07_03_prep_cpu_1)
+  docker_image: gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66
+  python: "3.13.18"
+  torch: "2.11.0+cpu"
+  os: "Linux 6.18.55, glibc 2.39"
+  cpu: "Intel Xeon @ 2.20GHz, 4 vCPU, 32 GB RAM"
+  nvcc: none
+  installed_by_us: {transformers: "4.57.1", huggingface_hub: "0.36.2 (pulled in by transformers)", hf_xet: "1.7.0"}
+  other: {datasets: "4.8.5", pyarrow: "23.0.1", numpy: "2.1.3"}
+
+kaggle:                           # T4x2 GPU image, measured in runs/2026-12-07_04_pilot_gpu_2
+  docker_image: gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
+  python: "3.13.16"
+  cuda_toolkit: "13.0.3 (nvcc 13.0.88)"
+  nvidia_driver: "580.178.04"
+  gpus: "2x Tesla T4, 15360 MiB each, compute capability 7.5"
+  cpu: "Intel Xeon @ 2.00GHz, 4 vCPU, 32 GB RAM, no swap"
+  base_torch: "2.11.0+cu130"
+  input_mount: "GCS FUSE (kernel_sources under /kaggle/input/notebooks/<user>/<slug>/)"
+
+# Our own virtual environments (uv 0.13.13), exact freezes in each run's small/env/venv_*_freeze.txt
+venvs:
+  eval:      # driver >= 580 -> CUDA 13.0 variant
+    vllm: "0.34.0"
+    vllm-gguf-plugin: "0.0.5 (installed, but NOT usable: degenerate output, see D22)"
+    lm-eval: "git ad8737ae7fad24cf64e50fc7fc31397bff586b9e (main after v0.4.13, contains PR #4012; tasks identical to 0.4.13) - D25"
+    torch: "2.14.0+cu130"
+    transformers: "5.22.2"
+    compressed-tensors: "0.17.0"
+    flashinfer-python: "0.7.3"
+    triton: "3.8.0"
+  quant:
+    llmcompressor: "0.15.0"
+    torch: "2.13.0+cu129"
+    transformers: "5.21.0"
+    compressed-tensors: "0.20.1"
+    accelerate: "1.16.0"
+    datasets: "5.2.0"
+    local_patch: "quantlab.awq_patches (AWQ loss accumulated in FP32; see docs/decisions.md D21)"
+  convert:   # llama.cpp convert_hf_to_gguf.py requirements
+    torch: "2.11.0+cpu"
+    transformers: "4.57.6"
+    gguf: "0.19.0 (pip); the script uses gguf-py from the llama.cpp checkout"
+    numpy: "2.2.6"
+
+llama_cpp:
+  repo: https://github.com/ggml-org/llama.cpp
+  tag: v1.1.1
+  commit: 1579b02545274244eb159d204218d8dfab37baf0
+  build_flags: "see config/experiment.yaml prep.llama_cpp"
+  cpu_build: "Step 3, kernel jint3x/qc-03-prep-cpu v1, cache/llama.cpp/cpu/bin (copy + chmod before use)"
+  cuda_build:                     # Step 4b, runs/2026-12-07_04b_llamacpp_cuda_1
+    kernel: jint3x/qc-04b-llamacpp-cuda (version 1)
+    archive: cache/llama.cpp-cuda.tar.gz
+    archive_sha256: c1ba71926ad39ef6b649aac71bdec3cd2f5c677e23399b9236486b5c74fc1411
+    cuda_arch: "75 (T4), GGML_CUDA_NO_VMM=ON"
+    toolkit: "PyPI CUDA 13.0 (nvcc 13.0.88, cudart 13.0.96, cublas 13.0.2.14, nvml-dev 13.0.87)"
+    runtime_libs: "libcudart.so.13, libcublas(Lt).so.13 from /usr/local/cuda/lib64 of the GPU image"
+
+agent_side:              # full list: tools/requirements-agent.txt
+  kaggle_cli: "2.2.5"   # used via tools/kaggle_cli.py from the agent container
+
+artifacts:                         # model files made in this project; checked before every use
+  q4km:
+    file: granite-4.2-8b-Q4_K_M.gguf
+    bytes: 5347917984
+    sha256: f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616
+    kaggle_kernel: jint3x/qc-05b-quantize-gguf   # output of version 1 (do not re-run that kernel)
+    run: runs/2026-12-08_05b_quantize_gguf_1
+  awq:
+    dir: granite-4.2-8b-AWQ-W4A16
+    total_bytes: 5792381928
+    kaggle_kernel: jint3x/qc-05a-quantize-awq   # output of version 4 (do not re-run that kernel)
+    run: runs/2026-12-08_05a_quantize_awq_4
+    files:                         # from output/small/awq/awq_files.json
+      chat_template.jinja: {bytes: 9013, sha256: f0ba43f79b3cabca5e5a7584c77aec92f49feae45cdf7779c87d9fc54cd90258}
+      config.json: {bytes: 1726, sha256: b2970a4565f7ce7beef4851bb009217ae82bb3b2a5c7081897116a0bff30e590}
+      generation_config.json: {bytes: 207, sha256: b610689a6da89cca8d20b1a96b93d8ad737734d15405eeac7dbf4656f31d03fe}
+      granite_thinking_parser.py: {bytes: 4649, sha256: cd5eef99f559f33dc402e0475174a97dcb43724d7e810149c702e9bbc473048a}
+      model.safetensors: {bytes: 5785211592, sha256: 8a1ee16dba4f2d897e577b3bc9d679c40cca5573c448300f89bb838293471c33}
+      recipe.yaml: {bytes: 928, sha256: d34c519204c94ab0327dcf70da720f63090e58ad6ddffd6a5a9c236da2db7eed}
+      tokenizer.json: {bytes: 7153414, sha256: 883975314d58743726347caaf2c32ac89afd5ad57222cffbc4f052f2ab27b2d7}
+      tokenizer_config.json: {bytes: 399, sha256: 3bfa5acd93bc6e4195c86de8af30b09992003bc498d4d7feac5c4414c60d2815}

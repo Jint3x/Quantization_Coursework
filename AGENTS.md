@@ -235,6 +235,8 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 
 **2026-12-08 15:30 UTC — UPDATE:** 6b rerun split in two sessions. **BF16 done** (`runs/2026-12-08_06_eval_vllmbf16_4`: MMLU 69.82 %, HellaSwag acc_norm 74.6 %, GSM8K 80.0/79.6 %, 22 % truncated; verified_facts §23). **AWQ running** (`runs/2026-12-08_06_eval_vllmawq_2`, fetch `--pattern '^(small/|qc-06-eval-vllmawq\.log)'`). 6c done (§21). NO time limits on any eval job (owner order). Then: CPU analysis (per-subject MMLU, CIs, answer flips), Step 7.
 
+**2026-12-08 16:00 UTC — `analysis_pack/` (owner request):** self-contained hand-off folder for the analysis agent (raw copies in `data/`, derived tables in `tables/`, docs 01–05, `build_pack.py`). **After the AWQ benchmark session is fetched, re-run `python analysis_pack/build_pack.py`, update the README status/headline table and 03 §9, commit.** Finding recorded there (03 §2): llama.cpp's Q4_K_M PPL ratio 1.002 uses a uint16-clipped base PPL (21.23 vs its own F16 run 22.15, HF 22.21 on the same positions); corrected ratio 0.961.
+
 **2026-12-08 ~12:40 UTC — CURRENT STATE (read first):**
 - **6b written + tested** (`src/quantlab/jobs/vllm_bench.py`, `src/quantlab/steps/eval_vllm.py`, `kaggle/06_eval_vllm`,
   CPU test `tests/test_vllm_bench_cpu.py` with fake vLLM `tests/fakes/vllm`, `runs/2026-12-08_local_vllm_bench_check`;

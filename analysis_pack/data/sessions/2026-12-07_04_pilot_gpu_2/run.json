@@ -1,0 +1,52 @@
+{
+  "step": "04_pilot_gpu",
+  "run": "2026-12-07_04_pilot_gpu_2",
+  "kernel_id": "jint3x/qc-04-pilot-gpu",
+  "code_commit": "ec0c135fb8992b271828e1eb741c9f92e9509e25",
+  "prepared_utc": "2026-12-07T14:47:52+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-07T14:47:52+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-07T14:47:52+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": 3600,
+  "push_output": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
+  "kernel_version": 2,
+  "final_status": "jint3x/qc-04-pilot-gpu has status \"kernelworkerstatus.complete\"",
+  "finished_seen_utc": "2026-12-07T15:23:40+00:00",
+  "fetch_output_tail": ":00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.13k/2.13k [00:00<00:00, 7.67MB/s]\n\n  0%|          | 0.00/495 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 495/495 [00:00<00:00, 3.10MB/s]\n\n  0%|          | 0.00/17.7k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 17.7k/17.7k [00:00<00:00, 62.0MB/s]\n\n  0%|          | 0.00/480 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 480/480 [00:00<00:00, 2.82MB/s]\n\n  0%|          | 0.00/4.72k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.72k/4.72k [00:00<00:00, 23.3MB/s]\n\n  0%|          | 0.00/1.52k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.52k/1.52k [00:00<00:00, 7.27MB/s]\n\n  0%|          | 0.00/10.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10.2k/10.2k [00:00<00:00, 47.7MB/s]\n\n  0%|          | 0.00/610k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 610k/610k [00:00<00:00, 5.01MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 610k/610k [00:00<00:00, 4.99MB/s]\n\n  0%|          | 0.00/627 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 627/627 [00:00<00:00, 4.51MB/s]\n\n  0%|          | 0.00/3.04k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.04k/3.04k [00:00<00:00, 13.6MB/s]\n\n  0%|          | 0.00/49.0 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 49.0/49.0 [00:00<00:00, 352kB/s]\n\n  0%|          | 0.00/3.40k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.40k/3.40k [00:00<00:00, 19.6MB/s]\n\n  0%|          | 0.00/13.9k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13.9k/13.9k [00:00<00:00, 925kB/s]\n\n  0%|          | 0.00/1.34k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1.34k/1.34k [00:00<00:00, 6.09MB/s]\n\n  0%|          | 0.00/10.3k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10.3k/10.3k [00:00<00:00, 51.1MB/s]\n\n  0%|          | 0.00/3.43k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.43k/3.43k [00:00<00:00, 12.4MB/s]\n\n  0%|          | 0.00/53.7k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 53.7k/53.7k [00:00<00:00, 4.55MB/s]\n\n  0%|          | 0.00/836 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 836/836 [00:00<00:00, 1.69MB/s]\n\n  0%|          | 0.00/2.60M [00:00<?, ?B/s]\n 38%|\u2588\u2588\u2588\u258a      | 1.00M/2.60M [00:00<00:00, 9.24MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2.60M/2.60M [00:00<00:00, 15.7MB/s]\n\n  0%|          | 0.00/23.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 23.2k/23.2k [00:00<00:00, 78.9MB/s]\n",
+  "quota_after": {
+    "queried_utc": "2026-12-07T15:24:05+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "2104.315.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "fetched_utc": "2026-12-07T15:24:05+00:00",
+  "outcome": "partial: environments OK; vllm_bf16 timeout (FUSE mmap loading), hf_ppl OOM (leftover vLLM workers), awq_3b FP16 loss overflow, gguf convert missing conversion/, CUDA build libcuda not found. See JOURNAL.md.",
+  "gpu_quota_used_s": 2104.315
+}

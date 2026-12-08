@@ -1,0 +1,416 @@
+{
+  "step": "05b_quantize_gguf",
+  "started_utc": "2026-12-08T07:08:34+00:00",
+  "fail_fast": true,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-08T07:08:34+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "bb7027a96a328bc17a9aeeee515875d4812f5438",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-08T07:08:44+00:00",
+      "seconds": 10.6
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-08T07:08:44+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ],
+        "llama_cpu_bin": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/cpu/bin",
+        "llama_cuda_tar": "/kaggle/input/notebooks/jint3x/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz",
+        "llama_cuda_tar_sha256": "c1ba71926ad39ef6b649aac71bdec3cd2f5c677e23399b9236486b5c74fc1411"
+      },
+      "end_utc": "2026-12-08T07:08:49+00:00",
+      "seconds": 5.1
+    },
+    "llama_bins": {
+      "start_utc": "2026-12-08T07:08:49+00:00",
+      "state": "ok",
+      "result": {
+        "cpu_tools": [
+          "llama-batched-bench",
+          "llama-bench",
+          "llama-cli",
+          "llama-gguf-split",
+          "llama-perplexity",
+          "llama-quantize",
+          "llama-server",
+          "llama-tokenize"
+        ],
+        "cuda_tools": [
+          "llama-batched-bench",
+          "llama-bench",
+          "llama-cli",
+          "llama-gguf-split",
+          "llama-perplexity",
+          "llama-quantize",
+          "llama-server",
+          "llama-tokenize"
+        ],
+        "ldd_llama_server": "linux-vdso.so.1 (0x00007b11c52ea000)\n\tlibgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007b11bf40c000)\n\tlibcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x00007b11bf000000)\n\tlibcublas.so.13 => /usr/local/cuda/lib64/libcublas.so.13 (0x00007b11bba00000)\n\tlibcublasLt.so.13 => /usr/local/cuda/lib64/libcublasLt.so.13 (0x00007b1195a00000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007b11bf362000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007b11954ec000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b119526e000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b11bb917000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b11bf332000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b119505b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007b11c52ec000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007b11bf32d000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007b11bf326000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007b11bf321000)",
+        "cpu_quantize_help": "Q3_K_M  :  3.74G, +0.6569 ppl @ Llama-3-8B\n  13  or  Q3_K_L  :  4.03G, +0.5562 ppl @ Llama-3-8B\n  25  or  IQ4_NL  :  4.50 bpw non-linear quantization\n  30  or  IQ4_XS  :  4.25 bpw non-linear quantization\n  15  or  Q4_K    : alias for Q4_K_M\n  14  or  Q4_K_S  :  4.37G, +0.2689 ppl @ Llama-3-8B\n  15  or  Q4_K_M  :  4.58G, +0.1754 ppl @ Llama-3-8B\n  17  or  Q5_K    : alias for Q5_K_M\n  16  or  Q5_K_S  :  5.21G, +0.1049 ppl @ Llama-3-8B\n  17  or  Q5_K_M  :  5.33G, +0.0569 ppl @ Llama-3-8B\n  18  or  Q6_K    :  6.14G, +0.0217 ppl @ Llama-3-8B\n   7  or  Q8_0    :  7.96G, +0.0026 ppl @ Llama-3-8B\n   1  or  F16     : 14.00G, +0.0020 ppl @ Mistral-7B\n  32  or  BF16    : 14.00G, -0.0050 ppl @ Mistral-7B\n   0  or  F32     : 26.00G              @ 7B\n          COPY    : only copy tensors, no quantizing\n",
+        "cuda_devices": "Available devices:\n  CUDA0: Tesla T4 (14911 MiB, 14806 MiB free)\n  CUDA1: Tesla T4 (14911 MiB, 14806 MiB free)\n"
+      },
+      "end_utc": "2026-12-08T07:09:05+00:00",
+      "seconds": 16.1
+    },
+    "clone_llama_src": {
+      "start_utc": "2026-12-08T07:09:05+00:00",
+      "state": "ok",
+      "result": {
+        "commit": "1579b02545274244eb159d204218d8dfab37baf0"
+      },
+      "end_utc": "2026-12-08T07:09:16+00:00",
+      "seconds": 10.1
+    },
+    "install_uv": {
+      "start_utc": "2026-12-08T07:09:16+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 10.0
+      },
+      "end_utc": "2026-12-08T07:09:26+00:00",
+      "seconds": 10.1
+    },
+    "venv_convert": {
+      "start_utc": "2026-12-08T07:09:26+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 5.0,
+        "install_s": 5.0
+      },
+      "end_utc": "2026-12-08T07:09:36+00:00",
+      "seconds": 10.3
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-08T07:09:36+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2696.1,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 130.1,
+        "mb_per_s": 129.0,
+        "tmp_free_gb_after": 2678.6
+      },
+      "end_utc": "2026-12-08T07:11:46+00:00",
+      "seconds": 130.1
+    },
+    "convert_bf16": {
+      "start_utc": "2026-12-08T07:11:46+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 240.0,
+        "bytes": 17587421344
+      },
+      "end_utc": "2026-12-08T07:15:46+00:00",
+      "seconds": 240.1
+    },
+    "quantize_q4km": {
+      "start_utc": "2026-12-08T07:15:46+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 490.1,
+        "bytes": 5347917984,
+        "ratio_vs_bf16_gguf": 0.3041
+      },
+      "end_utc": "2026-12-08T07:23:56+00:00",
+      "seconds": 490.1
+    },
+    "convert_f16": {
+      "start_utc": "2026-12-08T07:23:56+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 195.0,
+        "bytes": 17587421344
+      },
+      "end_utc": "2026-12-08T07:27:13+00:00",
+      "seconds": 196.9
+    },
+    "gguf_info": {
+      "start_utc": "2026-12-08T07:27:13+00:00",
+      "state": "ok",
+      "result": {
+        "q4km": {
+          "file_bytes": 5347917984,
+          "bpw_overall": 4.8631,
+          "by_type": {
+            "F32": 81,
+            "Q4_K": 241,
+            "Q6_K": 41
+          }
+        },
+        "bf16": {
+          "file_bytes": 17587421344,
+          "bpw_overall": 16.0006,
+          "by_type": {
+            "BF16": 282,
+            "F32": 81
+          }
+        },
+        "f16": {
+          "file_bytes": 17587421344,
+          "bpw_overall": 16.0006,
+          "by_type": {
+            "F16": 282,
+            "F32": 81
+          }
+        }
+      },
+      "end_utc": "2026-12-08T07:27:43+00:00",
+      "seconds": 30.2
+    },
+    "checksums": {
+      "start_utc": "2026-12-08T07:27:43+00:00",
+      "state": "ok",
+      "result": {
+        "q4km": [
+          {
+            "file": "granite-4.2-8b-Q4_K_M.gguf",
+            "bytes": 5347917984,
+            "sha256": "f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616"
+          }
+        ],
+        "intermediates": [
+          {
+            "file": "granite-4.2-8b-BF16.gguf",
+            "bytes": 17587421344,
+            "sha256": "a63b023b93bbc4c3cab45e04916c0612aa9728a641b2d705daec05a8fa15f5b9"
+          },
+          {
+            "file": "granite-4.2-8b-F16.gguf",
+            "bytes": 17587421344,
+            "sha256": "c49175a5c8ad5131c645f55435c59e98bb730663257cbf5bd9d1bf4e123d1977"
+          }
+        ]
+      },
+      "end_utc": "2026-12-08T07:30:35+00:00",
+      "seconds": 171.4
+    },
+    "wikitext_txt": {
+      "start_utc": "2026-12-08T07:30:35+00:00",
+      "state": "ok",
+      "result": {
+        "chars": 1294336,
+        "path": "/tmp/wiki.test.raw"
+      },
+      "end_utc": "2026-12-08T07:30:38+00:00",
+      "seconds": 2.8
+    },
+    "venv_eval": {
+      "start_utc": "2026-12-08T07:30:38+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 95.0,
+        "torch_check": "2.14.0+cu130 13.0 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 232,
+        "pkgs": [
+          "vllm==0.34.0",
+          "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+          "pyyaml"
+        ],
+        "torch_backend": "cu130",
+        "min_driver": 580
+      },
+      "end_utc": "2026-12-08T07:32:23+00:00",
+      "seconds": 105.5
+    },
+    "smoke_q4km": {
+      "start_utc": "2026-12-08T07:32:23+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 135.0,
+        "server_start_s": 27.1,
+        "gpu_mem_after_load": {
+          "gpu0": {
+            "used_mib": 6395,
+            "total_mib": 15360
+          },
+          "gpu1": {
+            "used_mib": 3,
+            "total_mib": 15360
+          }
+        },
+        "tokens": {
+          "wikitext": {
+            "n_server": 1402,
+            "n_hf": 1402,
+            "identical": true,
+            "first_server": [
+              271,
+              284,
+              8563
+            ],
+            "bos_added": false
+          },
+          "chat_prompt": {
+            "n_server": 39,
+            "n_hf": 39,
+            "identical": true,
+            "first_server": [
+              100256,
+              9125,
+              198
+            ],
+            "bos_added": false
+          }
+        },
+        "chat": [
+          "The capital of Bulgaria is Sofia.",
+          "We are told that pens are sold at **3 for $2**.\n\nStep 1: Find the cost of 1 pen.  \nCost of 3 pens = $2 → Cost of 1 pen = $2 / 3 ≈ $0.67 (but we don't need decimals; better to use ratios).\n\nStep 2: Fin",
+          "Quantization of a neural network is the process of reducing the precision of its weights and activations (e.g., from 32-bit floating point to 8-bit integers) to lower memory usage and computational co"
+        ],
+        "lm_eval": {
+          "mmlu_5shot": {
+            "results": {
+              "mmlu_abstract_algebra": {
+                "name": "mmlu_abstract_algebra",
+                "alias": "abstract_algebra",
+                "sample_len": 1,
+                "acc,none": 1.0,
+                "acc_stderr,none": "N/A"
+              },
+              "mmlu_anatomy": {
+                "name": "mmlu_anatomy",
+                "alias": "anatomy",
+                "sample_len": 1,
+                "acc,none": 1.0,
+                "acc_stderr,none": "N/A"
+              },
+              "mmlu_astronomy": {
+                "name": "mmlu_astronomy",
+                "alias": "astronomy",
+                "sample_len": 1,
+                "acc,none": 1.0,
+                "acc_stderr,none": "N/A"
+              }
+            },
+            "all_finite": true
+          },
+          "hellaswag_0shot": {
+            "results": {
+              "hellaswag": {
+                "name": "hellaswag",
+                "alias": "hellaswag",
+                "sample_len": 10,
+                "acc,none": 0.5,
+                "acc_stderr,none": 0.16666666666666666,
+                "acc_norm,none": 0.6,
+                "acc_norm_stderr,none": 0.16329931618554522
+              }
+            },
+            "all_finite": true
+          },
+          "gsm8k_cot_chat": {
+            "results": {
+              "gsm8k_cot": {
+                "name": "gsm8k_cot",
+                "alias": "gsm8k_cot",
+                "sample_len": 3,
+                "exact_match,strict-match": 1.0,
+                "exact_match_stderr,strict-match": 0.0,
+                "exact_match,flexible-extract": 1.0,
+                "exact_match_stderr,flexible-extract": 0.0
+              }
+            },
+            "all_finite": true
+          }
+        }
+      },
+      "end_utc": "2026-12-08T07:34:38+00:00",
+      "seconds": 135.1
+    },
+    "smoke_f16": {
+      "start_utc": "2026-12-08T07:34:38+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 100.0,
+        "server_start_s": 75.2,
+        "gpu_mem_after_load": {
+          "gpu0": {
+            "used_mib": 8995,
+            "total_mib": 15360
+          },
+          "gpu1": {
+            "used_mib": 8881,
+            "total_mib": 15360
+          }
+        },
+        "tokens": {
+          "wikitext": {
+            "n_server": 1402,
+            "n_hf": 1402,
+            "identical": true,
+            "first_server": [
+              271,
+              284,
+              8563
+            ],
+            "bos_added": false
+          },
+          "chat_prompt": {
+            "n_server": 39,
+            "n_hf": 39,
+            "identical": true,
+            "first_server": [
+              100256,
+              9125,
+              198
+            ],
+            "bos_added": false
+          }
+        },
+        "chat": [
+          "The capital of Bulgaria is Sofia.",
+          "We are told that pens are sold at **3 for $2**.\n\nStep 1: Find the cost of 1 pen.  \nCost of 3 pens = $2 → Cost of 1 pen = $2 ÷ 3 = $2/3 ≈ $0.67 (but we'll keep it exact for accuracy).\n\nStep 2: Find the",
+          "Quantization of a neural network is the process of reducing the precision of the model's weights and activations (e.g., from 32-bit floating-point to 8-bit integers) to decrease model size, speed up i"
+        ],
+        "lm_eval": {}
+      },
+      "end_utc": "2026-12-08T07:36:18+00:00",
+      "seconds": 100.1
+    },
+    "kld_check": {
+      "start_utc": "2026-12-08T07:36:18+00:00",
+      "state": "ok",
+      "result": {
+        "ppl_f16_base_s": 25.0,
+        "ppl_q4km_kld_s": 40.0,
+        "kld_base_bytes": 1642692564,
+        "kld_tail": "1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | \n0.10.371.657 I kl_divergence: computing over 8 chunks, n_ctx=2048, batch_size=2048, n_seq=1\n0.13.029.097 I kl_divergence: 2.66 seconds per pass - ETA 0.35 minutes\n\nchunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p\n   1      31.3322 ±    4.3393      -0.13983 ±    0.05367       0.49704 ±    0.05827    12.225 ±  0.957 %    79.374 ±  1.266 %\n   2      29.5657 ±    2.7264      -0.07617 ±    0.03071       0.35365 ±    0.03318    10.458 ±  0.633 %    82.209 ±  0.846 %\n   3      29.8963 ±    2.2591      -0.05861 ±    0.02354       0.33583 ±    0.02624    10.229 ±  0.528 %    82.372 ±  0.688 %\n   4      25.9314 ±    1.6532      -0.07469 ±    0.01978       0.32410 ±    0.02321     9.999 ±  0.463 %    83.675 ±  0.578 %\n   5      24.5501 ±    1.3918      -0.05327 ±    0.01761       0.31904 ±    0.02114    10.326 ±  0.416 %    84.008 ±  0.513 %\n   6      19.6778 ±    0.9935      -0.05507 ±    0.01560       0.29343 ±    0.01799    10.396 ±  0.373 %    84.360 ±  0.464 %\n   7      18.1363 ±    0.8298      -0.04316 ±    0.01381       0.27310 ±    0.01571    10.415 ±  0.346 %    85.072 ±  0.421 %\n   8      17.4676 ±    0.7381      -0.03774 ±    0.01272       0.26682 ±    0.01419    10.262 ±  0.313 %    84.995 ±  0.395 %\n\n====== Perplexity statistics ======\nMean PPL(Q)                   :  17.467604 ±   0.738081\nMean PPL(base)                :  18.139494 ±   0.776173\nCor(ln(PPL(Q)), ln(PPL(base))):  95.53%\nMean ln(PPL(Q)/PPL(base))     :  -0.037744 ±   0.012721\nMean PPL(Q)/PPL(base)         :   0.962960 ±   0.012249\nMean PPL(Q)-PPL(base)         :  -0.671890 ±   0.229416\n\n====== KL divergence statistics ======\nMean    KLD:   0.266823 ±   0.014190\nMaximum KLD:  28.307817\n99.9%   KLD:  17.507223\n99.0%   KLD:   5.302209\n95.0%   KLD:   0.727025\n90.0%   KLD:   0.342803\nMedian  KLD:   0.037108\n10.0%   KLD:   0.000342\n 5.0%   KLD:   0.000085\n 1.0%   KLD:   0.000008\n 0.1%   KLD:   0.000000\nMinimum KLD:  -0.000001\n\n====== Token probability statistics ======\nMean    Δp: -0.329 ± 0.113 %\nMaximum Δp: 99.982%\n99.9%   Δp: 95.009%\n99.0%   Δp: 32.021%\n95.0%   Δp: 11.224%\n90.0%   Δp:  5.083%\n75.0%   Δp:  0.430%\nMedian  Δp: -0.002%\n25.0%   Δp: -0.983%\n10.0%   Δp: -6.787%\n 5.0%   Δp: -13.096%\n 1.0%   Δp: -34.358%\n 0.1%   Δp: -71.608%\nMinimum Δp: -99.780%\nRMS Δp    : 10.262 ± 0.313 %\nSame top p: 84.995 ± 0.395 %\n\n"
+      },
+      "end_utc": "2026-12-08T07:37:23+00:00",
+      "seconds": 65.2
+    }
+  },
+  "elapsed_s": 1730,
+  "finished_utc": "2026-12-08T07:37:24+00:00",
+  "overall": "ok"
+}

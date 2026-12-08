@@ -1,0 +1,52 @@
+{
+  "step": "04_pilot_gpu",
+  "run": "2026-12-07_04_pilot_gpu_4",
+  "kernel_id": "jint3x/qc-04-pilot-gpu",
+  "code_commit": "9e67284b088e7cb27e061737e7737103a49648fb",
+  "prepared_utc": "2026-12-07T16:01:34+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-07T16:01:34+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "2104.315.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-07T16:01:34+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": 3600,
+  "push_output": "Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
+  "kernel_version": 4,
+  "final_status": "ERROR",
+  "finished_seen_utc": "2026-12-07T16:02:43+00:00",
+  "fetch_output_tail": "Downloading experiment.yaml to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small/experiment.yaml\nDownloading run.log to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small/logs\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small/logs/run.log\nDownloading pilot_versions.json to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small/pilot_versions.json\nDownloading status.json to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small\n\nOutput file downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/small/status.json\nKernel log downloaded to /home/user/quantization_coursework/runs/2026-12-07_04_pilot_gpu_4/output/qc-04-pilot-gpu.log \n\n  0%|          | 0.00/10.2k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10.2k/10.2k [00:00<00:00, 12.6MB/s]\n\n  0%|          | 0.00/294 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 294/294 [00:00<00:00, 1.57MB/s]\n\n  0%|          | 0.00/836 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 836/836 [00:00<00:00, 3.90MB/s]\n\n  0%|          | 0.00/128 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 128/128 [00:00<00:00, 870kB/s]\n",
+  "quota_after": {
+    "queried_utc": "2026-12-07T16:02:51+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "2116.987.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "fetched_utc": "2026-12-07T16:02:51+00:00",
+  "gpu_quota_used_s": 12.7,
+  "outcome": "NameError 'repo_dir' in _run_tasks (introduced when the task list was moved into a function); fail-fast ended the session after 4 s. Fixed; pyflakes + tools/dryrun_pilot.py now run in kaggle_run.py prepare."
+}

@@ -1,0 +1,38 @@
+run,step,kernel,kernel_version,code_commit,accelerator,overall,outcome_note,started_utc,wall_s,used_for_final_data
+2026-12-07_03_prep_cpu_1,03_prep_cpu,jint3x/qc-03-prep-cpu,1,7f816153b8,CPU,ok,,2026-12-07T13:56:19+00:00,934.0,True
+2026-12-07_04_pilot_gpu_1,04_pilot_gpu,jint3x/qc-04-pilot-gpu,1,1ee23b400f,NvidiaTeslaT4,,,,,False
+2026-12-07_04_pilot_gpu_10,04_pilot_gpu,jint3x/qc-04-pilot-gpu,11,7fddb097a2,NvidiaTeslaT4,failed,"fail-fast stop at gguf_small after 2008 s: cached llama-quantize not executable (exit 126, Permission denied; exec bit lost in kernel output). vllm_bf16, hf_ppl_bf16, awq_3b OK. CUDA build killed at 52% (too slow in a GPU session).",2026-12-07T16:32:14+00:00,2008.0,False
+2026-12-07_04_pilot_gpu_11,04_pilot_gpu,jint3x/qc-04-pilot-gpu,12,e8bb0b6863,NvidiaTeslaT4,,cancelled,,,False
+2026-12-07_04_pilot_gpu_12,04_pilot_gpu,jint3x/qc-04-pilot-gpu,13,a96eb1066d,NvidiaTeslaT4,,not_started,,,False
+2026-12-07_04_pilot_gpu_13,04_pilot_gpu,jint3x/qc-04-pilot-gpu,14,141f2f193e,NvidiaTeslaT4,,cancelled,,,False
+2026-12-07_04_pilot_gpu_14,04_pilot_gpu,jint3x/qc-04-pilot-gpu,15,4be50c51a5,NvidiaTeslaT4,failed,failed,2026-12-07T18:26:26+00:00,58.0,False
+2026-12-07_04_pilot_gpu_15,04_pilot_gpu,jint3x/qc-04-pilot-gpu,16,50cfd87b43,NvidiaTeslaT4,,cancelled,,,False
+2026-12-07_04_pilot_gpu_16,04_pilot_gpu,jint3x/qc-04-pilot-gpu,17,887518fadf,NvidiaTeslaT4,ok,ok,2026-12-07T18:33:46+00:00,1599.0,False
+2026-12-07_04_pilot_gpu_2,04_pilot_gpu,jint3x/qc-04-pilot-gpu,2,ec0c135fb8,NvidiaTeslaT4,partial,"partial: environments OK; vllm_bf16 timeout (FUSE mmap loading), hf_ppl OOM (leftover vLLM workers), awq_3b FP16 loss overflow, gguf convert missing conversion/, CUDA build libcuda not found. See JOURNAL.md.",2026-12-07T14:48:02+00:00,2086.0,False
+2026-12-07_04_pilot_gpu_3,04_pilot_gpu,jint3x/qc-04-pilot-gpu,3,38a68f76cd,NvidiaTeslaT4,,,,,False
+2026-12-07_04_pilot_gpu_4,04_pilot_gpu,jint3x/qc-04-pilot-gpu,4,9e67284b08,NvidiaTeslaT4,,NameError 'repo_dir' in _run_tasks (introduced when the task list was moved into a function); fail-fast ended the session after 4 s. Fixed; pyflakes + tools/dryrun_pilot.py now run in kaggle_run.py prepare.,2026-12-07T16:01:44+00:00,,False
+2026-12-07_04_pilot_gpu_5,04_pilot_gpu,jint3x/qc-04-pilot-gpu,5,638727e2de,NvidiaTeslaT4,,,,,False
+2026-12-07_04_pilot_gpu_6,04_pilot_gpu,jint3x/qc-04-pilot-gpu,6,7078dfce37,NvidiaTeslaT4,failed,"fail-fast stop after 316 s: llama.cpp CUDA build failed at CMake configure (libcuda not found: it is in /usr/local/nvidia/lib64, on LD_LIBRARY_PATH only). Setup OK: venvs 84/69/10 s, 3B download 220 MB/s, BF16 copy to /tmp 100 s (168 MB/s), /tmp free 2.6 TB.",2026-12-07T16:11:58+00:00,316.0,False
+2026-12-07_04_pilot_gpu_7,04_pilot_gpu,jint3x/qc-04-pilot-gpu,7,e389d6669d,NvidiaTeslaT4,,,,,False
+2026-12-07_04_pilot_gpu_8,04_pilot_gpu,jint3x/qc-04-pilot-gpu,8,213f010702,NvidiaTeslaT4,,,,,False
+2026-12-07_04_pilot_gpu_9,04_pilot_gpu,jint3x/qc-04-pilot-gpu,9,f2c2fa36e5,NvidiaTeslaT4,,,,,False
+2026-12-07_04b_llamacpp_cuda_1,04b_llamacpp_cuda,jint3x/qc-04b-llamacpp-cuda,1,d367371d4e,CPU,ok,,2026-12-07T17:16:27+00:00,2016.0,False
+2026-12-08_05a_quantize_awq_1,05a_quantize_awq,jint3x/qc-05a-quantize-awq,1,bb7027a96a,NvidiaTeslaT4,,,,,False
+2026-12-08_05a_quantize_awq_2,05a_quantize_awq,jint3x/qc-05a-quantize-awq,2,47543a829a,NvidiaTeslaT4,failed,,2026-12-08T07:14:39+00:00,378.0,False
+2026-12-08_05a_quantize_awq_3,05a_quantize_awq,jint3x/qc-05a-quantize-awq,3,5368665a67,NvidiaTeslaT4,,,,,False
+2026-12-08_05a_quantize_awq_4,05a_quantize_awq,jint3x/qc-05a-quantize-awq,4,cc8a97b64d,NvidiaTeslaT4,ok,,2026-12-08T07:28:26+00:00,7594.0,True
+2026-12-08_05b_quantize_gguf_1,05b_quantize_gguf,jint3x/qc-05b-quantize-gguf,1,bb7027a96a,NvidiaTeslaT4,ok,,2026-12-08T07:08:34+00:00,1729.0,True
+2026-12-08_06_eval_hellaswag_1,06_eval_hellaswag,jint3x/qc-06-eval-hellaswag,1,d902b9d72b,NvidiaTeslaT4,,cancelled by the owner while queued (stuck in queue); re-pushed as run 2,,,False
+2026-12-08_06_eval_hellaswag_2,06_eval_hellaswag,jint3x/qc-06-eval-hellaswag,2,74683da563,NvidiaTeslaT4,ok,,2026-12-08T12:16:21+00:00,2029.0,True
+2026-12-08_06_eval_hfppl_1,06_eval_hfppl,jint3x/qc-06-eval-hfppl,1,4c5335cb5d,NvidiaTeslaT4,,cancelled by the owner while queued; re-pushed as run 2,,,False
+2026-12-08_06_eval_hfppl_2,06_eval_hfppl,jint3x/qc-06-eval-hfppl,2,922f3661b6,NvidiaTeslaT4,partial,,2026-12-08T12:55:02+00:00,1030.0,False
+2026-12-08_06_eval_hfppl_3,06_eval_hfppl,jint3x/qc-06-eval-hfppl,3,5be32a01a9,NvidiaTeslaT4,partial,,2026-12-08T13:20:48+00:00,1077.0,False
+2026-12-08_06_eval_hfppl_4,06_eval_hfppl,jint3x/qc-06-eval-hfppl,4,60ef13d491,NvidiaTeslaT4,ok,,2026-12-08T13:44:29+00:00,1738.0,True
+2026-12-08_06_eval_q4km_1,06_eval_q4km,jint3x/qc-06-eval-q4km,1,12f3083baa,NvidiaTeslaT4,partial,,2026-12-08T08:40:39+00:00,5826.0,True
+2026-12-08_06_eval_vllm_1,06_eval_vllm,jint3x/qc-06-eval-vllm,1,a3f861de84,NvidiaTeslaT4,,AWQ MMLU killed by the 3600 s per-benchmark limit at 3191/4560 prompts (my mistake); AWQ HellaSwag acc_norm 0.740 and GSM8K 0.736/0.768 completed (scores in owner_console_log.txt); owner asked to cancel the run during BF16 MMLU (2026-12-08 ~14:20 UTC); rerun as 06_eval_vllmawq + 06_eval_vllmbf16 without time limits,,,False
+2026-12-08_06_eval_vllmawq_1,06_eval_vllmawq,jint3x/qc-06-eval-vllmawq,1,91f33b8a63,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 2,,,False
+2026-12-08_06_eval_vllmawq_2,06_eval_vllmawq,jint3x/qc-06-eval-vllmawq,2,e2f2c66981,NvidiaTeslaT4,,,,,True
+2026-12-08_06_eval_vllmbf16_1,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,1,91f33b8a63,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 2,,,False
+2026-12-08_06_eval_vllmbf16_2,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,2,e2f2c66981,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 3,,,False
+2026-12-08_06_eval_vllmbf16_3,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,3,48d70a46d2,NvidiaTeslaT4,,cancelled by the owner while stuck in the queue; re-pushed as run 4,,,False
+2026-12-08_06_eval_vllmbf16_4,06_eval_vllmbf16,jint3x/qc-06-eval-vllmbf16,4,457a52724d,NvidiaTeslaT4,ok,,2026-12-08T14:25:50+00:00,3672.0,True

@@ -1,0 +1,206 @@
+{
+  "step": "04_pilot_gpu",
+  "started_utc": "2026-12-07T14:48:02+00:00",
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-07T14:48:02+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "ec0c135fb8992b271828e1eb741c9f92e9509e25",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-07T14:48:21+00:00",
+      "seconds": 18.7
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-07T14:48:21+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "llama_src": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src",
+        "llama_cpu_bin": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/cpu/bin",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-07T14:48:23+00:00",
+      "seconds": 1.8
+    },
+    "cuda_build_start": {
+      "start_utc": "2026-12-07T14:48:23+00:00",
+      "state": "ok",
+      "result": {
+        "nvcc": "/usr/local/cuda/bin/nvcc",
+        "nvcc_version": "Build cuda_13.0.r13.0/compiler.36424714_0",
+        "flags": "-DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc"
+      },
+      "end_utc": "2026-12-07T14:48:23+00:00",
+      "seconds": 0.0
+    },
+    "install_uv": {
+      "start_utc": "2026-12-07T14:48:23+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 4.9
+      },
+      "end_utc": "2026-12-07T14:48:27+00:00",
+      "seconds": 4.9
+    },
+    "eval_variant": {
+      "start_utc": "2026-12-07T14:48:27+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "chosen": "cu130",
+        "min_driver": 580,
+        "torch_backend": "cu130",
+        "pkgs": [
+          "vllm==0.34.0",
+          "vllm-gguf-plugin==0.0.5",
+          "lm-eval==0.4.13",
+          "pyyaml"
+        ]
+      },
+      "end_utc": "2026-12-07T14:48:27+00:00",
+      "seconds": 0.0
+    },
+    "venv_eval": {
+      "start_utc": "2026-12-07T14:48:27+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 0.2,
+        "install_s": 123.0,
+        "torch_check": "2.14.0+cu130 13.0 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 234
+      },
+      "end_utc": "2026-12-07T14:50:36+00:00",
+      "seconds": 128.4
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-07T14:50:36+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 0.1,
+        "install_s": 39.2,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78
+      },
+      "end_utc": "2026-12-07T14:51:19+00:00",
+      "seconds": 43.4
+    },
+    "venv_convert": {
+      "start_utc": "2026-12-07T14:51:19+00:00",
+      "state": "ok",
+      "result": {
+        "create_s": 0.1,
+        "install_s": 4.9
+      },
+      "end_utc": "2026-12-07T14:51:24+00:00",
+      "seconds": 5.1
+    },
+    "mount_read_speed": {
+      "start_utc": "2026-12-07T14:51:24+00:00",
+      "state": "ok",
+      "result": {
+        "file": "model-00001-of-00004.safetensors",
+        "bytes": 5335320208,
+        "seconds": 21.2,
+        "mb_per_s": 240.2
+      },
+      "end_utc": "2026-12-07T14:51:46+00:00",
+      "seconds": 21.2
+    },
+    "download_small_model": {
+      "start_utc": "2026-12-07T14:51:46+00:00",
+      "state": "ok",
+      "result": {
+        "bytes": 7329314516,
+        "s": 29.4,
+        "mb_per_s": 237.7
+      },
+      "end_utc": "2026-12-07T14:52:16+00:00",
+      "seconds": 30.2
+    },
+    "vllm_bf16": {
+      "start_utc": "2026-12-07T14:52:16+00:00",
+      "state": "failed",
+      "error": "TimeoutExpired('/tmp/venv-eval/bin/python -m quantlab.probes.vllm_probe --model /kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16 --out /kaggle/working/small/probes --name bf16 --tp 2 --lm-eval', 1499.9999826170001)",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 75, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 213, in probe\n    r = run_logged(ctx, name, f\"/tmp/venv-{venv}/bin/python -m quantlab.probes.{module} {args}\", timeout=timeout)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 83, in run_logged\n    p = subprocess.run(cmd, shell=True, cwd=cwd, env=ctx.envvars, stdout=f, stderr=subprocess.STDOUT,\n                       timeout=timeout)\n  File \"/usr/lib/python3.13/subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1223, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 2181, in _communicate\n    self.wait(timeout=self._remaining_time(endtime))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1281, in wait\n    return self._wait(timeout=timeout)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 2078, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '/tmp/venv-eval/bin/python -m quantlab.probes.vllm_probe --model /kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16 --out /kaggle/working/small/probes --name bf16 --tp 2 --lm-eval' timed out after 1500 seconds\n",
+      "end_utc": "2026-12-07T15:17:16+00:00",
+      "seconds": 1500.0
+    },
+    "hf_ppl_bf16": {
+      "start_utc": "2026-12-07T15:17:16+00:00",
+      "state": "failed",
+      "error": "RuntimeError('hf_ppl_bf16 failed (exit 1) after 19.6s:\\npu/cache/granite-4.2-8b-bf16 --out /kaggle/working/small/probes --name bf16 --windows 4\\nError in sitecustomize; set PYTHONVERBOSE for traceback:\\nModuleNotFoundError: No module named \\'wrapt\\'\\n[W1207 15:17:32.289341734 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8793358336 bytes (free: 6395002880, total: 15636037632).\\n[W1207 15:17:32.289712712 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8793358336 bytes (free: 6395002880, total: 15636037632).\\nTraceback (most recent call last):\\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"/tmp/repo/src/quantlab/probes/hf_ppl_probe.py\", line 109, in <module>\\n    main()\\n    ~~~~^^\\n  File \"/tmp/repo/src/quantlab/probes/hf_ppl_probe.py\", line 43, in main\\n    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.float16, device_map=\"auto\",\\n                                                 max_memory={0: \"14GiB\", 1: \"14GiB\", \"cpu\": \"24GiB\"})\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/models/auto/auto_factory.py\", line 406, in from_pretrained\\n    return model_class.from_pretrained(\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 4353, in from_pretrained\\n    loading_info, disk_offload_index = cls._load_pretrained_model(\\n                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        model, state_dict, checkpoint_files, load_config\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 4435, in _load_pretrained_model\\n    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 5148, in caching_allocator_warmup\\n    _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)\\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.19 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.96 GiB is free. Process 1535 has 8.50 GiB memory in use. Including non-PyTorch memory, this process has 102.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 75, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 213, in probe\n    r = run_logged(ctx, name, f\"/tmp/venv-{venv}/bin/python -m quantlab.probes.{module} {args}\", timeout=timeout)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 88, in run_logged\n    raise RuntimeError(f\"{name} failed (exit {p.returncode}) after {took}s:\\n{tail}\")\nRuntimeError: hf_ppl_bf16 failed (exit 1) after 19.6s:\npu/cache/granite-4.2-8b-bf16 --out /kaggle/working/small/probes --name bf16 --windows 4\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'\n[W1207 15:17:32.289341734 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8793358336 bytes (free: 6395002880, total: 15636037632).\n[W1207 15:17:32.289712712 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8793358336 bytes (free: 6395002880, total: 15636037632).\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/repo/src/quantlab/probes/hf_ppl_probe.py\", line 109, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/repo/src/quantlab/probes/hf_ppl_probe.py\", line 43, in main\n    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.float16, device_map=\"auto\",\n                                                 max_memory={0: \"14GiB\", 1: \"14GiB\", \"cpu\": \"24GiB\"})\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/models/auto/auto_factory.py\", line 406, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 4353, in from_pretrained\n    loading_info, disk_offload_index = cls._load_pretrained_model(\n                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        model, state_dict, checkpoint_files, load_config\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 4435, in _load_pretrained_model\n    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/transformers/modeling_utils.py\", line 5148, in caching_allocator_warmup\n    _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.19 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.96 GiB is free. Process 1535 has 8.50 GiB memory in use. Including non-PyTorch memory, this process has 102.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n\n",
+      "end_utc": "2026-12-07T15:17:35+00:00",
+      "seconds": 19.6
+    },
+    "awq_3b": {
+      "start_utc": "2026-12-07T15:17:35+00:00",
+      "state": "failed",
+      "error": "RuntimeError('awq_3b failed (exit 1) after 299.5s:\\nne 297, in apply_recipe_modifiers\\n    pipeline(\\n    ~~~~~~~~^\\n        self.model,\\n        ^^^^^^^^^^^\\n        calibration_dataloader,\\n        ^^^^^^^^^^^^^^^^^^^^^^^\\n        self.dataset_args,\\n        ^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/independent/pipeline.py\", line 45, in __call__\\n    pipeline(model, dataloader, dataset_args)\\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/sequential/helpers.py\", line 686, in wrapper\\n    return func(*args, **kwargs)\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/sequential/pipeline.py\", line 299, in __call__\\n    LifecycleCallbacks.sequential_epoch_end(modules)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session_functions.py\", line 165, in sequential_epoch_end\\n    return cls.event(EventType.SEQUENTIAL_EPOCH_END, modules=modules, **kwargs)\\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session_functions.py\", line 91, in event\\n    return active_session().event(event_type, **kwargs)\\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session.py\", line 181, in event\\n    mod_data = self._lifecycle.event(\\n        event_type=event_type, batch_data=batch_data, loss=loss, **kwargs\\n    )\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/lifecycle.py\", line 204, in event\\n    data = mod.update_event(state=self.state, event=event, **kwargs)\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/modifier.py\", line 144, in update_event\\n    self.on_sequential_epoch_end(state, event, **kwargs)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 250, in on_sequential_epoch_end\\n    self._apply_smoothing(state.model)\\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\\n    return func(*args, **kwargs)\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 544, in _apply_smoothing\\n    best_scales = self._compute_best_scale(\\n        mapping, fp16_outputs, orig_layer_weights\\n    )\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 731, in _compute_best_scale\\n    raise Exception(\\n    ...<4 lines>...\\n    )\\nException: No finite loss was found in best scalesgrid search. This typically means NaN values are appearing in the forward pass of the parent module. If you encounter this error, raise an issue at https://github.com/vllm-project/llm-compressor/issues\\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 75, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 213, in probe\n    r = run_logged(ctx, name, f\"/tmp/venv-{venv}/bin/python -m quantlab.probes.{module} {args}\", timeout=timeout)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 88, in run_logged\n    raise RuntimeError(f\"{name} failed (exit {p.returncode}) after {took}s:\\n{tail}\")\nRuntimeError: awq_3b failed (exit 1) after 299.5s:\nne 297, in apply_recipe_modifiers\n    pipeline(\n    ~~~~~~~~^\n        self.model,\n        ^^^^^^^^^^^\n        calibration_dataloader,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n        self.dataset_args,\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/independent/pipeline.py\", line 45, in __call__\n    pipeline(model, dataloader, dataset_args)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/sequential/helpers.py\", line 686, in wrapper\n    return func(*args, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/pipelines/sequential/pipeline.py\", line 299, in __call__\n    LifecycleCallbacks.sequential_epoch_end(modules)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session_functions.py\", line 165, in sequential_epoch_end\n    return cls.event(EventType.SEQUENTIAL_EPOCH_END, modules=modules, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session_functions.py\", line 91, in event\n    return active_session().event(event_type, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/session.py\", line 181, in event\n    mod_data = self._lifecycle.event(\n        event_type=event_type, batch_data=batch_data, loss=loss, **kwargs\n    )\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/core/lifecycle.py\", line 204, in event\n    data = mod.update_event(state=self.state, event=event, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/modifier.py\", line 144, in update_event\n    self.on_sequential_epoch_end(state, event, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 250, in on_sequential_epoch_end\n    self._apply_smoothing(state.model)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 544, in _apply_smoothing\n    best_scales = self._compute_best_scale(\n        mapping, fp16_outputs, orig_layer_weights\n    )\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/llmcompressor/modifiers/transform/awq/base.py\", line 731, in _compute_best_scale\n    raise Exception(\n    ...<4 lines>...\n    )\nException: No finite loss was found in best scalesgrid search. This typically means NaN values are appearing in the forward pass of the parent module. If you encounter this error, raise an issue at https://github.com/vllm-project/llm-compressor/issues\n\n",
+      "end_utc": "2026-12-07T15:22:35+00:00",
+      "seconds": 299.5
+    },
+    "wikitext_txt": {
+      "start_utc": "2026-12-07T15:22:35+00:00",
+      "state": "ok",
+      "result": {
+        "chars": 1294336
+      },
+      "end_utc": "2026-12-07T15:22:41+00:00",
+      "seconds": 6.3
+    },
+    "gguf_small": {
+      "start_utc": "2026-12-07T15:22:41+00:00",
+      "state": "failed",
+      "error": "RuntimeError('gguf_small failed (exit 1) after 6.8s:\\n$ PYTHONPATH=/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/gguf-py /tmp/venv-convert/bin/python /kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py /tmp/granite-4.2-3b --outtype f16 --outfile /tmp/g3b-f16.gguf\\nError in sitecustomize; set PYTHONVERBOSE for traceback:\\nModuleNotFoundError: No module named \\'wrapt\\'\\nTraceback (most recent call last):\\n  File \"/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py\", line 18, in <module>\\n    from conversion import (\\n    ...<8 lines>...\\n    )\\nModuleNotFoundError: No module named \\'conversion\\'\\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 75, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 230, in gguf_small\n    r1 = run_logged(ctx, \"gguf_small\", conv)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 88, in run_logged\n    raise RuntimeError(f\"{name} failed (exit {p.returncode}) after {took}s:\\n{tail}\")\nRuntimeError: gguf_small failed (exit 1) after 6.8s:\n$ PYTHONPATH=/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/gguf-py /tmp/venv-convert/bin/python /kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py /tmp/granite-4.2-3b --outtype f16 --outfile /tmp/g3b-f16.gguf\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'\nTraceback (most recent call last):\n  File \"/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/llama.cpp/src/convert_hf_to_gguf.py\", line 18, in <module>\n    from conversion import (\n    ...<8 lines>...\n    )\nModuleNotFoundError: No module named 'conversion'\n\n",
+      "end_utc": "2026-12-07T15:22:48+00:00",
+      "seconds": 6.8
+    },
+    "cuda_build_finish": {
+      "start_utc": "2026-12-07T15:22:48+00:00",
+      "state": "failed",
+      "error": "RuntimeError('CUDA build failed; see logs/llama_cpp_cuda_build.log')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 75, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/pilot_gpu.py\", line 140, in finish_cuda_build\n    raise RuntimeError(\"CUDA build failed; see logs/llama_cpp_cuda_build.log\")\nRuntimeError: CUDA build failed; see logs/llama_cpp_cuda_build.log\n",
+      "end_utc": "2026-12-07T15:22:48+00:00",
+      "seconds": 0.0
+    },
+    "llama_cuda_tests": {
+      "start_utc": "2026-12-07T15:22:48+00:00",
+      "state": "ok",
+      "result": {
+        "skipped": "CUDA build not available"
+      },
+      "end_utc": "2026-12-07T15:22:48+00:00",
+      "seconds": 0.0
+    }
+  },
+  "elapsed_s": 2086,
+  "finished_utc": "2026-12-07T15:22:48+00:00",
+  "overall": "partial"
+}

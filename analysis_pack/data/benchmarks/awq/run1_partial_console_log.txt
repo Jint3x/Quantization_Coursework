@@ -1,0 +1,28 @@
+# Kaggle console log of qc-06-eval-vllm v1 up to 14:03 UTC, as pasted by the owner on 2026-12-08
+# (the API returns no log while a kernel runs; the run was cancelled by the owner afterwards, so this
+# is the only record of the AWQ HellaSwag / GSM8K scores of run 1). The long tqdm error text of the
+# killed AWQ MMLU task is shortened to its last progress line.
+1.1s	0	$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo && git -C /tmp/repo checkout -q a3f861de8430d1352e5ed09f4ff680d046ef434d
+13.3s	19	2026-12-08T12:34:56 INFO === task environment: ok (10.3s)
+15.0s	21	2026-12-08T12:34:58 INFO === task locate_cache: ok (1.7s)
+59.7s	23	2026-12-08T12:35:43 INFO === task locate_awq: ok (44.7s)
+64.8s	29	2026-12-08T12:35:48 INFO === task install_uv: ok (5.1s)
+162.3s	43	2026-12-08T12:37:25 INFO === task venv_eval: ok (97.5s)
+162.3s	44	2026-12-08T12:37:25 INFO === task awq_mmlu_5shot: start
+367.4s	49	2026-12-08T12:40:51 INFO [awq_mmlu_5shot] QL_STAGE loaded 200.7
+367.4s	50	2026-12-08T12:40:51 INFO [awq_mmlu_5shot] QL_STAGE mmlu_5shot started (quantization compressed-tensors, tp 1)
+3764.7s	59	2026-12-08T13:37:28 WARNING killed leftover GPU processes: ['324, 13786']
+3764.7s	60	2026-12-08T13:37:28 ERROR === task awq_mmlu_5shot FAILED: RuntimeError('awq_mmlu_5shot stopped early after 3601.2s: timeout 3600s ... Processed prompts:  70%|██████▉   | 3191/4560 [54:14<09:58,  2.29it/s, est. speed input: 728.44 toks/s, output: 0.98 toks/s] ... [killed after 3601s: timeout 3600s]')
+3764.7s	61	2026-12-08T13:37:28 INFO === task awq_mmlu_5shot: failed (3602.4s)
+3764.7s	62	2026-12-08T13:37:28 INFO === task awq_hellaswag_0shot: start
+3869.8s	67	2026-12-08T13:39:13 INFO [awq_hellaswag_0shot] QL_STAGE loaded 99.1
+3869.8s	68	2026-12-08T13:39:13 INFO [awq_hellaswag_0shot] QL_STAGE hellaswag_0shot started (quantization compressed-tensors, tp 1)
+4179.8s	69	2026-12-08T13:44:23 INFO [awq_hellaswag_0shot] QL_STAGE hellaswag_0shot done in 311.1 s: {"hellaswag": {"name": "hellaswag", "alias": "hellaswag", "sample_len": 1000, "acc,none": 0.57, "acc_stderr,none": 0.01566350361015521, "acc_norm,none": 0.74, "acc_norm_stderr,none": 0.013877773329774218}}
+4184.9s	74	2026-12-08T13:44:28 INFO === task awq_hellaswag_0shot: ok (420.2s)
+4315.0s	80	2026-12-08T13:46:38 INFO [awq_gsm8k_cot_chat] QL_STAGE loaded 125.5
+4315.0s	81	2026-12-08T13:46:38 INFO [awq_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat started (quantization compressed-tensors, tp 1)
+4990.0s	82	2026-12-08T13:57:53 INFO [awq_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat done in 672.5 s: {"gsm8k_cot": {"name": "gsm8k_cot", "alias": "gsm8k_cot", "sample_len": 250, "exact_match,strict-match": 0.736, "exact_match_stderr,strict-match": 0.027934518957690908, "exact_match,flexible-extract": 0.768, "exact_match_stderr,flexible-extract": 0.026750070374865164}}
+4995.1s	87	2026-12-08T13:57:58 INFO === task awq_gsm8k_cot_chat: ok (810.2s)
+5095.3s	93	2026-12-08T13:59:38 INFO === task copy_bf16_local: ok (100.1s)
+5305.3s	99	2026-12-08T14:03:09 INFO [bf16_mmlu_5shot] QL_STAGE loaded 205.4
+5305.3s	100	2026-12-08T14:03:09 INFO [bf16_mmlu_5shot] QL_STAGE mmlu_5shot started (quantization None, tp 2)

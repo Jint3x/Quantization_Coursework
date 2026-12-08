@@ -1,0 +1,123 @@
+{
+  "step": "05a_quantize_awq",
+  "started_utc": "2026-12-08T07:14:39+00:00",
+  "fail_fast": true,
+  "tasks": {
+    "environment": {
+      "start_utc": "2026-12-08T07:14:39+00:00",
+      "state": "ok",
+      "result": {
+        "git_commit": "47543a829aece8b77a63f1fedd0c0663d44632d6",
+        "gpus": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130"
+      },
+      "end_utc": "2026-12-08T07:14:48+00:00",
+      "seconds": 8.7
+    },
+    "locate_cache": {
+      "start_utc": "2026-12-08T07:14:48+00:00",
+      "state": "ok",
+      "result": {
+        "bf16": "/kaggle/input/notebooks/jint3x/qc-03-prep-cpu/cache/granite-4.2-8b-bf16",
+        "bf16_files": [
+          ".gitattributes",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "granite_thinking_parser.py",
+          "merges.txt",
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors",
+          "model.safetensors.index.json",
+          "model.sig",
+          "special_tokens_map.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "end_utc": "2026-12-08T07:14:49+00:00",
+      "seconds": 1.2
+    },
+    "copy_bf16_local": {
+      "start_utc": "2026-12-08T07:14:49+00:00",
+      "state": "ok",
+      "result": {
+        "tmp_free_gb_before": 2698.4,
+        "tmp_total_gb": 8758.4,
+        "bytes": 17593025016,
+        "seconds": 100.1,
+        "mb_per_s": 167.5,
+        "tmp_free_gb_after": 2680.8
+      },
+      "end_utc": "2026-12-08T07:16:29+00:00",
+      "seconds": 100.1
+    },
+    "install_uv": {
+      "start_utc": "2026-12-08T07:16:29+00:00",
+      "state": "ok",
+      "result": {
+        "seconds": 5.0
+      },
+      "end_utc": "2026-12-08T07:16:35+00:00",
+      "seconds": 5.1
+    },
+    "venv_quant": {
+      "start_utc": "2026-12-08T07:16:35+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 55.0,
+        "torch_check": "2.13.0+cu129 12.9 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 78,
+        "pkgs": [
+          "llmcompressor==0.15.0",
+          "pyyaml"
+        ],
+        "torch_backend": "cu129",
+        "min_driver": 525
+      },
+      "end_utc": "2026-12-08T07:17:44+00:00",
+      "seconds": 69.0
+    },
+    "venv_eval": {
+      "start_utc": "2026-12-08T07:17:44+00:00",
+      "state": "ok",
+      "result": {
+        "driver_major": 580,
+        "create_s": 5.0,
+        "install_s": 85.0,
+        "torch_check": "2.14.0+cu130 13.0 True 2\nError in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'",
+        "packages": 232,
+        "pkgs": [
+          "vllm==0.34.0",
+          "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+          "pyyaml"
+        ],
+        "torch_backend": "cu130",
+        "min_driver": 580
+      },
+      "end_utc": "2026-12-08T07:19:21+00:00",
+      "seconds": 97.9
+    },
+    "awq_quantize": {
+      "start_utc": "2026-12-08T07:19:21+00:00",
+      "state": "failed",
+      "error": "RuntimeError('awq_quantize failed (exit 1) after 95.0s:\\n��███▊    | 212/363 [00:45<00:26,  5.67it/s]\\rLoading weights:  61%|██████    | 220/363 [00:46<00:25,  5.60it/s]\\rLoading weights:  61%|██████    | 222/363 [00:46<00:23,  5.89it/s]\\rLoading weights:  63%|██████▎   | 229/363 [00:48<00:24,  5.51it/s]\\rLoading weights:  64%|██████▎   | 231/363 [00:48<00:21,  6.01it/s]\\rLoading weights:  66%|██████▌   | 238/363 [00:49<00:22,  5.47it/s]\\rLoading weights:  68%|██████▊   | 247/363 [00:51<00:20,  5.66it/s]\\rLoading weights:  68%|██████▊   | 248/363 [00:51<00:20,  5.72it/s]\\rLoading weights:  71%|███████   | 256/363 [00:53<00:19,  5.53it/s]\\rLoading weights:  73%|███████▎  | 265/363 [00:54<00:17,  5.76it/s]\\rLoading weights:  74%|███████▎  | 267/363 [00:54<00:16,  5.87it/s]\\rLoading weights:  75%|███████▌  | 274/363 [00:56<00:16,  5.55it/s]\\rLoading weights:  76%|███████▌  | 276/363 [00:56<00:14,  6.11it/s]\\rLoading weights:  78%|███████▊  | 283/363 [00:57<00:14,  5.37it/s]\\rLoading weights:  80%|████████  | 292/363 [00:59<00:12,  5.62it/s]\\rLoading weights:  81%|████████  | 293/363 [00:59<00:12,  5.50it/s]\\rLoading weights:  83%|████████▎ | 301/363 [01:00<00:10,  5.78it/s]\\rLoading weights:  83%|████████▎ | 303/363 [01:01<00:10,  5.93it/s]\\rLoading weights:  85%|████████▌ | 310/363 [01:02<00:09,  5.56it/s]\\rLoading weights:  88%|████████▊ | 319/363 [01:04<00:08,  5.49it/s]\\rLoading weights:  90%|█████████ | 328/363 [01:05<00:06,  5.72it/s]\\rLoading weights:  91%|█████████ | 329/363 [01:05<00:05,  5.71it/s]\\rLoading weights:  93%|█████████▎| 337/363 [01:07<00:04,  5.61it/s]\\rLoading weights:  93%|█████████▎| 339/363 [01:07<00:04,  5.88it/s]\\rLoading weights:  95%|█████████▌| 346/363 [01:08<00:02,  5.67it/s]\\rLoading weights:  96%|█████████▌| 348/363 [01:08<00:02,  6.17it/s]\\rLoading weights:  98%|█████████▊| 355/363 [01:10<00:01,  5.51it/s]\\rLoading weights: 100%|██████████| 363/363 [01:10<00:00,  5.15it/s]\\nQL_STAGE loaded 71.3 rss=17.19GiB\\nTraceback (most recent call last):\\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\\n  File \"<frozen runpy>\", line 88, in _run_code\\n  File \"/tmp/repo/src/quantlab/jobs/awq_quantize.py\", line 261, in <module>\\n    main()\\n    ~~~~^^\\n  File \"/tmp/repo/src/quantlab/jobs/awq_quantize.py\", line 231, in main\\n    torch.cuda.reset_peak_memory_stats(i)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/cuda/memory.py\", line 396, in reset_peak_memory_stats\\n    return torch._C._cuda_resetPeakMemoryStats(device)\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\\nRuntimeError: Invalid device argument \\n')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/repo/src/quantlab/runlog.py\", line 85, in task\n    result = fn(*args, **kwargs)\n  File \"/tmp/repo/src/quantlab/steps/quantize_awq.py\", line 48, in awq_quantize\n    r = kt.run_logged(ctx, \"awq_quantize\", awq_cmd(ctx))\n  File \"/tmp/repo/src/quantlab/kaggle_tasks.py\", line 129, in run_logged\n    raise RuntimeError(f\"{name} failed (exit {p.returncode}) after {took}s:\\n{_tail(logf, 3000)}\")\nRuntimeError: awq_quantize failed (exit 1) after 95.0s:\n��███▊    | 212/363 [00:45<00:26,  5.67it/s]\rLoading weights:  61%|██████    | 220/363 [00:46<00:25,  5.60it/s]\rLoading weights:  61%|██████    | 222/363 [00:46<00:23,  5.89it/s]\rLoading weights:  63%|██████▎   | 229/363 [00:48<00:24,  5.51it/s]\rLoading weights:  64%|██████▎   | 231/363 [00:48<00:21,  6.01it/s]\rLoading weights:  66%|██████▌   | 238/363 [00:49<00:22,  5.47it/s]\rLoading weights:  68%|██████▊   | 247/363 [00:51<00:20,  5.66it/s]\rLoading weights:  68%|██████▊   | 248/363 [00:51<00:20,  5.72it/s]\rLoading weights:  71%|███████   | 256/363 [00:53<00:19,  5.53it/s]\rLoading weights:  73%|███████▎  | 265/363 [00:54<00:17,  5.76it/s]\rLoading weights:  74%|███████▎  | 267/363 [00:54<00:16,  5.87it/s]\rLoading weights:  75%|███████▌  | 274/363 [00:56<00:16,  5.55it/s]\rLoading weights:  76%|███████▌  | 276/363 [00:56<00:14,  6.11it/s]\rLoading weights:  78%|███████▊  | 283/363 [00:57<00:14,  5.37it/s]\rLoading weights:  80%|████████  | 292/363 [00:59<00:12,  5.62it/s]\rLoading weights:  81%|████████  | 293/363 [00:59<00:12,  5.50it/s]\rLoading weights:  83%|████████▎ | 301/363 [01:00<00:10,  5.78it/s]\rLoading weights:  83%|████████▎ | 303/363 [01:01<00:10,  5.93it/s]\rLoading weights:  85%|████████▌ | 310/363 [01:02<00:09,  5.56it/s]\rLoading weights:  88%|████████▊ | 319/363 [01:04<00:08,  5.49it/s]\rLoading weights:  90%|█████████ | 328/363 [01:05<00:06,  5.72it/s]\rLoading weights:  91%|█████████ | 329/363 [01:05<00:05,  5.71it/s]\rLoading weights:  93%|█████████▎| 337/363 [01:07<00:04,  5.61it/s]\rLoading weights:  93%|█████████▎| 339/363 [01:07<00:04,  5.88it/s]\rLoading weights:  95%|█████████▌| 346/363 [01:08<00:02,  5.67it/s]\rLoading weights:  96%|█████████▌| 348/363 [01:08<00:02,  6.17it/s]\rLoading weights:  98%|█████████▊| 355/363 [01:10<00:01,  5.51it/s]\rLoading weights: 100%|██████████| 363/363 [01:10<00:00,  5.15it/s]\nQL_STAGE loaded 71.3 rss=17.19GiB\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/repo/src/quantlab/jobs/awq_quantize.py\", line 261, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/repo/src/quantlab/jobs/awq_quantize.py\", line 231, in main\n    torch.cuda.reset_peak_memory_stats(i)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/tmp/venv-quant/lib/python3.13/site-packages/torch/cuda/memory.py\", line 396, in reset_peak_memory_stats\n    return torch._C._cuda_resetPeakMemoryStats(device)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\nRuntimeError: Invalid device argument \n\n",
+      "end_utc": "2026-12-08T07:20:57+00:00",
+      "seconds": 95.1
+    }
+  },
+  "overall": "failed",
+  "failed_task": "awq_quantize",
+  "finished_utc": "2026-12-08T07:20:57+00:00",
+  "elapsed_s": 377
+}

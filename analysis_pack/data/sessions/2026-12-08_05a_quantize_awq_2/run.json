@@ -1,0 +1,50 @@
+{
+  "step": "05a_quantize_awq",
+  "run": "2026-12-08_05a_quantize_awq_2",
+  "kernel_id": "jint3x/qc-05a-quantize-awq",
+  "code_commit": "47543a829aece8b77a63f1fedd0c0663d44632d6",
+  "prepared_utc": "2026-12-08T07:14:31+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-08T07:14:32+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "6576.87191.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-08T07:14:32+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": null,
+  "push_output": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05a-quantize-awq",
+  "kernel_version": 2,
+  "fetch_output_tail": " 0.00/272 [00:00<?, ?B/s]\n100%|██████████| 272/272 [00:00<00:00, 1.47MB/s]\n\n  0%|          | 0.00/2.03k [00:00<?, ?B/s]\n100%|██████████| 2.03k/2.03k [00:00<00:00, 9.81MB/s]\n\n  0%|          | 0.00/24.8k [00:00<?, ?B/s]\n100%|██████████| 24.8k/24.8k [00:00<00:00, 102MB/s]\n\n  0%|          | 0.00/629 [00:00<?, ?B/s]\n100%|██████████| 629/629 [00:00<00:00, 5.09MB/s]\n\n  0%|          | 0.00/3.16k [00:00<?, ?B/s]\n100%|██████████| 3.16k/3.16k [00:00<00:00, 17.4MB/s]\n\n  0%|          | 0.00/3.14k [00:00<?, ?B/s]\n100%|██████████| 3.14k/3.14k [00:00<00:00, 17.9MB/s]\n\n  0%|          | 0.00/207 [00:00<?, ?B/s]\n100%|██████████| 207/207 [00:00<00:00, 1.71MB/s]\n\n  0%|          | 0.00/211 [00:00<?, ?B/s]\n100%|██████████| 211/211 [00:00<00:00, 1.60MB/s]\n\n  0%|          | 0.00/2.13k [00:00<?, ?B/s]\n100%|██████████| 2.13k/2.13k [00:00<00:00, 7.87MB/s]\n\n  0%|          | 0.00/495 [00:00<?, ?B/s]\n100%|██████████| 495/495 [00:00<00:00, 3.05MB/s]\n\n  0%|          | 0.00/17.7k [00:00<?, ?B/s]\n100%|██████████| 17.7k/17.7k [00:00<00:00, 79.3MB/s]\n\n  0%|          | 0.00/4.78k [00:00<?, ?B/s]\n100%|██████████| 4.78k/4.78k [00:00<00:00, 16.8MB/s]\n\n  0%|          | 0.00/1.52k [00:00<?, ?B/s]\n100%|██████████| 1.52k/1.52k [00:00<00:00, 7.26MB/s]\n\n  0%|          | 0.00/11.3k [00:00<?, ?B/s]\n100%|██████████| 11.3k/11.3k [00:00<00:00, 40.6MB/s]\n\n  0%|          | 0.00/5.68k [00:00<?, ?B/s]\n100%|██████████| 5.68k/5.68k [00:00<00:00, 26.5MB/s]\n\n  0%|          | 0.00/142 [00:00<?, ?B/s]\n100%|██████████| 142/142 [00:00<00:00, 1.11MB/s]\n\n  0%|          | 0.00/49.0 [00:00<?, ?B/s]\n100%|██████████| 49.0/49.0 [00:00<00:00, 310kB/s]\n\n  0%|          | 0.00/7.54k [00:00<?, ?B/s]\n100%|██████████| 7.54k/7.54k [00:00<00:00, 21.6MB/s]\n\n  0%|          | 0.00/10.3k [00:00<?, ?B/s]\n100%|██████████| 10.3k/10.3k [00:00<00:00, 32.6MB/s]\n\n  0%|          | 0.00/3.88k [00:00<?, ?B/s]\n100%|██████████| 3.88k/3.88k [00:00<00:00, 14.1MB/s]\n\n  0%|          | 0.00/10.1k [00:00<?, ?B/s]\n100%|██████████| 10.1k/10.1k [00:00<00:00, 32.8MB/s]\n",
+  "quota_after": {
+    "queried_utc": "2026-12-08T07:21:57+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "7410.488001.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "fetched_utc": "2026-12-08T07:21:57+00:00",
+  "final_status": "error (KernelWorkerStatus.ERROR), reported by the owner",
+  "notes": "My bug in quantlab.jobs.awq_quantize: torch.cuda.reset_peak_memory_stats(1) raised \"Invalid device argument\" because cuda:1 had not been used yet (no allocator state). Failed after the model load (71 s, RSS 23.2 GiB, 15.5 GiB RAM still available), before any calibration. Not testable on the CPU-only agent container. Fixed: a tiny tensor is created on each device first, and every diagnostic is wrapped so it can never stop the job. Re-pushed as 05a_quantize_awq_3."
+}

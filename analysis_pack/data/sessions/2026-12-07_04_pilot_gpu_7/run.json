@@ -1,0 +1,32 @@
+{
+  "step": "04_pilot_gpu",
+  "run": "2026-12-07_04_pilot_gpu_7",
+  "kernel_id": "jint3x/qc-04-pilot-gpu",
+  "code_commit": "e389d6669dfd0d39e684b2b35a3b005769522b9b",
+  "prepared_utc": "2026-12-07T16:19:11+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-07T16:19:12+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "2443.258.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-07T16:19:12+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": 3600,
+  "push_output": "Kernel version 7 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-04-pilot-gpu",
+  "kernel_version": 7,
+  "final_status": "CANCEL_ACKNOWLEDGED",
+  "started": false,
+  "note": "Queued ~2 min, cancelled by the owner while queued. No output, 0 s GPU quota."
+}

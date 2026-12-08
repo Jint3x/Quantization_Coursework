@@ -1,0 +1,4 @@
+bench,model_a,model_b,n,both_correct,a_only,b_only,both_wrong
+mmlu,bf16,q4km,1140,736,60,42,302
+hellaswag,bf16,q4km,1000,730,16,9,245
+gsm8k,bf16,q4km,250,181,19,8,42

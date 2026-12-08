@@ -486,3 +486,16 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   gpu_memory_utilization 0.9), peak 14,027 MiB (MMLU), 13,823 (HellaSwag), 13,567 (GSM8K).
 - Quota: timeUsed 34,060 → 41,575 s, but the AWQ session ran at the same time, so the delta is
   not this session's alone.
+
+## 24. Analysis pack and two corrections found while building it (2026-12-08, `analysis_pack/`)
+- **llama.cpp's "PPL(base)" in KLD mode is biased low.** `llama-perplexity --kl-divergence-base` stores each
+  reference log-prob as uint16 over [max−16, max] (source: `tools/perplexity/perplexity.cpp`, commit 1579b02);
+  lower values are clipped, so the base NLL of unlikely targets is capped. Evidence: PPL(base) 21.235 vs the F16
+  perplexity run 22.151 on the same 141 chunks (every chunk: mean Δln = −0.042), and HF BF16 on the same positions
+  (targets 1025–2047) 22.21 (per-window r = 0.9996 with llama.cpp F16). **Q4_K_M/F16 PPL ratio = 21.278/22.151 =
+  0.961**, not 1.002. AWQ on the same positions (HF): 22.40/22.21 = 1.009, KLD 0.399, top-1 81.1 %.
+- **AWQ `initial_error` is not plain RTN**: it is the first grid candidate (ratio 0; with duo_scaling s ∝ 1/mean|W|),
+  llm-compressor 0.15.0 `awq/base.py`. `reduction` = best/first candidate.
+- AWQ storage from the compressed-tensors layout (int4 packed, FP16 scale, packed int4 zero point per 128, FP16
+  embed/lm_head/norms) = 5,785,072,000 B, 139,592 B below model.safetensors (header). Linear layers 4.156 bpw
+  (Q4_K_M linear layers 4.79 bpw); overall 5.26 vs 4.86 bpw.

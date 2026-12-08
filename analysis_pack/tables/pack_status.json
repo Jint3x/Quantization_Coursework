@@ -1,0 +1,56 @@
+{
+ "missing_inputs": [
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_results.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_samples.json.gz",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_summary.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_mmlu_5shot_vram.csv",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_results.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_samples.json.gz",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_summary.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_hellaswag_0shot_vram.csv",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_results.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_samples.json.gz",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_summary.json",
+  "runs/2026-12-08_06_eval_vllmawq_2/output/small/vllm/awq_gsm8k_cot_chat_vram.csv"
+ ],
+ "prompt_identity": {
+  "mmlu": {
+   "models": [
+    "bf16",
+    "q4km"
+   ],
+   "items": 1140,
+   "identical_prompt_hash_all_models": 1140
+  },
+  "hellaswag": {
+   "models": [
+    "bf16",
+    "q4km"
+   ],
+   "items": 1000,
+   "identical_prompt_hash_all_models": 1000
+  },
+  "gsm8k": {
+   "models": [
+    "bf16",
+    "q4km"
+   ],
+   "items": 250,
+   "identical_prompt_hash_all_models": 250
+  }
+ },
+ "models_with_benchmarks": [
+  "bf16",
+  "q4km"
+ ],
+ "runs_used": {
+  "prep": "2026-12-07_03_prep_cpu_1",
+  "awq_quant": "2026-12-08_05a_quantize_awq_4",
+  "gguf_quant": "2026-12-08_05b_quantize_gguf_1",
+  "q4km_eval": "2026-12-08_06_eval_q4km_1",
+  "q4km_hellaswag": "2026-12-08_06_eval_hellaswag_2",
+  "hf_ppl": "2026-12-08_06_eval_hfppl_4",
+  "bf16_bench": "2026-12-08_06_eval_vllmbf16_4",
+  "awq_bench": "2026-12-08_06_eval_vllmawq_2"
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "root": "/kaggle/working/cache/granite-4.2-8b-AWQ-W4A16",
+  "total_bytes": 5792381928,
+  "files": [
+    {
+      "file": "chat_template.jinja",
+      "bytes": 9013,
+      "sha256": "f0ba43f79b3cabca5e5a7584c77aec92f49feae45cdf7779c87d9fc54cd90258"
+    },
+    {
+      "file": "config.json",
+      "bytes": 1726,
+      "sha256": "b2970a4565f7ce7beef4851bb009217ae82bb3b2a5c7081897116a0bff30e590"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 207,
+      "sha256": "b610689a6da89cca8d20b1a96b93d8ad737734d15405eeac7dbf4656f31d03fe"
+    },
+    {
+      "file": "granite_thinking_parser.py",
+      "bytes": 4649,
+      "sha256": "cd5eef99f559f33dc402e0475174a97dcb43724d7e810149c702e9bbc473048a"
+    },
+    {
+      "file": "model.safetensors",
+      "bytes": 5785211592,
+      "sha256": "8a1ee16dba4f2d897e577b3bc9d679c40cca5573c448300f89bb838293471c33"
+    },
+    {
+      "file": "recipe.yaml",
+      "bytes": 928,
+      "sha256": "d34c519204c94ab0327dcf70da720f63090e58ad6ddffd6a5a9c236da2db7eed"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 7153414,
+      "sha256": "883975314d58743726347caaf2c32ac89afd5ad57222cffbc4f052f2ab27b2d7"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 399,
+      "sha256": "3bfa5acd93bc6e4195c86de8af30b09992003bc498d4d7feac5c4414c60d2815"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+model,metric,value,se_binomial,n,engine,source
+bf16,mmlu_acc,0.698246,0.013595,1140,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+bf16,hellaswag_acc_norm,0.746,0.0137653,1000,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+bf16,hellaswag_acc,0.574,0.0156373,1000,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+bf16,gsm8k_strict,0.8,0.0252982,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+bf16,gsm8k_flexible,0.796,0.025486,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+bf16,gsm8k_truncation_rate,0.22,0.0261992,250,"vLLM 0.34, FP16, TP=2",data/benchmarks/bf16/
+q4km,mmlu_acc,0.682456,0.0137875,1140,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+q4km,hellaswag_acc_norm,0.739,0.0138881,1000,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+q4km,hellaswag_acc,0.566,0.015673,1000,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+q4km,gsm8k_strict,0.756,0.0271635,250,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+q4km,gsm8k_flexible,0.776,0.0263685,250,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+q4km,gsm8k_truncation_rate,0.24,0.0270111,250,"llama.cpp llama-server (1 T4), lm-eval GGUFChatLM",data/benchmarks/q4km/
+bf16,ppl_wikitext2,20.7542,0.67826,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/bf16_hf_ppl.json
+awq,ppl_wikitext2,21.3547,0.704228,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+awq,ppl_ratio_vs_bf16,1.02893,,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+awq,kld_mean_vs_bf16,0.319472,,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+awq,kld_median_vs_bf16,0.0623334,,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+awq,kld_p99_vs_bf16,6.46777,,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+awq,top1_agreement_vs_bf16,0.817346,,,"HF transformers 5.21, FP16, all 2047 positions/window",data/ppl_kld/hf/awq_hf_ppl.json
+f16gguf,ppl_wikitext2_second_halves,22.1506,0.23734,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/f16_llama_ppl.json
+q4km,ppl_wikitext2_second_halves,21.2778,0.221439,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json
+q4km,ppl_ratio_vs_f16_as_reported_by_llamacpp,1.00203,0.003359,,"llama.cpp llama-perplexity, positions 1025-2047/window (base PPL from clipped uint16 log-probs, see 03_caveats.md)",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json
+q4km,ppl_ratio_vs_f16_perplexity_run,0.960597,,,"llama.cpp llama-perplexity, positions 1025-2047/window",q4km_llama_ppl_kld.json / f16_llama_ppl.json
+q4km,kld_mean_vs_f16,0.324169,0.003947,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json
+q4km,kld_median_vs_f16,0.040963,,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json
+q4km,kld_p99_vs_f16,8.14874,,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json
+q4km,top1_agreement_vs_f16,0.84191,0.00096,,"llama.cpp llama-perplexity, positions 1025-2047/window",data/ppl_kld/llamacpp/q4km_llama_ppl_kld.json

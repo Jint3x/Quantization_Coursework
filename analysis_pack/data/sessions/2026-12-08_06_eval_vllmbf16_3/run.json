@@ -1,0 +1,30 @@
+{
+  "step": "06_eval_vllmbf16",
+  "run": "2026-12-08_06_eval_vllmbf16_3",
+  "kernel_id": "jint3x/qc-06-eval-vllmbf16",
+  "code_commit": "48d70a46d2014ca854fd26066ca04084b7011dec",
+  "prepared_utc": "2026-12-08T14:24:16+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-08T14:24:20+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "33986.93403.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-08T14:24:20+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": null,
+  "push_output": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-06-eval-vllmbf16",
+  "kernel_version": 3,
+  "outcome": "cancelled by the owner while stuck in the queue; re-pushed as run 4"
+}

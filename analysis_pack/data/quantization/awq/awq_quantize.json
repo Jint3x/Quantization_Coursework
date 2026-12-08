@@ -1,0 +1,951 @@
+{
+  "versions": {
+    "llmcompressor": "0.15.0",
+    "compressed_tensors": "0.20.1",
+    "transformers": "5.21.0",
+    "torch": "2.13.0+cu129"
+  },
+  "args": {
+    "model": "/tmp/granite-4.2-8b-bf16",
+    "save": "/kaggle/working/cache/granite-4.2-8b-AWQ-W4A16",
+    "out": "/kaggle/working/small/awq",
+    "n": 256,
+    "seq_len": 1024,
+    "dtype": "float16",
+    "awq_offload": "cuda:1",
+    "seq_offload": "cpu",
+    "max_hours": 0.0,
+    "warmup": 5
+  },
+  "patch": {
+    "patched": "AWQModifier._compute_loss: same MSE, accumulated in float32 per batch"
+  },
+  "calibration": {
+    "samples": 256,
+    "tokens": 161606,
+    "sources": {
+      "chat": 77,
+      "code": 38,
+      "english_web": 51,
+      "math_reasoning": 51,
+      "multilingual_web": 39
+    }
+  },
+  "load_s": 71.5,
+  "rss_after_load_gib": 17.2,
+  "n_layers": 40,
+  "recipe": [
+    "AWQModifier(requires_calibration_data=True, index=None, group=None, start=None, end=None, update=None, initialized_=False, finalized_=False, started_=False, ended_=False, mappings=None, offload_device=device(type='cuda', index=1), duo_scaling=True, n_grid=20)",
+    "QuantizationModifier(config_groups=None, targets=['Linear'], ignore=['lm_head'], scheme='W4A16_ASYM', kv_cache_scheme=None, weight_observer=None, input_observer=None, output_observer=None, observer=None, bypass_divisibility_checks=False, requires_calibration_data=False, index=None, group=None, start=None, end=None, update=None, initialized_=False, finalized_=False, started_=False, ended_=False)"
+  ],
+  "oneshot_s": 6847.8,
+  "vram_peak_gib": {
+    "cuda0": 3.92,
+    "cuda1": 6.53
+  },
+  "save_s": 16.9,
+  "saved_bytes": 5792381928,
+  "quantization_config": {
+    "config_groups": {
+      "group_0": {
+        "format": "pack-quantized",
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "dynamic": false,
+          "group_size": 128,
+          "num_bits": 4,
+          "observer": "memoryless_minmax",
+          "strategy": "group",
+          "symmetric": false,
+          "type": "int"
+        }
+      }
+    },
+    "format": "pack-quantized",
+    "global_compression_ratio": null,
+    "ignore": [
+      "lm_head"
+    ],
+    "kv_cache_scheme": null,
+    "moe_sparsity_config": null,
+    "quant_method": "compressed-tensors",
+    "quantization_status": "compressed",
+    "sparsity_config": {},
+    "transform_config": {},
+    "version": "0.20.1"
+  },
+  "saved_dtype": "float16",
+  "loss_stats": {
+    "calls": 2400,
+    "nonfinite_reference_values": 0,
+    "nonfinite_quant_values": 0,
+    "max_abs_reference": 12368.0
+  },
+  "error_metrics": [
+    {
+      "layer_name": "model.layers.0.input_layernorm",
+      "parent_name": "model.layers.0.self_attn",
+      "initial_error": 2.669678178790491e-05,
+      "best_error": 6.463881618401501e-06,
+      "reduction": 0.24212212804353783
+    },
+    {
+      "layer_name": "model.layers.0.post_attention_layernorm",
+      "parent_name": "model.layers.0.mlp",
+      "initial_error": 0.00013461562048178166,
+      "best_error": 8.608044299762696e-05,
+      "reduction": 0.6394535989920779
+    },
+    {
+      "layer_name": "model.layers.0.mlp.up_proj",
+      "parent_name": "model.layers.0.mlp.down_proj",
+      "initial_error": 0.0009089685627259314,
+      "best_error": 0.00015034974785521626,
+      "reduction": 0.1654069832781985
+    },
+    {
+      "layer_name": "model.layers.1.input_layernorm",
+      "parent_name": "model.layers.1.self_attn",
+      "initial_error": 0.0004967560525983572,
+      "best_error": 0.00011626484774751589,
+      "reduction": 0.23404817543616252
+    },
+    {
+      "layer_name": "model.layers.1.post_attention_layernorm",
+      "parent_name": "model.layers.1.mlp",
+      "initial_error": 0.0002141243894584477,
+      "best_error": 0.0001574861817061901,
+      "reduction": 0.7354892271006399
+    },
+    {
+      "layer_name": "model.layers.1.mlp.up_proj",
+      "parent_name": "model.layers.1.mlp.down_proj",
+      "initial_error": 0.00016073585720732808,
+      "best_error": 0.000129900494357571,
+      "reduction": 0.8081612691436764
+    },
+    {
+      "layer_name": "model.layers.2.input_layernorm",
+      "parent_name": "model.layers.2.self_attn",
+      "initial_error": 0.0002693411079235375,
+      "best_error": 7.195405487436801e-05,
+      "reduction": 0.26714843281477424
+    },
+    {
+      "layer_name": "model.layers.2.post_attention_layernorm",
+      "parent_name": "model.layers.2.mlp",
+      "initial_error": 0.00020807450346183032,
+      "best_error": 0.00013443053467199206,
+      "reduction": 0.646069232103934
+    },
+    {
+      "layer_name": "model.layers.2.mlp.up_proj",
+      "parent_name": "model.layers.2.mlp.down_proj",
+      "initial_error": 0.0001249391643796116,
+      "best_error": 0.00010988969006575644,
+      "reduction": 0.879545582135244
+    },
+    {
+      "layer_name": "model.layers.3.input_layernorm",
+      "parent_name": "model.layers.3.self_attn",
+      "initial_error": 0.00040658863144926727,
+      "best_error": 5.2231371228117496e-05,
+      "reduction": 0.12846244874565496
+    },
+    {
+      "layer_name": "model.layers.3.post_attention_layernorm",
+      "parent_name": "model.layers.3.mlp",
+      "initial_error": 0.0001514887117082253,
+      "best_error": 9.814197255764157e-05,
+      "reduction": 0.647850070483587
+    },
+    {
+      "layer_name": "model.layers.3.mlp.up_proj",
+      "parent_name": "model.layers.3.mlp.down_proj",
+      "initial_error": 0.01681952178478241,
+      "best_error": 0.00023888035502750427,
+      "reduction": 0.014202565214644395
+    },
+    {
+      "layer_name": "model.layers.4.input_layernorm",
+      "parent_name": "model.layers.4.self_attn",
+      "initial_error": 0.0001437525061191991,
+      "best_error": 3.77768519683741e-05,
+      "reduction": 0.2627909104906294
+    },
+    {
+      "layer_name": "model.layers.4.post_attention_layernorm",
+      "parent_name": "model.layers.4.mlp",
+      "initial_error": 6.420416320906952e-05,
+      "best_error": 5.6449309340678155e-05,
+      "reduction": 0.8792157162279485
+    },
+    {
+      "layer_name": "model.layers.4.mlp.up_proj",
+      "parent_name": "model.layers.4.mlp.down_proj",
+      "initial_error": 6.0639391449512914e-05,
+      "best_error": 5.587477789958939e-05,
+      "reduction": 0.9214270882996832
+    },
+    {
+      "layer_name": "model.layers.5.input_layernorm",
+      "parent_name": "model.layers.5.self_attn",
+      "initial_error": 0.00011249344970565289,
+      "best_error": 3.5352579288883135e-05,
+      "reduction": 0.31426344717301913
+    },
+    {
+      "layer_name": "model.layers.5.post_attention_layernorm",
+      "parent_name": "model.layers.5.mlp",
+      "initial_error": 0.046433404088020325,
+      "best_error": 6.393753574229777e-05,
+      "reduction": 0.0013769728280333738
+    },
+    {
+      "layer_name": "model.layers.5.mlp.up_proj",
+      "parent_name": "model.layers.5.mlp.down_proj",
+      "initial_error": 0.014585721306502819,
+      "best_error": 0.00010774091788334772,
+      "reduction": 0.007386739100473084
+    },
+    {
+      "layer_name": "model.layers.6.input_layernorm",
+      "parent_name": "model.layers.6.self_attn",
+      "initial_error": 0.00010397032019682229,
+      "best_error": 3.5882072552340105e-05,
+      "reduction": 0.34511841922207326
+    },
+    {
+      "layer_name": "model.layers.6.post_attention_layernorm",
+      "parent_name": "model.layers.6.mlp",
+      "initial_error": 5.0164133426733315e-05,
+      "best_error": 4.680790152633563e-05,
+      "reduction": 0.9330949889665772
+    },
+    {
+      "layer_name": "model.layers.6.mlp.up_proj",
+      "parent_name": "model.layers.6.mlp.down_proj",
+      "initial_error": 4.446979073691182e-05,
+      "best_error": 4.3394131353124976e-05,
+      "reduction": 0.9758114583864232
+    },
+    {
+      "layer_name": "model.layers.7.input_layernorm",
+      "parent_name": "model.layers.7.self_attn",
+      "initial_error": 9.0305860794615e-05,
+      "best_error": 3.662707604235038e-05,
+      "reduction": 0.40558913585522766
+    },
+    {
+      "layer_name": "model.layers.7.post_attention_layernorm",
+      "parent_name": "model.layers.7.mlp",
+      "initial_error": 5.0805821956600994e-05,
+      "best_error": 4.7798494051676244e-05,
+      "reduction": 0.9408074155852916
+    },
+    {
+      "layer_name": "model.layers.7.mlp.up_proj",
+      "parent_name": "model.layers.7.mlp.down_proj",
+      "initial_error": 4.2060084524564445e-05,
+      "best_error": 4.10262327932287e-05,
+      "reduction": 0.9754196468451712
+    },
+    {
+      "layer_name": "model.layers.8.input_layernorm",
+      "parent_name": "model.layers.8.self_attn",
+      "initial_error": 7.636372174602002e-05,
+      "best_error": 3.1464540370507166e-05,
+      "reduction": 0.41203518701139075
+    },
+    {
+      "layer_name": "model.layers.8.post_attention_layernorm",
+      "parent_name": "model.layers.8.mlp",
+      "initial_error": 5.6582353863632306e-05,
+      "best_error": 5.187232090975158e-05,
+      "reduction": 0.9167579177559092
+    },
+    {
+      "layer_name": "model.layers.8.mlp.up_proj",
+      "parent_name": "model.layers.8.mlp.down_proj",
+      "initial_error": 4.701338548329659e-05,
+      "best_error": 4.5909670006949455e-05,
+      "reduction": 0.9765233780762445
+    },
+    {
+      "layer_name": "model.layers.9.input_layernorm",
+      "parent_name": "model.layers.9.self_attn",
+      "initial_error": 8.264889765996486e-05,
+      "best_error": 3.530421236064285e-05,
+      "reduction": 0.42715890181490246
+    },
+    {
+      "layer_name": "model.layers.9.post_attention_layernorm",
+      "parent_name": "model.layers.9.mlp",
+      "initial_error": 5.832182432641275e-05,
+      "best_error": 5.415759005700238e-05,
+      "reduction": 0.9285990395961521
+    },
+    {
+      "layer_name": "model.layers.9.mlp.up_proj",
+      "parent_name": "model.layers.9.mlp.down_proj",
+      "initial_error": 5.254723146208562e-05,
+      "best_error": 5.128145494381897e-05,
+      "reduction": 0.9759116420970733
+    },
+    {
+      "layer_name": "model.layers.10.input_layernorm",
+      "parent_name": "model.layers.10.self_attn",
+      "initial_error": 6.702784594381228e-05,
+      "best_error": 3.64254301530309e-05,
+      "reduction": 0.5434372780465808
+    },
+    {
+      "layer_name": "model.layers.10.post_attention_layernorm",
+      "parent_name": "model.layers.10.mlp",
+      "initial_error": 6.281088280957192e-05,
+      "best_error": 5.8856243413174525e-05,
+      "reduction": 0.9370389458083729
+    },
+    {
+      "layer_name": "model.layers.10.mlp.up_proj",
+      "parent_name": "model.layers.10.mlp.down_proj",
+      "initial_error": 4.3567819375311956e-05,
+      "best_error": 4.256399188307114e-05,
+      "reduction": 0.9769594277006748
+    },
+    {
+      "layer_name": "model.layers.11.input_layernorm",
+      "parent_name": "model.layers.11.self_attn",
+      "initial_error": 6.19874190306291e-05,
+      "best_error": 3.70622037735302e-05,
+      "reduction": 0.5978988051626589
+    },
+    {
+      "layer_name": "model.layers.11.post_attention_layernorm",
+      "parent_name": "model.layers.11.mlp",
+      "initial_error": 6.912391836522147e-05,
+      "best_error": 6.468423089245334e-05,
+      "reduction": 0.9357720514437463
+    },
+    {
+      "layer_name": "model.layers.11.mlp.up_proj",
+      "parent_name": "model.layers.11.mlp.down_proj",
+      "initial_error": 4.887642717221752e-05,
+      "best_error": 4.721592631540261e-05,
+      "reduction": 0.9660265499570154
+    },
+    {
+      "layer_name": "model.layers.12.input_layernorm",
+      "parent_name": "model.layers.12.self_attn",
+      "initial_error": 6.855269020888954e-05,
+      "best_error": 3.7239889934426174e-05,
+      "reduction": 0.5432301755182921
+    },
+    {
+      "layer_name": "model.layers.12.post_attention_layernorm",
+      "parent_name": "model.layers.12.mlp",
+      "initial_error": 7.558496872661635e-05,
+      "best_error": 7.072211883496493e-05,
+      "reduction": 0.935663797001228
+    },
+    {
+      "layer_name": "model.layers.12.mlp.up_proj",
+      "parent_name": "model.layers.12.mlp.down_proj",
+      "initial_error": 5.7380631915293634e-05,
+      "best_error": 5.544469604501501e-05,
+      "reduction": 0.966261510100891
+    },
+    {
+      "layer_name": "model.layers.13.input_layernorm",
+      "parent_name": "model.layers.13.self_attn",
+      "initial_error": 7.273355004144832e-05,
+      "best_error": 4.3776170059572905e-05,
+      "reduction": 0.6018703890381589
+    },
+    {
+      "layer_name": "model.layers.13.post_attention_layernorm",
+      "parent_name": "model.layers.13.mlp",
+      "initial_error": 7.877559255575761e-05,
+      "best_error": 7.455919694621116e-05,
+      "reduction": 0.9464758629830416
+    },
+    {
+      "layer_name": "model.layers.13.mlp.up_proj",
+      "parent_name": "model.layers.13.mlp.down_proj",
+      "initial_error": 6.164134538266808e-05,
+      "best_error": 5.941995914326981e-05,
+      "reduction": 0.9639627229806884
+    },
+    {
+      "layer_name": "model.layers.14.input_layernorm",
+      "parent_name": "model.layers.14.self_attn",
+      "initial_error": 8.279665053123608e-05,
+      "best_error": 4.207333768135868e-05,
+      "reduction": 0.5081526536569977
+    },
+    {
+      "layer_name": "model.layers.14.post_attention_layernorm",
+      "parent_name": "model.layers.14.mlp",
+      "initial_error": 9.263245010515675e-05,
+      "best_error": 9.036861592903733e-05,
+      "reduction": 0.9755611108898717
+    },
+    {
+      "layer_name": "model.layers.14.mlp.up_proj",
+      "parent_name": "model.layers.14.mlp.down_proj",
+      "initial_error": 7.928591367090121e-05,
+      "best_error": 6.977858720347285e-05,
+      "reduction": 0.8800880758353719
+    },
+    {
+      "layer_name": "model.layers.15.input_layernorm",
+      "parent_name": "model.layers.15.self_attn",
+      "initial_error": 0.00016058514302130789,
+      "best_error": 6.283779657678679e-05,
+      "reduction": 0.3913051692985627
+    },
+    {
+      "layer_name": "model.layers.15.post_attention_layernorm",
+      "parent_name": "model.layers.15.mlp",
+      "initial_error": 0.0001088481440092437,
+      "best_error": 0.00010504995589144528,
+      "reduction": 0.9651056235053869
+    },
+    {
+      "layer_name": "model.layers.15.mlp.up_proj",
+      "parent_name": "model.layers.15.mlp.down_proj",
+      "initial_error": 8.3724400610663e-05,
+      "best_error": 7.283226295839995e-05,
+      "reduction": 0.8699048596010391
+    },
+    {
+      "layer_name": "model.layers.16.input_layernorm",
+      "parent_name": "model.layers.16.self_attn",
+      "initial_error": 0.0002304599474882707,
+      "best_error": 8.05692543508485e-05,
+      "reduction": 0.34960198172807916
+    },
+    {
+      "layer_name": "model.layers.16.post_attention_layernorm",
+      "parent_name": "model.layers.16.mlp",
+      "initial_error": 9.326812869403511e-05,
+      "best_error": 8.790312131168321e-05,
+      "reduction": 0.9424775916760189
+    },
+    {
+      "layer_name": "model.layers.16.mlp.up_proj",
+      "parent_name": "model.layers.16.mlp.down_proj",
+      "initial_error": 7.295626710401848e-05,
+      "best_error": 6.432026566471905e-05,
+      "reduction": 0.8816276958498092
+    },
+    {
+      "layer_name": "model.layers.17.input_layernorm",
+      "parent_name": "model.layers.17.self_attn",
+      "initial_error": 0.00023657498240936548,
+      "best_error": 9.238610800821334e-05,
+      "reduction": 0.39051512153702683
+    },
+    {
+      "layer_name": "model.layers.17.post_attention_layernorm",
+      "parent_name": "model.layers.17.mlp",
+      "initial_error": 9.191405115416273e-05,
+      "best_error": 8.551203063689172e-05,
+      "reduction": 0.9303477494802919
+    },
+    {
+      "layer_name": "model.layers.17.mlp.up_proj",
+      "parent_name": "model.layers.17.mlp.down_proj",
+      "initial_error": 7.42439369787462e-05,
+      "best_error": 6.477359420387074e-05,
+      "reduction": 0.8724428800484202
+    },
+    {
+      "layer_name": "model.layers.18.input_layernorm",
+      "parent_name": "model.layers.18.self_attn",
+      "initial_error": 0.00018665334209799767,
+      "best_error": 8.515684748999774e-05,
+      "reduction": 0.4562299637007746
+    },
+    {
+      "layer_name": "model.layers.18.post_attention_layernorm",
+      "parent_name": "model.layers.18.mlp",
+      "initial_error": 0.00010696961544454098,
+      "best_error": 9.84020734904334e-05,
+      "reduction": 0.9199067705487876
+    },
+    {
+      "layer_name": "model.layers.18.mlp.up_proj",
+      "parent_name": "model.layers.18.mlp.down_proj",
+      "initial_error": 9.069199586519971e-05,
+      "best_error": 7.72485655033961e-05,
+      "reduction": 0.851768281935428
+    },
+    {
+      "layer_name": "model.layers.19.input_layernorm",
+      "parent_name": "model.layers.19.self_attn",
+      "initial_error": 0.00018807881860993803,
+      "best_error": 8.043448178796098e-05,
+      "reduction": 0.42766369111864916
+    },
+    {
+      "layer_name": "model.layers.19.post_attention_layernorm",
+      "parent_name": "model.layers.19.mlp",
+      "initial_error": 0.00011479749082354829,
+      "best_error": 0.00010426500375615433,
+      "reduction": 0.9082515916346715
+    },
+    {
+      "layer_name": "model.layers.19.mlp.up_proj",
+      "parent_name": "model.layers.19.mlp.down_proj",
+      "initial_error": 9.872727969195694e-05,
+      "best_error": 8.360031642951071e-05,
+      "reduction": 0.8467803092555118
+    },
+    {
+      "layer_name": "model.layers.20.input_layernorm",
+      "parent_name": "model.layers.20.self_attn",
+      "initial_error": 0.00025995305622927845,
+      "best_error": 9.059095464181155e-05,
+      "reduction": 0.34848966946520676
+    },
+    {
+      "layer_name": "model.layers.20.post_attention_layernorm",
+      "parent_name": "model.layers.20.mlp",
+      "initial_error": 0.00012298874207772315,
+      "best_error": 0.00011250629177084193,
+      "reduction": 0.9147690257677666
+    },
+    {
+      "layer_name": "model.layers.20.mlp.up_proj",
+      "parent_name": "model.layers.20.mlp.down_proj",
+      "initial_error": 0.00010639612446539104,
+      "best_error": 8.966432505985722e-05,
+      "reduction": 0.8427405181381733
+    },
+    {
+      "layer_name": "model.layers.21.input_layernorm",
+      "parent_name": "model.layers.21.self_attn",
+      "initial_error": 0.0002585038891993463,
+      "best_error": 0.0001193759890156798,
+      "reduction": 0.4617957176018444
+    },
+    {
+      "layer_name": "model.layers.21.post_attention_layernorm",
+      "parent_name": "model.layers.21.mlp",
+      "initial_error": 0.00013149749429430813,
+      "best_error": 0.00011880589590873569,
+      "reduction": 0.9034841047452431
+    },
+    {
+      "layer_name": "model.layers.21.mlp.up_proj",
+      "parent_name": "model.layers.21.mlp.down_proj",
+      "initial_error": 0.00011292521958239377,
+      "best_error": 9.55998184508644e-05,
+      "reduction": 0.8465763343600301
+    },
+    {
+      "layer_name": "model.layers.22.input_layernorm",
+      "parent_name": "model.layers.22.self_attn",
+      "initial_error": 0.00029219716088846326,
+      "best_error": 0.0001228621113114059,
+      "reduction": 0.4204767456939956
+    },
+    {
+      "layer_name": "model.layers.22.post_attention_layernorm",
+      "parent_name": "model.layers.22.mlp",
+      "initial_error": 0.000139985466375947,
+      "best_error": 0.0001264914171770215,
+      "reduction": 0.9036039272628082
+    },
+    {
+      "layer_name": "model.layers.22.mlp.up_proj",
+      "parent_name": "model.layers.22.mlp.down_proj",
+      "initial_error": 0.00012611178681254387,
+      "best_error": 0.00010143894905922934,
+      "reduction": 0.8043574008669869
+    },
+    {
+      "layer_name": "model.layers.23.input_layernorm",
+      "parent_name": "model.layers.23.self_attn",
+      "initial_error": 0.0003358848625794053,
+      "best_error": 0.0001237401011167094,
+      "reduction": 0.3684003505440989
+    },
+    {
+      "layer_name": "model.layers.23.post_attention_layernorm",
+      "parent_name": "model.layers.23.mlp",
+      "initial_error": 0.00016741601575631648,
+      "best_error": 0.00014731986448168755,
+      "reduction": 0.8799627909919919
+    },
+    {
+      "layer_name": "model.layers.23.mlp.up_proj",
+      "parent_name": "model.layers.23.mlp.down_proj",
+      "initial_error": 0.00014383788220584393,
+      "best_error": 0.0001189936010632664,
+      "reduction": 0.8272758138428143
+    },
+    {
+      "layer_name": "model.layers.24.input_layernorm",
+      "parent_name": "model.layers.24.self_attn",
+      "initial_error": 0.0002881835971493274,
+      "best_error": 0.0001437426108168438,
+      "reduction": 0.498788314944799
+    },
+    {
+      "layer_name": "model.layers.24.post_attention_layernorm",
+      "parent_name": "model.layers.24.mlp",
+      "initial_error": 0.00018700733198784292,
+      "best_error": 0.00016354990657418966,
+      "reduction": 0.8745641405376652
+    },
+    {
+      "layer_name": "model.layers.24.mlp.up_proj",
+      "parent_name": "model.layers.24.mlp.down_proj",
+      "initial_error": 0.00016671577759552747,
+      "best_error": 0.00013909683912061155,
+      "reduction": 0.8343351848682086
+    },
+    {
+      "layer_name": "model.layers.25.input_layernorm",
+      "parent_name": "model.layers.25.self_attn",
+      "initial_error": 0.0002663697232492268,
+      "best_error": 0.00013164503616280854,
+      "reduction": 0.49421921739820207
+    },
+    {
+      "layer_name": "model.layers.25.post_attention_layernorm",
+      "parent_name": "model.layers.25.mlp",
+      "initial_error": 0.00019452466221991926,
+      "best_error": 0.00017379794735461473,
+      "reduction": 0.8934494236937833
+    },
+    {
+      "layer_name": "model.layers.25.mlp.up_proj",
+      "parent_name": "model.layers.25.mlp.down_proj",
+      "initial_error": 0.0001750276132952422,
+      "best_error": 0.00014156328688841313,
+      "reduction": 0.8088054463133176
+    },
+    {
+      "layer_name": "model.layers.26.input_layernorm",
+      "parent_name": "model.layers.26.self_attn",
+      "initial_error": 0.0002501178823877126,
+      "best_error": 0.0001254784147022292,
+      "reduction": 0.501677103229759
+    },
+    {
+      "layer_name": "model.layers.26.post_attention_layernorm",
+      "parent_name": "model.layers.26.mlp",
+      "initial_error": 0.00021583301713690162,
+      "best_error": 0.0001968871074495837,
+      "reduction": 0.9122195948579053
+    },
+    {
+      "layer_name": "model.layers.26.mlp.up_proj",
+      "parent_name": "model.layers.26.mlp.down_proj",
+      "initial_error": 0.00018803995044436306,
+      "best_error": 0.00015110915410332382,
+      "reduction": 0.8036013291124204
+    },
+    {
+      "layer_name": "model.layers.27.input_layernorm",
+      "parent_name": "model.layers.27.self_attn",
+      "initial_error": 0.0003630096325650811,
+      "best_error": 0.00017188659694511443,
+      "reduction": 0.4735042310875821
+    },
+    {
+      "layer_name": "model.layers.27.post_attention_layernorm",
+      "parent_name": "model.layers.27.mlp",
+      "initial_error": 0.0002558582928031683,
+      "best_error": 0.0002377440978307277,
+      "reduction": 0.9292022362301313
+    },
+    {
+      "layer_name": "model.layers.27.mlp.up_proj",
+      "parent_name": "model.layers.27.mlp.down_proj",
+      "initial_error": 0.00020451119053177536,
+      "best_error": 0.00017581296560820192,
+      "reduction": 0.8596740606274329
+    },
+    {
+      "layer_name": "model.layers.28.input_layernorm",
+      "parent_name": "model.layers.28.self_attn",
+      "initial_error": 0.0006333182100206614,
+      "best_error": 0.00019354188407305628,
+      "reduction": 0.3055997459266838
+    },
+    {
+      "layer_name": "model.layers.28.post_attention_layernorm",
+      "parent_name": "model.layers.28.mlp",
+      "initial_error": 0.00030691680149175227,
+      "best_error": 0.0002886676520574838,
+      "reduction": 0.9405404026577577
+    },
+    {
+      "layer_name": "model.layers.28.mlp.up_proj",
+      "parent_name": "model.layers.28.mlp.down_proj",
+      "initial_error": 0.0002758240734692663,
+      "best_error": 0.000207966411835514,
+      "reduction": 0.7539820916272802
+    },
+    {
+      "layer_name": "model.layers.29.input_layernorm",
+      "parent_name": "model.layers.29.self_attn",
+      "initial_error": 0.000533048587385565,
+      "best_error": 0.00022500046179629862,
+      "reduction": 0.4221012251431991
+    },
+    {
+      "layer_name": "model.layers.29.post_attention_layernorm",
+      "parent_name": "model.layers.29.mlp",
+      "initial_error": 0.000380028213839978,
+      "best_error": 0.00035352061968296766,
+      "reduction": 0.9302483521179506
+    },
+    {
+      "layer_name": "model.layers.29.mlp.up_proj",
+      "parent_name": "model.layers.29.mlp.down_proj",
+      "initial_error": 0.0003151212295051664,
+      "best_error": 0.0002525564341340214,
+      "reduction": 0.8014580119867194
+    },
+    {
+      "layer_name": "model.layers.30.input_layernorm",
+      "parent_name": "model.layers.30.self_attn",
+      "initial_error": 0.0008310223929584026,
+      "best_error": 0.00032646863837726414,
+      "reduction": 0.39285179454075886
+    },
+    {
+      "layer_name": "model.layers.30.post_attention_layernorm",
+      "parent_name": "model.layers.30.mlp",
+      "initial_error": 0.0005862713442184031,
+      "best_error": 0.0005722574423998594,
+      "reduction": 0.9760965601393558
+    },
+    {
+      "layer_name": "model.layers.30.mlp.up_proj",
+      "parent_name": "model.layers.30.mlp.down_proj",
+      "initial_error": 0.00046148282126523554,
+      "best_error": 0.0003717192739713937,
+      "reduction": 0.8054888651158467
+    },
+    {
+      "layer_name": "model.layers.31.input_layernorm",
+      "parent_name": "model.layers.31.self_attn",
+      "initial_error": 0.001274518552236259,
+      "best_error": 0.000511855585500598,
+      "reduction": 0.40160701042954666
+    },
+    {
+      "layer_name": "model.layers.31.post_attention_layernorm",
+      "parent_name": "model.layers.31.mlp",
+      "initial_error": 0.0007465793751180172,
+      "best_error": 0.0007107112323865294,
+      "reduction": 0.9519566921791567
+    },
+    {
+      "layer_name": "model.layers.31.mlp.up_proj",
+      "parent_name": "model.layers.31.mlp.down_proj",
+      "initial_error": 0.0005704629584215581,
+      "best_error": 0.00045636683353222907,
+      "reduction": 0.7999938064251757
+    },
+    {
+      "layer_name": "model.layers.32.input_layernorm",
+      "parent_name": "model.layers.32.self_attn",
+      "initial_error": 0.001209402922540903,
+      "best_error": 0.0005830274312756956,
+      "reduction": 0.4820787352248002
+    },
+    {
+      "layer_name": "model.layers.32.post_attention_layernorm",
+      "parent_name": "model.layers.32.mlp",
+      "initial_error": 0.000998801551759243,
+      "best_error": 0.0009143125498667359,
+      "reduction": 0.9154096209164954
+    },
+    {
+      "layer_name": "model.layers.32.mlp.up_proj",
+      "parent_name": "model.layers.32.mlp.down_proj",
+      "initial_error": 0.0008661295287311077,
+      "best_error": 0.0006979795871302485,
+      "reduction": 0.8058605139035021
+    },
+    {
+      "layer_name": "model.layers.33.input_layernorm",
+      "parent_name": "model.layers.33.self_attn",
+      "initial_error": 0.0018068024655804038,
+      "best_error": 0.0008344483794644475,
+      "reduction": 0.4618370825592135
+    },
+    {
+      "layer_name": "model.layers.33.post_attention_layernorm",
+      "parent_name": "model.layers.33.mlp",
+      "initial_error": 0.001667382544837892,
+      "best_error": 0.0015075437258929014,
+      "reduction": 0.9041378839907847
+    },
+    {
+      "layer_name": "model.layers.33.mlp.up_proj",
+      "parent_name": "model.layers.33.mlp.down_proj",
+      "initial_error": 0.0015059130964800715,
+      "best_error": 0.0012377668172121048,
+      "reduction": 0.8219377466769276
+    },
+    {
+      "layer_name": "model.layers.34.input_layernorm",
+      "parent_name": "model.layers.34.self_attn",
+      "initial_error": 0.002366991015151143,
+      "best_error": 0.0011044783750548959,
+      "reduction": 0.46661705430443723
+    },
+    {
+      "layer_name": "model.layers.34.post_attention_layernorm",
+      "parent_name": "model.layers.34.mlp",
+      "initial_error": 0.0030063865706324577,
+      "best_error": 0.0026769700925797224,
+      "reduction": 0.8904277709092362
+    },
+    {
+      "layer_name": "model.layers.34.mlp.up_proj",
+      "parent_name": "model.layers.34.mlp.down_proj",
+      "initial_error": 0.0029160110279917717,
+      "best_error": 0.0024046432226896286,
+      "reduction": 0.8246344748379374
+    },
+    {
+      "layer_name": "model.layers.35.input_layernorm",
+      "parent_name": "model.layers.35.self_attn",
+      "initial_error": 0.003791248658671975,
+      "best_error": 0.0028626287821680307,
+      "reduction": 0.7550622604561031
+    },
+    {
+      "layer_name": "model.layers.35.post_attention_layernorm",
+      "parent_name": "model.layers.35.mlp",
+      "initial_error": 0.00395762175321579,
+      "best_error": 0.003487546229735017,
+      "reduction": 0.8812227259720284
+    },
+    {
+      "layer_name": "model.layers.35.mlp.up_proj",
+      "parent_name": "model.layers.35.mlp.down_proj",
+      "initial_error": 0.0040463474579155445,
+      "best_error": 0.003367246827110648,
+      "reduction": 0.8321694718834819
+    },
+    {
+      "layer_name": "model.layers.36.input_layernorm",
+      "parent_name": "model.layers.36.self_attn",
+      "initial_error": 0.004338765051215887,
+      "best_error": 0.0031571793369948864,
+      "reduction": 0.7276677348800265
+    },
+    {
+      "layer_name": "model.layers.36.post_attention_layernorm",
+      "parent_name": "model.layers.36.mlp",
+      "initial_error": 0.006386555731296539,
+      "best_error": 0.005701884627342224,
+      "reduction": 0.8927949378725112
+    },
+    {
+      "layer_name": "model.layers.36.mlp.up_proj",
+      "parent_name": "model.layers.36.mlp.down_proj",
+      "initial_error": 0.006646371446549892,
+      "best_error": 0.005317002069205046,
+      "reduction": 0.7999856932409461
+    },
+    {
+      "layer_name": "model.layers.37.input_layernorm",
+      "parent_name": "model.layers.37.self_attn",
+      "initial_error": 0.004344924818724394,
+      "best_error": 0.0030563888140022755,
+      "reduction": 0.7034388261059915
+    },
+    {
+      "layer_name": "model.layers.37.post_attention_layernorm",
+      "parent_name": "model.layers.37.mlp",
+      "initial_error": 0.015283789485692978,
+      "best_error": 0.012399142608046532,
+      "reduction": 0.8112610174101954
+    },
+    {
+      "layer_name": "model.layers.37.mlp.up_proj",
+      "parent_name": "model.layers.37.mlp.down_proj",
+      "initial_error": 0.00963556207716465,
+      "best_error": 0.007786933332681656,
+      "reduction": 0.8081452094150204
+    },
+    {
+      "layer_name": "model.layers.38.input_layernorm",
+      "parent_name": "model.layers.38.self_attn",
+      "initial_error": 0.006471832282841206,
+      "best_error": 0.005067927297204733,
+      "reduction": 0.7830745723496804
+    },
+    {
+      "layer_name": "model.layers.38.post_attention_layernorm",
+      "parent_name": "model.layers.38.mlp",
+      "initial_error": 0.02800462208688259,
+      "best_error": 0.0206234622746706,
+      "reduction": 0.7364306581494868
+    },
+    {
+      "layer_name": "model.layers.38.mlp.up_proj",
+      "parent_name": "model.layers.38.mlp.down_proj",
+      "initial_error": 0.014471011236310005,
+      "best_error": 0.01168776024132967,
+      "reduction": 0.8076671388384574
+    },
+    {
+      "layer_name": "model.layers.39.input_layernorm",
+      "parent_name": "model.layers.39.self_attn",
+      "initial_error": 0.013794447295367718,
+      "best_error": 0.008953019976615906,
+      "reduction": 0.6490307139469371
+    },
+    {
+      "layer_name": "model.layers.39.post_attention_layernorm",
+      "parent_name": "model.layers.39.mlp",
+      "initial_error": 22.62889289855957,
+      "best_error": 0.440084844827652,
+      "reduction": 0.01944791761578691
+    },
+    {
+      "layer_name": "model.layers.39.mlp.up_proj",
+      "parent_name": "model.layers.39.mlp.down_proj",
+      "initial_error": 0.13032867014408112,
+      "best_error": 0.05859627574682236,
+      "reduction": 0.4496038798066682
+    }
+  ],
+  "projection": {
+    "after_subgraphs": 5,
+    "per_layer_s": 171.0,
+    "projected_total_s": 6835
+  },
+  "max_rss_gib": 23.23,
+  "min_mem_available_gib": 9.46,
+  "vram": {
+    "cuda0": {
+      "alloc_gib": 0.01,
+      "reserved_gib": 3.38,
+      "peak_gib": 3.92
+    },
+    "cuda1": {
+      "alloc_gib": 0.0,
+      "reserved_gib": 6.57,
+      "peak_gib": 6.53
+    }
+  },
+  "ru_maxrss_gib": 23.68,
+  "job_s": 6950.8
+}

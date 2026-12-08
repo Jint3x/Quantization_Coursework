@@ -1,0 +1,23 @@
+{
+  "root": "/kaggle/working/cache",
+  "total_bytes": 5347917984,
+  "files": [
+    {
+      "file": "granite-4.2-8b-Q4_K_M.gguf",
+      "bytes": 5347917984,
+      "sha256": "f2d471d91f19da0ee319d144209b7aa8352464bb343291ca8aa36a52a3ff0616"
+    }
+  ],
+  "intermediates": [
+    {
+      "file": "granite-4.2-8b-BF16.gguf",
+      "bytes": 17587421344,
+      "sha256": "a63b023b93bbc4c3cab45e04916c0612aa9728a641b2d705daec05a8fa15f5b9"
+    },
+    {
+      "file": "granite-4.2-8b-F16.gguf",
+      "bytes": 17587421344,
+      "sha256": "c49175a5c8ad5131c645f55435c59e98bb730663257cbf5bd9d1bf4e123d1977"
+    }
+  ]
+}
