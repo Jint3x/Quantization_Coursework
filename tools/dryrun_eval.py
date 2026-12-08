@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dryrun_quantize as dq  # noqa: E402
 
-from quantlab.steps import eval_hellaswag, eval_hfppl, eval_q4km, eval_vllm  # noqa: E402
+from quantlab.steps import eval_hellaswag, eval_hfppl, eval_q4km, eval_vllm, eval_vllmredo  # noqa: E402
 
 
 def fake_run_logged(ctx, name, cmd, timeout=None, cwd="/tmp", milestones=None):
@@ -40,7 +40,7 @@ def main() -> int:
         shutil.disk_usage = lambda p: du(2.6e12, 0, 2.6e12)    # Kaggle /tmp, not this container
         orig_rl = dq.fake_run_logged
         dq.fake_run_logged = fake_run_logged
-        for mod in (eval_q4km, eval_hellaswag, eval_vllm, eval_hfppl):
+        for mod in (eval_q4km, eval_hellaswag, eval_vllm, eval_hfppl, eval_vllmredo):
             rep, problems = dq.run_one(mod, tmp)
             print(f"== {mod.STEP}")
             print(json.dumps(rep, indent=1))

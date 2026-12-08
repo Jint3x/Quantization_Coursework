@@ -35,7 +35,10 @@ STEP = "06_eval_vllm"
 T_START = time.time()
 AWQ_LOCAL = Path("/tmp/granite-4.2-8b-AWQ-W4A16")
 BENCHES = ("mmlu_5shot", "hellaswag_0shot", "gsm8k_cot_chat")
-BENCH_TIMEOUT = {"mmlu_5shot": 3600, "hellaswag_0shot": 3600, "gsm8k_cot_chat": 3600}
+# No time limit on the benchmarks (run 1 lost AWQ MMLU at 70 % to a 3600 s limit: MMLU 5-shot is
+# ~3.3 M prompt tokens at ~720 tok/s on one T4). The watchdog still stops a job on fatal log patterns
+# and when the model has not loaded within 20 min; Kaggle's 12 h session limit is the outer bound.
+BENCH_TIMEOUT = {"mmlu_5shot": None, "hellaswag_0shot": None, "gsm8k_cot_chat": None}
 MODELS = {"awq": 1, "bf16": 2}                  # name -> tensor parallel size
 VENV_OF_TASK = {f"{m}_{b}": kt.VENV_PY["eval"] for m in MODELS for b in BENCHES}
 
@@ -101,25 +104,34 @@ def run_bench(ctx: kt.Ctx, model: str, bench: str) -> dict:
 
 
 def main(out_root: Path, repo_dir: Path) -> None:
+    run(out_root, repo_dir, STEP, [(m, b) for m in MODELS for b in BENCHES])
+
+
+def run(out_root: Path, repo_dir: Path, step: str, pairs: list[tuple[str, str]]) -> None:
+    """Run the (model, benchmark) pairs in order: AWQ ones first, then BF16 (local copy only if needed)."""
     ctx = kt.Ctx(out_root, repo_dir)
     out_dir(ctx).mkdir(parents=True, exist_ok=True)
     setup_logging(ctx.small)
-    kt.write_session_info(ctx, STEP, {"awq": {k: v for k, v in pinned_awq(repo_dir).items() if k != "files"},
-                                      "models_tp": MODELS, "benches": BENCHES, "bench_timeout_s": BENCH_TIMEOUT})
-    r = Runner(ctx.small, STEP, fail_fast=False)
+    kt.write_session_info(ctx, step, {"awq": {k: v for k, v in pinned_awq(repo_dir).items() if k != "files"},
+                                      "models_tp": MODELS, "pairs": pairs, "bench_timeout_s": BENCH_TIMEOUT})
+    r = Runner(ctx.small, step, fail_fast=False)
+    awq = [b for m, b in pairs if m == "awq"]
+    bf16 = [b for m, b in pairs if m == "bf16"]
     try:
         r.task("environment", env.snapshot, ctx.small / "env", ctx.repo)
         r.task("locate_cache", kt.locate_cache, ctx, False, required=True)
-        r.task("locate_awq", locate_awq, ctx, required=True)
+        if awq:
+            r.task("locate_awq", locate_awq, ctx, required=True)
         r.task("install_uv", kt.install_uv, ctx, required=True)
         r.task("venv_eval", kt.make_venv, ctx, "eval", required=True)
-        for b in BENCHES:
+        for b in awq:
             r.task(f"awq_{b}", run_bench, ctx, "awq", b)
         shutil.rmtree(AWQ_LOCAL, ignore_errors=True)
-        r.task("copy_bf16_local", kt.copy_bf16_local, ctx, required=True)
-        for b in BENCHES:
+        if bf16:
+            r.task("copy_bf16_local", kt.copy_bf16_local, ctx, required=True)
+        for b in bf16:
             r.task(f"bf16_{b}", run_bench, ctx, "bf16", b)
     finally:
         kt.finish(ctx, r, T_START)
     r.finish()
-    log.info("%s done in %.0fs: %s", STEP, time.time() - T_START, r.status.get("overall"))
+    log.info("%s done in %.0fs: %s", step, time.time() - T_START, r.status.get("overall"))

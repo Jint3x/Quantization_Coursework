@@ -33,7 +33,7 @@ log = logging.getLogger("quantlab")
 STEP = "06_eval_hfppl"
 T_START = time.time()
 REF_DIR = Path("/tmp/ref_logits_bf16")
-TIMEOUT = 3600
+TIMEOUT = None                       # no time limit (see eval_vllm.BENCH_TIMEOUT)
 VENV_OF_TASK = {"ppl_bf16_reference": kt.VENV_PY["quant"], "ppl_awq_kld": kt.VENV_PY["quant"]}
 
 
