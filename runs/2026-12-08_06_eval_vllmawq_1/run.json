@@ -25,5 +25,6 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": null,
   "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-06-eval-vllmawq",
-  "kernel_version": 1
+  "kernel_version": 1,
+  "outcome": "cancelled by the owner while stuck in the queue; re-pushed as run 2"
 }
