@@ -1,0 +1,52 @@
+{
+  "uv": "0.13.13",
+  "venvs": {
+    "eval": {
+      "pkgs": [
+        "vllm==0.34.0",
+        "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+        "pyyaml"
+      ],
+      "torch_backend": "cu130",
+      "min_driver": 580
+    },
+    "quant": {
+      "pkgs": [
+        "llmcompressor==0.15.0",
+        "pyyaml"
+      ],
+      "torch_backend": "cu129",
+      "min_driver": 525
+    }
+  },
+  "lm_eval_commit": "ad8737ae7fad24cf64e50fc7fc31397bff586b9e",
+  "awq": {
+    "dir": "granite-4.2-8b-AWQ-W4A16",
+    "total_bytes": 5792381928,
+    "kaggle_kernel": "jint3x/qc-05a-quantize-awq",
+    "run": "runs/2026-12-08_05a_quantize_awq_4"
+  },
+  "models_tp": {
+    "awq": 1,
+    "bf16": 2
+  },
+  "pairs": [
+    [
+      "bf16",
+      "mmlu_5shot"
+    ],
+    [
+      "bf16",
+      "hellaswag_0shot"
+    ],
+    [
+      "bf16",
+      "gsm8k_cot_chat"
+    ]
+  ],
+  "bench_timeout_s": {
+    "mmlu_5shot": null,
+    "hellaswag_0shot": null,
+    "gsm8k_cot_chat": null
+  }
+}

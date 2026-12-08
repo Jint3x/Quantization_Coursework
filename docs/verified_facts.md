@@ -472,3 +472,17 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   → ~65 min. Loads: AWQ 99–201 s, BF16 TP=2 205 s; local BF16 copy 100 s.
 - All time limits removed (benchmarks, PPL jobs, model-load deadlines, venv builds, BF16 copy);
   only the fatal-log-pattern stop remains. Rerun as two parallel sessions: 06_eval_vllmawq, 06_eval_vllmbf16.
+
+## 23. Step 6b rerun, BF16 (runs/2026-12-08_06_eval_vllmbf16_4, kernel qc-06-eval-vllmbf16 v4)
+- Overall ok, 14:25:50 → ~15:27 UTC (~61 min wall). Code commit 457a527 (no time limits).
+- vLLM 0.34, BF16 checkpoint as FP16, TP=2; local BF16 copy 137 s; loads 266 / 152 / 129 s.
+- **MMLU 5-shot (1140): 69.82 %** (796 / 1140; every subject n=20, so micro = macro); 2199 s
+  (vs AWQ TP=1 ~65 min projected in run 1: prefill on two T4s is faster).
+- **HellaSwag 0-shot (1000): acc_norm 74.6 %**, acc 57.4 %; 201 s.
+- **GSM8K 8-shot CoT chat (250): 80.0 % strict / 79.6 % flexible**; 425 s.
+  Truncation: **55 / 250 = 22.0 %** cut at 500 tokens; completion tokens mean 240.7, median 173;
+  max prompt 941 tokens (no context truncation at 4096).
+- VRAM per GPU (both identical, TP=2): 12,883 MiB after load (weights + KV pool at
+  gpu_memory_utilization 0.9), peak 14,027 MiB (MMLU), 13,823 (HellaSwag), 13,567 (GSM8K).
+- Quota: timeUsed 34,060 → 41,575 s, but the AWQ session ran at the same time, so the delta is
+  not this session's alone.

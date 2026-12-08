@@ -1,0 +1,208 @@
+# Single source of truth for all experiment settings.
+# Every Kaggle run copies this file into its runs/<...>/ folder.
+# Values marked "provisional" may change after the pilot (Step 4); any change is
+# recorded in docs/decisions.md and JOURNAL.md.
+
+project:
+  name: granite-4.2-8b-quantization
+  seed: 1234
+  hardware: "Kaggle, 2x NVIDIA T4 (16 GB each, compute capability 7.5)"
+
+model:
+  hf_id: ibm-granite/granite-4.2-8b
+  revision: a7042144125ce5ae64f89610e8289647fc000b9a   # pinned commit, 2026-10-20
+  architecture: GraniteForCausalLM
+  params_billion: 8.8
+  weights_dtype: bfloat16
+  compute_dtype_on_t4: float16      # T4 has no native BF16; see docs/decisions.md
+  bos_token_id: 100283              # <s>
+  eos_token_id: 100257              # <|im_end|>
+
+models:                              # the three models under test
+  bf16:
+    description: "Original BF16 weights (run in FP16 on T4)"
+    source: hf
+  awq:
+    description: "AWQ W4A16, group 128, asymmetric"
+    hf_repo: Jint3x/granite-4.2-8b-AWQ-W4A16
+  q4km:
+    description: "GGUF Q4_K_M, no imatrix"
+    hf_repo: Jint3x/granite-4.2-8b-Q4_K_M-GGUF
+
+quantization:
+  awq:
+    tool: llm-compressor
+    scheme: W4A16_ASYM
+    num_bits: 4
+    group_size: 128
+    symmetric: false               # zero-point per group
+    targets: [Linear]
+    ignore: [lm_head]              # embeddings are not Linear, stay 16-bit too
+    calibration:
+      num_samples: 256
+      max_seq_len: 1024
+      pack: false                  # one sample per sequence, truncated at max_seq_len
+      shuffle_seed: 1234
+      # Option (b): diverse mix. Counts sum to num_samples. Each source is read from
+      # one pinned parquet file (only the listed row groups), candidates are shuffled
+      # with the seed and taken in order, skipping texts that are too short or that
+      # share any 13-word sequence with an evaluation set.
+      min_tokens: 64
+      add_bos: false               # the tokenizer and chat template add no BOS
+      mix:
+        - name: chat
+          dataset: HuggingFaceH4/ultrachat_200k
+          revision: 8049631c405ae6576f93f445c6b8166f76f5505a
+          file: data/train_sft-00000-of-00003-a3ecf92756993583.parquet
+          row_groups: [0, 10, 20, 30, 40, 50, 60]
+          count: 77
+          format: chat_template      # Granite chat template, enable_thinking=False
+        - name: math_reasoning
+          dataset: project-numina/NuminaMath-CoT   # moved from AI-MO/NuminaMath-CoT
+          revision: 9d8d210c9f6a36c8f3cd84045668c9b7800ef517
+          file: data/train-00000-of-00005.parquet
+          row_groups: [0, 25, 50, 75, 100, 125, 150]
+          exclude_sources: [gsm8k]   # avoid anything derived from GSM8K
+          count: 51
+          format: chat_template      # user: problem, assistant: solution
+        - name: code
+          dataset: bigcode/self-oss-instruct-sc2-exec-filter-50k   # ungated (the-stack-smol is gated)
+          revision: 356bb069eee815daa6e23e9a282eeefe1490ad44
+          file: data/train-00000-of-00001.parquet
+          row_groups: [0, 10, 20, 30, 40, 50]
+          count: 38
+          format: chat_template      # user: instruction, assistant: response
+        - name: english_web
+          dataset: HuggingFaceFW/fineweb-edu
+          revision: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
+          file: sample/10BT/000_00000.parquet
+          row_groups: [0, 100, 200, 300, 400, 500, 600, 700]
+          count: 51
+          format: raw
+        - name: multilingual_web
+          dataset: HuggingFaceFW/fineweb-2
+          revision: af9c13333eb981300149d5ca60a8e9d659b276b9
+          # held-out "test" files per language (50-100 MB each), not a benchmark
+          files:
+            bul_Cyrl: {file: data/bul_Cyrl/test/000_00000.parquet, count: 7}
+            deu_Latn: {file: data/deu_Latn/test/000_00000.parquet, count: 7}
+            fra_Latn: {file: data/fra_Latn/test/000_00000.parquet, count: 7}
+            spa_Latn: {file: data/spa_Latn/test/000_00000.parquet, count: 6}
+            jpn_Jpan: {file: data/jpn_Jpan/test/000_00000.parquet, count: 6}
+            cmn_Hani: {file: data/cmn_Hani/test/000_00000.parquet, count: 6}
+          row_groups: [0, 10, 20]
+          count: 39
+          format: raw
+      exclude_overlap_with: [wikitext-2 test, mmlu test+dev, hellaswag validation, gsm8k test]
+      overlap_ngram_words: 13
+  gguf:
+    tool: llama.cpp
+    convert_from: hf_bf16          # convert_hf_to_gguf.py --outtype bf16
+    quant_type: Q4_K_M
+    imatrix: false                 # deliberately no importance matrix / calibration
+    nthreads: 4
+
+evaluation:
+  perplexity:
+    dataset: Salesforce/wikitext
+    revision: b08601e04326c79dfdd32d625aee71d232d685c3
+    file: wikitext-2-raw-v1/test-00000-of-00001.parquet
+    join: "\n\n"
+    window: 2048                   # tokens per window, non-overlapping, last partial window dropped
+    prepend_bos: false             # model is used without BOS; first token of each window is context only
+    max_windows: null              # null = all
+  kl_divergence:
+    reference: bf16                # D23 (confirmed 2026-12-08): FP16 logits of the original saved on local disk
+    same_tokens_as: perplexity
+    vocab: full                    # exact KL over all 100352 tokens
+    per_token_outputs: [nll, kld, top1_match, p_correct_ref, p_correct_q]
+  benchmarks:
+    harness: lm-evaluation-harness
+    mmlu:
+      dataset: cais/mmlu
+      revision: c30699e8356da336a370243923dbaf21066bb9fe
+      num_fewshot: 5               # few-shot examples from the dev split
+      per_subject: 20              # provisional; 57 subjects -> 1140 questions
+      metric: acc
+    hellaswag:
+      dataset: Rowan/hellaswag
+      revision: 218ec52e09a7e7462a5400043bb9a69a41d06b76
+      split: validation
+      num_fewshot: 0
+      limit: 1000                  # provisional
+      metric: acc_norm
+    gsm8k:
+      dataset: openai/gsm8k
+      revision: 740312add88f781978c0658806c59bc2815b9866
+      config: main
+      split: test
+      limit: 250
+      num_fewshot: 8               # standard chain-of-thought exemplars
+      chat_template: true
+      fewshot_as_multiturn: true
+      enable_thinking: false
+      do_sample: false             # greedy (IBM recommends T=1.0, top_p=0.95; deviation documented)
+      max_new_tokens: 500
+      log_truncation: true         # flag responses that hit max_new_tokens
+      metrics: [exact_match_strict, exact_match_flexible, truncation_rate, mean_output_tokens]
+  performance:                     # D20: measure everything that differs between the models
+    storage:                       # from the files, no GPU needed
+      - "total_size_bytes and per-file sizes; compression ratio vs bf16"
+      - "bits_per_weight overall and per component (embeddings, attention q/k/v/o, MLP, lm_head, norms)"
+      - "per-tensor storage type (GGUF: Q4_K/Q6_K/F32...; AWQ: int4 packed + scales + zero points)"
+      - "overhead of scales/zero points (bytes and % of total)"
+      - "download time from Hugging Face; SHA-256 of every file"
+    loading:
+      - "load time to GPU (cold page cache and warm), CPU RAM peak while loading"
+      - "VRAM per GPU after loading (weights only) and framework/runtime overhead"
+    memory:
+      - "VRAM per GPU while the evaluations run (logged by the evaluation jobs)"
+      - "KV cache bytes per token (theory) and single-GPU fit: quantized models also fit on ONE T4 (bf16 cannot)"
+    # speed grid (TTFT/TPOT/prefill/decode at batch 1/8/32 x prompt 128/512/2048), offline throughput
+    # and power/energy (W, J/token): DROPPED for all models by the owner on 2026-12-08 (D27)
+    quantization_process:          # Step 5
+      - "wall time, peak CPU RAM, peak VRAM, calibration time (AWQ), per-layer timing"
+    quality_detail:
+      - "KLD distribution (median, p90, p99, p99.9, max), KLD vs position in window"
+      - "top-1 agreement with bf16, probability of the correct token (bf16 vs quantized)"
+      - "per-subject MMLU accuracy, 95% confidence intervals for every accuracy"
+      - "answer flips vs bf16 (right->wrong, wrong->right) per benchmark"
+      - "GSM8K output length distribution and truncation rate"
+    record: [file_size_bytes, bits_per_weight, load_time_s, vram_bytes_per_gpu]
+
+engines:                           # confirmed by the pilot (runs/2026-12-07_04_pilot_gpu_16), D22
+  ppl_kld:
+    bf16: transformers               # FP16, device_map over 2 GPUs; writes the reference logits to disk (D23)
+    awq: transformers
+    q4km: "transformers (GGUF dequantized) if it loads Granite GGUF, else llama.cpp llama-perplexity"
+    f16_gguf_baseline: llama.cpp     # llama-perplexity --kl-divergence-base (reference for q4km in llama.cpp)
+  benchmarks_and_performance:
+    bf16: vllm                       # 0.34.0 cu130, TP=2
+    awq: vllm                        # MarlinLinearKernel on sm75
+    q4km: llama.cpp                  # llama-server + lm-eval; vllm-gguf-plugin 0.0.5 is broken for this model
+    f16_gguf_baseline: "none (D27: no speed benchmarking); the F16 GGUF is only the llama.cpp PPL/KLD reference"
+
+logging:
+  per_sample: true                 # lm-eval --log_samples
+  environment_snapshot: [pip_freeze, nvidia_smi, cpu_ram, kaggle_image, git_commit]
+  quota_before_after: true
+
+prep:                              # Step 3, Kaggle CPU session (no GPU quota)
+  cache_bf16_weights: true         # BF16 safetensors kept as kernel output for later sessions
+  llama_cpp:
+    repo: https://github.com/ggml-org/llama.cpp
+    tag: v1.1.1
+    commit: 1579b02545274244eb159d204218d8dfab37baf0
+    targets: [llama-quantize, llama-perplexity, llama-bench, llama-batched-bench, llama-server,
+              llama-cli, llama-gguf-split, llama-tokenize]
+    common_flags: ["-DBUILD_SHARED_LIBS=OFF", "-DLLAMA_CURL=OFF", "-DGGML_NATIVE=OFF",
+                   "-DGGML_AVX2=ON", "-DGGML_FMA=ON", "-DGGML_F16C=ON", "-DCMAKE_BUILD_TYPE=Release"]
+    cuda_flags: ["-DGGML_CUDA=ON", "-DCMAKE_CUDA_ARCHITECTURES=75"]
+    # Step 4b: CUDA build in a free CPU session with the CUDA 13.0 toolkit from PyPI
+    # (same nvcc 13.0.88 as the Kaggle GPU image). No libcuda stub in the pip toolkit ->
+    # GGML_CUDA_NO_VMM=ON (legacy memory pool instead of CUDA virtual memory management).
+    cuda_cpu_build:
+      extra_flags: ["-DGGML_CUDA_NO_VMM=ON"]
+      toolkit_pip: ["nvidia-cuda-nvcc==13.0.88", "nvidia-cuda-runtime==13.0.96", "nvidia-cublas==13.0.2.14",
+                    "nvidia-cuda-cccl==13.0.85", "nvidia-cuda-crt==13.0.88", "nvidia-nvvm==13.0.88",
+                  "nvidia-nvml-dev==13.0.87"]   # header only; ggml-cuda loads libnvidia-ml at runtime

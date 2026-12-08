@@ -1,0 +1,49 @@
+{
+  "model": "/tmp/granite-4.2-8b-bf16",
+  "bench": "hellaswag_0shot",
+  "tp": 2,
+  "max_model_len": 4096,
+  "limit": null,
+  "versions": {
+    "vllm": "0.34.0"
+  },
+  "load_s": 152.2,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 12883,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 12883,
+      "total_mib": 15360
+    }
+  },
+  "quantization": "None",
+  "seconds": 200.6,
+  "n": 1000,
+  "results": {
+    "hellaswag": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 1000,
+      "acc,none": 0.574,
+      "acc_stderr,none": 0.015645087688113762,
+      "acc_norm,none": 0.746,
+      "acc_norm_stderr,none": 0.013772206565168622
+    }
+  },
+  "gpu_mem_end": {
+    "gpu0": {
+      "used_mib": 13823,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 13823,
+      "total_mib": 15360
+    }
+  },
+  "vram_peak_mib": {
+    "0": 13823,
+    "1": 13823
+  }
+}

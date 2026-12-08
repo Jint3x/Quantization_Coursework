@@ -1,0 +1,664 @@
+$ /tmp/venv-eval/bin/python -m quantlab.jobs.vllm_bench --model /tmp/granite-4.2-8b-bf16 --out /kaggle/working/small/vllm --name bf16 --bench gsm8k_cot_chat --tp 2 --max-model-len 4096
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+W1208 15:17:34.986000 2373 venv-eval/lib/python3.13/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:17:34.987000 2373 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:17:34.987000 2373 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=2373) INFO 12-08 15:17:45 [startup.py:96] non-default args: {'dtype': 'half', 'seed': 1234, 'max_model_len': 4096, 'tensor_parallel_size': 2, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.9, 'disable_log_stats': True, 'model': '/tmp/granite-4.2-8b-bf16'}
+(MainProcess pid=2373) INFO 12-08 15:17:45 [model.py:761] Resolved architecture: GraniteForCausalLM
+(MainProcess pid=2373) WARNING 12-08 15:17:45 [model.py:2560] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=2373) INFO 12-08 15:17:45 [model.py:2214] Using max model len 4096
+(MainProcess pid=2373) INFO 12-08 15:17:45 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=2373) INFO 12-08 15:17:45 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=2373) INFO 12-08 15:17:46 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+W1208 15:17:48.502000 2402 venv-eval/lib/python3.13/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:17:48.502000 2402 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:17:48.502000 2402 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=2402) INFO 12-08 15:17:56 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/tmp/granite-4.2-8b-bf16', speculative_config=None, tokenizer='/tmp/granite-4.2-8b-bf16', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1234, served_model_name=/tmp/granite-4.2-8b-bf16, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=2402) INFO 12-08 15:17:56 [multiproc_executor.py:191] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.19.2.2 (local), world_size=2, local_world_size=2
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+W1208 15:17:58.607000 2428 venv-eval/lib/python3.13/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:17:58.608000 2428 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:17:58.608000 2428 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1208 15:17:58.622000 2427 venv-eval/lib/python3.13/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 15:17:58.622000 2427 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 15:17:58.623000 2427 venv-eval/lib/python3.13/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=2428) INFO 12-08 15:18:08 [parallel_state.py:1935] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_af776e7f1b2a4b92ae1dba3a712f43c5 backend=nccl
+(Worker pid=2427) INFO 12-08 15:18:08 [parallel_state.py:1935] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_af776e7f1b2a4b92ae1dba3a712f43c5 backend=nccl
+(Worker pid=2428) INFO 12-08 15:18:09 [pynccl.py:148] vLLM is using nccl==2.30.7
+(Worker pid=2428) WARNING 12-08 15:18:10 [symm_mem.py:67] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=2427) WARNING 12-08 15:18:10 [symm_mem.py:67] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=2428) WARNING 12-08 15:18:10 [flashinfer_all_reduce.py:446] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=2427) WARNING 12-08 15:18:10 [flashinfer_all_reduce.py:446] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=2427) WARNING 12-08 15:18:10 [custom_all_reduce.py:284] Custom allreduce is disabled because your platform lacks GPU P2P capability or P2P test failed. To silence this warning, specify disable_custom_all_reduce=True explicitly.
+(Worker pid=2428) WARNING 12-08 15:18:10 [custom_all_reduce.py:284] Custom allreduce is disabled because your platform lacks GPU P2P capability or P2P test failed. To silence this warning, specify disable_custom_all_reduce=True explicitly.
+(Worker pid=2428) INFO 12-08 15:18:10 [cuda_communicator.py:380] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=2428) INFO 12-08 15:18:10 [parallel_state.py:2394] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2428) INFO 12-08 15:18:10 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(Worker pid=2427) INFO 12-08 15:18:10 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(Worker_TP0 pid=2428) INFO 12-08 15:18:11 [model_runner.py:412] Loading model from scratch...
+(Worker_TP1 pid=2427) ERROR 12-08 15:18:11 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP0 pid=2428) ERROR 12-08 15:18:11 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP0 pid=2428) INFO 12-08 15:18:11 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=2428) INFO 12-08 15:18:11 [base_loader.py:95] Initializing model took 0.564967 seconds
+(Worker_TP0 pid=2428) INFO 12-08 15:18:11 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 16.38 GiB. Available RAM: 2.92 GiB.
+(Worker_TP0 pid=2428) INFO 12-08 15:18:11 [weight_utils.py:1184] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre) and the checkpoint size (16.38 GiB) exceeds 90% of available RAM (2.92 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:11 [utils.py:345] Attempted to load weight lm_head.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:12 [utils.py:345] Attempted to load weight lm_head.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:12 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:12 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:14 [utils.py:345] Attempted to load weight layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:15 [utils.py:345] Attempted to load weight layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:16 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:17 [utils.py:345] Attempted to load weight layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:18 [utils.py:345] Attempted to load weight layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:19 [utils.py:345] Attempted to load weight layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:20 [utils.py:345] Attempted to load weight layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:21 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:21 [utils.py:345] Attempted to load weight layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:21 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:21 [utils.py:345] Attempted to load weight layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:22 [utils.py:345] Attempted to load weight layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:11<00:33, 11.26s/it]
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:23 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:23 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:23 [utils.py:345] Attempted to load weight layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:23 [utils.py:345] Attempted to load weight layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:24 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:24 [utils.py:345] Attempted to load weight layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:24 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:24 [utils.py:345] Attempted to load weight layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:25 [utils.py:345] Attempted to load weight layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:26 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:26 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:26 [utils.py:345] Attempted to load weight layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:26 [utils.py:345] Attempted to load weight layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:27 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:27 [utils.py:345] Attempted to load weight layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:27 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:27 [utils.py:345] Attempted to load weight layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:28 [utils.py:345] Attempted to load weight layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:29 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:29 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:29 [utils.py:345] Attempted to load weight layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:29 [utils.py:345] Attempted to load weight layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:30 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:30 [utils.py:345] Attempted to load weight layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:30 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:30 [utils.py:345] Attempted to load weight layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:31 [utils.py:345] Attempted to load weight layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:32 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:32 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:32 [utils.py:345] Attempted to load weight layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:32 [utils.py:345] Attempted to load weight layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:33 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:33 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:33 [utils.py:345] Attempted to load weight layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:33 [utils.py:345] Attempted to load weight layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.24.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:34 [utils.py:345] Attempted to load weight layers.24.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:35 [utils.py:345] Attempted to load weight layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:35 [utils.py:345] Attempted to load weight layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:35 [utils.py:345] Attempted to load weight layers.24.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:35 [utils.py:345] Attempted to load weight layers.24.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:36 [utils.py:345] Attempted to load weight layers.25.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.25.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:37 [utils.py:345] Attempted to load weight layers.26.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.26.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:38 [utils.py:345] Attempted to load weight layers.27.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.28.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.29.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:39 [utils.py:345] Attempted to load weight layers.29.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:28<00:29, 14.76s/it]
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.29.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.29.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:40 [utils.py:345] Attempted to load weight layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:41 [utils.py:345] Attempted to load weight layers.30.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.31.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.32.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:42 [utils.py:345] Attempted to load weight layers.32.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.32.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.32.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.33.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:43 [utils.py:345] Attempted to load weight layers.33.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.33.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.33.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.34.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.35.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:44 [utils.py:345] Attempted to load weight layers.35.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.35.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.35.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.36.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:45 [utils.py:345] Attempted to load weight layers.36.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.36.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.36.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:46 [utils.py:345] Attempted to load weight layers.37.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.38.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.39.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:47 [utils.py:345] Attempted to load weight layers.39.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.39.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.39.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:48 [utils.py:345] Attempted to load weight layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:49 [utils.py:345] Attempted to load weight layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:38<00:12, 12.42s/it]
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:50 [utils.py:345] Attempted to load weight layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:51 [utils.py:345] Attempted to load weight layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=2427) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:52 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:41<00:00,  8.68s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:41<00:00, 10.27s/it]
+
+(Worker_TP0 pid=2428) INFO 12-08 15:18:52 [default_loader.py:543] Loading weights took 41.09 seconds
+(Worker_TP0 pid=2428) INFO 12-08 15:18:54 [model_runner.py:441] Model loading took 8.25 GiB memory and 43.905767 seconds
+(Worker_TP1 pid=2427) INFO 12-08 15:18:54 [model_runner.py:441] Model loading took 8.25 GiB memory and 43.922399 seconds
+(Worker_TP0 pid=2428) WARNING 12-08 15:18:54 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(Worker_TP0 pid=2428) INFO 12-08 15:18:54 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2402) INFO 12-08 15:18:55 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2402) INFO 12-08 15:18:55 [utils.py:419] Using LBNHC KV cache layout.
+(Worker_TP0 pid=2428) INFO 12-08 15:18:59 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=41
+(Worker_TP1 pid=2427) INFO 12-08 15:18:59 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=41
+(Worker_TP0 pid=2428) INFO 12-08 15:18:59 [decorators.py:326] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/2352f5e09432e44b692e1fabbe2edf936b28c5fc783b27989a7625d80215aafa/rank_0_0/model
+(Worker_TP0 pid=2428) INFO 12-08 15:18:59 [monitor.py:62] [backbone] torch.compile took 0.53 s in total
+(Worker_TP1 pid=2427) INFO 12-08 15:18:59 [decorators.py:326] [backbone] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/2352f5e09432e44b692e1fabbe2edf936b28c5fc783b27989a7625d80215aafa/rank_1_0/model
+(Worker_TP1 pid=2427) INFO 12-08 15:18:59 [monitor.py:62] [backbone] torch.compile took 0.53 s in total
+(Worker_TP1 pid=2427) INFO 12-08 15:18:59 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.08 s
+(Worker_TP0 pid=2428) INFO 12-08 15:18:59 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.08 s
+(Worker_TP0 pid=2428) INFO 12-08 15:19:04 [gpu_worker.py:795] Available KV cache memory: 4.31 GiB
+(Worker_TP0 pid=2428) INFO 12-08 15:19:04 [kernel_warmup.py:294] JIT kernel warmup starting.
+(Worker_TP0 pid=2428) INFO 12-08 15:19:04 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=2427) INFO 12-08 15:19:04 [kernel_warmup.py:294] JIT kernel warmup starting.
+(Worker_TP1 pid=2427) INFO 12-08 15:19:04 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:14,  3.49it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:14,  3.49it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:13,  3.53it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:01<00:13,  3.57it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:01<00:12,  3.61it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:12,  3.63it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:12,  3.65it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:02<00:11,  3.68it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:02<00:10,  3.83it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:02<00:10,  3.95it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:02<00:09,  4.04it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:03<00:09,  4.10it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:03<00:09,  4.17it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:03<00:08,  4.22it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:03<00:08,  4.27it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:04<00:08,  4.33it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:04<00:07,  4.46it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:04<00:07,  4.61it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:04<00:06,  4.68it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:04<00:06,  4.76it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:05<00:06,  4.80it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:05<00:05,  4.87it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:05<00:05,  4.95it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:05<00:05,  4.97it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:05<00:05,  5.17it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:06<00:04,  5.33it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:06<00:04,  5.46it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:06<00:04,  5.53it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:06<00:03,  5.63it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:06<00:03,  5.64it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:06<00:03,  5.76it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:07<00:03,  5.86it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:07<00:02,  6.05it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:07<00:02,  6.17it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:07<00:02,  6.32it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:07<00:02,  6.41it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:07<00:02,  6.46it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:07<00:01,  6.53it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:08<00:01,  6.62it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:08<00:01,  6.65it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:08<00:01,  6.75it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:08<00:01,  6.82it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:08<00:01,  6.89it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:08<00:01,  6.96it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:08<00:00,  6.89it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:09<00:00,  6.96it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:09<00:00,  7.17it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:09<00:00,  7.01it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:09<00:00,  7.17it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:09<00:00,  7.10it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:09<00:00,  7.05it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:09<00:00,  5.20it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/35 [00:00<00:06,  5.57it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:05,  5.69it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:05,  5.71it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:05,  5.69it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:00<00:05,  5.73it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:01<00:05,  5.78it/s]Capturing CUDA graphs (FULL):  20%|██        | 7/35 [00:01<00:04,  5.83it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:01<00:04,  5.92it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:01<00:04,  6.18it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:01<00:04,  6.20it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 11/35 [00:01<00:03,  6.39it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:01<00:03,  6.45it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:02<00:03,  6.55it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:02<00:03,  6.67it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:02<00:02,  6.79it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:02<00:02,  6.93it/s]Capturing CUDA graphs (FULL):  49%|████▊     | 17/35 [00:02<00:02,  7.23it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:02<00:02,  7.43it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:02<00:02,  7.59it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:03<00:01,  7.69it/s]Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:03<00:01,  7.94it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:03<00:01,  8.11it/s]Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:03<00:01,  8.30it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:03<00:01,  8.42it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:03<00:01,  8.61it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:03<00:01,  8.81it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:03<00:00,  8.88it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:03<00:00,  9.08it/s]Capturing CUDA graphs (FULL):  83%|████████▎ | 29/35 [00:04<00:00,  9.21it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:04<00:00,  9.35it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:04<00:00,  9.44it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:04<00:00,  9.60it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:04<00:00,  9.82it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:04<00:00,  9.84it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:04<00:00,  7.51it/s]
+(Worker_TP1 pid=2427) INFO 12-08 15:19:39 [model_runner.py:1216] Graph capturing finished in 15 secs, took 1.40 GiB
+(Worker_TP1 pid=2427) INFO 12-08 15:19:39 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 8.37 GiB for consumed memory (weights + non-torch), 0.43 GiB for peak activation, and 1.4 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2957524685` (2.75 GiB) to fit into requested memory, or `--kv-cache-memory=4272747008` (3.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.31 GiB.
+(Worker_TP0 pid=2428) INFO 12-08 15:19:39 [model_runner.py:1216] Graph capturing finished in 15 secs, took 1.40 GiB
+(Worker_TP0 pid=2428) INFO 12-08 15:19:39 [gpu_worker.py:1175] Free memory on device (14.33/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 8.37 GiB for consumed memory (weights + non-torch), 0.43 GiB for peak activation, and 1.4 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2957524685` (2.75 GiB) to fit into requested memory, or `--kv-cache-memory=4272747008` (3.98 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.31 GiB.
+(Worker_TP0 pid=2428) INFO 12-08 15:19:40 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=2427) INFO 12-08 15:19:40 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=2427) INFO 12-08 15:19:41 [extensible_kv_cache.py:693] Memory after warmup: 4.48 GiB free, 0.08 GiB committed to the KV cache, 0.71 GiB kept for transient activations (0.51 GiB allocated at peak, 0.71 GiB of torch reservation growth); 528 KV cache blocks (2.58 GiB) fit within the requested 13.11 GiB. Torch may reserve up to 9.94 GiB.
+(Worker_TP0 pid=2428) INFO 12-08 15:19:41 [extensible_kv_cache.py:693] Memory after warmup: 4.48 GiB free, 0.08 GiB committed to the KV cache, 0.71 GiB kept for transient activations (0.51 GiB allocated at peak, 0.71 GiB of torch reservation growth); 528 KV cache blocks (2.58 GiB) fit within the requested 13.11 GiB. Torch may reserve up to 9.94 GiB.
+(EngineCore pid=2402) INFO 12-08 15:19:41 [kv_cache_utils.py:1168] GPU KV cache size: 33,792 tokens, Maximum concurrency for 4,096 tokens per request: 8.25x
+(Worker_TP1 pid=2427) INFO 12-08 15:19:41 [extensible_kv_cache.py:536] Extended KV cache to 528 blocks (2.58 GiB).
+(Worker_TP0 pid=2428) INFO 12-08 15:19:41 [extensible_kv_cache.py:536] Extended KV cache to 528 blocks (2.58 GiB).
+(EngineCore pid=2402) INFO 12-08 15:19:41 [core.py:451] init engine (profile, create kv cache, warmup model) took 46.48 s (compilation: 0.53 s)
+(EngineCore pid=2402) INFO 12-08 15:19:42 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=2373) INFO 12-08 15:19:43 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+QL_STAGE loaded 128.9
+QL_STAGE gsm8k_cot_chat started (quantization None, tp 2)
+generation_kwargs: {'max_gen_toks': 500} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 239367.93 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 123213.52 examples/s]
+  0%|          | 0/250 [00:00<?, ?it/s]  2%|▏         | 6/250 [00:00<00:04, 56.69it/s]  5%|▍         | 12/250 [00:00<00:04, 58.20it/s]  7%|▋         | 18/250 [00:00<00:03, 58.30it/s] 10%|▉         | 24/250 [00:00<00:03, 57.77it/s] 12%|█▏        | 31/250 [00:00<00:03, 59.17it/s] 15%|█▌        | 38/250 [00:00<00:03, 61.08it/s] 18%|█▊        | 45/250 [00:00<00:03, 61.90it/s] 21%|██        | 52/250 [00:00<00:03, 60.59it/s] 24%|██▎       | 59/250 [00:00<00:03, 61.51it/s] 26%|██▋       | 66/250 [00:01<00:02, 62.01it/s] 29%|██▉       | 73/250 [00:01<00:02, 62.86it/s] 32%|███▏      | 80/250 [00:01<00:02, 62.82it/s] 35%|███▍      | 87/250 [00:01<00:02, 62.71it/s] 38%|███▊      | 94/250 [00:01<00:02, 62.79it/s] 40%|████      | 101/250 [00:01<00:02, 62.41it/s] 43%|████▎     | 108/250 [00:01<00:02, 62.90it/s] 46%|████▌     | 115/250 [00:01<00:02, 62.87it/s] 49%|████▉     | 122/250 [00:01<00:02, 63.24it/s] 52%|█████▏    | 129/250 [00:02<00:01, 63.49it/s] 54%|█████▍    | 136/250 [00:02<00:01, 63.80it/s] 57%|█████▋    | 143/250 [00:02<00:01, 64.18it/s] 60%|██████    | 150/250 [00:02<00:01, 64.45it/s] 63%|██████▎   | 157/250 [00:02<00:01, 64.78it/s] 66%|██████▌   | 164/250 [00:02<00:01, 64.78it/s] 68%|██████▊   | 171/250 [00:02<00:01, 64.18it/s] 71%|███████   | 178/250 [00:02<00:01, 63.72it/s] 74%|███████▍  | 185/250 [00:02<00:01, 63.69it/s] 77%|███████▋  | 192/250 [00:03<00:00, 63.36it/s] 80%|███████▉  | 199/250 [00:03<00:00, 63.37it/s] 82%|████████▏ | 206/250 [00:03<00:00, 63.19it/s] 85%|████████▌ | 213/250 [00:03<00:00, 63.17it/s] 88%|████████▊ | 220/250 [00:03<00:00, 62.68it/s] 91%|█████████ | 227/250 [00:03<00:00, 62.90it/s] 94%|█████████▎| 234/250 [00:03<00:00, 63.10it/s] 96%|█████████▋| 241/250 [00:03<00:00, 61.11it/s] 99%|█████████▉| 248/250 [00:03<00:00, 60.78it/s]100%|██████████| 250/250 [00:04<00:00, 62.39it/s]
+Running generate_until requests:   0%|          | 0/250 [00:00<?, ?it/s]
+Rendering prompts:   0%|          | 0/250 [00:00<?, ?it/s][A(Worker_TP0 pid=2428) WARNING 12-08 15:20:01 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+
+Rendering prompts:  65%|██████▍   | 162/250 [00:00<00:00, 1614.52it/s][ARendering prompts: 100%|██████████| 250/250 [00:00<00:00, 1511.18it/s]
+
+Processed prompts:   0%|          | 0/250 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s][A
+Processed prompts:   0%|          | 1/250 [00:31<2:09:04, 31.10s/it, est. speed input: 28.65 toks/s, output: 2.25 toks/s][A
+Processed prompts:   1%|          | 2/250 [00:39<1:13:01, 17.67s/it, est. speed input: 45.07 toks/s, output: 5.08 toks/s][A
+Processed prompts:   1%|          | 3/250 [00:41<42:46, 10.39s/it, est. speed input: 64.50 toks/s, output: 8.22 toks/s]  [A
+Processed prompts:   2%|▏         | 4/250 [00:42<28:38,  6.99s/it, est. speed input: 82.05 toks/s, output: 11.31 toks/s][A
+Processed prompts:   2%|▏         | 5/250 [00:42<18:24,  4.51s/it, est. speed input: 102.04 toks/s, output: 14.73 toks/s][A
+Processed prompts:   2%|▏         | 6/250 [00:45<15:45,  3.88s/it, est. speed input: 116.75 toks/s, output: 17.51 toks/s][A
+Processed prompts:   3%|▎         | 7/250 [00:47<12:30,  3.09s/it, est. speed input: 132.18 toks/s, output: 20.62 toks/s][A
+Processed prompts:   3%|▎         | 8/250 [00:50<13:10,  3.27s/it, est. speed input: 139.71 toks/s, output: 22.33 toks/s][A
+Processed prompts:   4%|▎         | 9/250 [00:52<11:36,  2.89s/it, est. speed input: 150.76 toks/s, output: 25.41 toks/s][A
+Processed prompts:   4%|▍         | 10/250 [00:55<11:08,  2.78s/it, est. speed input: 159.78 toks/s, output: 28.34 toks/s][A
+Processed prompts:   4%|▍         | 11/250 [00:58<11:32,  2.90s/it, est. speed input: 166.26 toks/s, output: 31.07 toks/s][A
+Processed prompts:   5%|▍         | 12/250 [00:59<09:37,  2.43s/it, est. speed input: 177.12 toks/s, output: 34.63 toks/s][A
+Processed prompts:   5%|▌         | 13/250 [01:02<09:16,  2.35s/it, est. speed input: 185.39 toks/s, output: 37.79 toks/s][A
+Processed prompts:   6%|▌         | 15/250 [01:08<11:14,  2.87s/it, est. speed input: 191.94 toks/s, output: 40.53 toks/s][A
+Processed prompts:   6%|▋         | 16/250 [01:27<26:02,  6.68s/it, est. speed input: 162.11 toks/s, output: 37.38 toks/s][A
+Processed prompts:   7%|▋         | 18/250 [01:33<19:51,  5.13s/it, est. speed input: 171.05 toks/s, output: 45.30 toks/s][A
+Processed prompts:  10%|▉         | 24/250 [01:33<06:59,  1.86s/it, est. speed input: 228.73 toks/s, output: 77.45 toks/s][A
+Processed prompts:  12%|█▏        | 29/250 [01:38<05:33,  1.51s/it, est. speed input: 261.42 toks/s, output: 98.69 toks/s][A
+Processed prompts:  14%|█▎        | 34/250 [01:43<04:39,  1.29s/it, est. speed input: 291.91 toks/s, output: 118.40 toks/s][A
+Processed prompts:  14%|█▍        | 36/250 [01:56<08:01,  2.25s/it, est. speed input: 273.45 toks/s, output: 112.60 toks/s][A
+Processed prompts:  15%|█▍        | 37/250 [01:58<07:42,  2.17s/it, est. speed input: 277.13 toks/s, output: 112.35 toks/s][A
+Processed prompts:  15%|█▌        | 38/250 [02:01<08:27,  2.40s/it, est. speed input: 275.64 toks/s, output: 112.98 toks/s][A
+Processed prompts:  16%|█▌        | 40/250 [02:05<08:02,  2.30s/it, est. speed input: 280.27 toks/s, output: 112.65 toks/s][A
+Processed prompts:  16%|█▋        | 41/250 [02:06<07:14,  2.08s/it, est. speed input: 284.82 toks/s, output: 112.67 toks/s][A
+Processed prompts:  17%|█▋        | 42/250 [02:08<06:42,  1.93s/it, est. speed input: 288.50 toks/s, output: 112.43 toks/s][A
+Processed prompts:  17%|█▋        | 43/250 [02:09<05:56,  1.72s/it, est. speed input: 292.91 toks/s, output: 112.44 toks/s][A
+Processed prompts:  18%|█▊        | 44/250 [02:11<06:46,  1.97s/it, est. speed input: 293.25 toks/s, output: 111.17 toks/s][A
+Processed prompts:  18%|█▊        | 45/250 [02:13<06:17,  1.84s/it, est. speed input: 296.42 toks/s, output: 111.09 toks/s][A
+Processed prompts:  18%|█▊        | 46/250 [02:14<05:22,  1.58s/it, est. speed input: 300.87 toks/s, output: 111.53 toks/s][A
+Processed prompts:  19%|█▉        | 47/250 [02:16<06:07,  1.81s/it, est. speed input: 301.82 toks/s, output: 113.21 toks/s][A
+Processed prompts:  19%|█▉        | 48/250 [02:19<06:53,  2.05s/it, est. speed input: 302.20 toks/s, output: 112.41 toks/s][A
+Processed prompts:  20%|█▉        | 49/250 [02:20<05:34,  1.67s/it, est. speed input: 306.71 toks/s, output: 112.86 toks/s][A
+Processed prompts:  20%|██        | 50/250 [02:20<04:45,  1.43s/it, est. speed input: 310.93 toks/s, output: 113.56 toks/s][A
+Processed prompts:  20%|██        | 51/250 [02:23<05:24,  1.63s/it, est. speed input: 312.34 toks/s, output: 113.44 toks/s][A
+Processed prompts:  21%|██        | 52/250 [02:23<03:54,  1.18s/it, est. speed input: 318.09 toks/s, output: 116.83 toks/s][A
+Processed prompts:  21%|██        | 53/250 [02:23<03:19,  1.01s/it, est. speed input: 322.69 toks/s, output: 117.76 toks/s][A
+Processed prompts:  22%|██▏       | 54/250 [02:26<04:54,  1.50s/it, est. speed input: 322.63 toks/s, output: 117.11 toks/s][A
+Processed prompts:  22%|██▏       | 55/250 [02:27<04:29,  1.38s/it, est. speed input: 326.07 toks/s, output: 117.77 toks/s][A
+Processed prompts:  22%|██▏       | 56/250 [02:28<04:28,  1.38s/it, est. speed input: 328.79 toks/s, output: 120.03 toks/s][A
+Processed prompts:  23%|██▎       | 57/250 [02:30<05:01,  1.56s/it, est. speed input: 330.13 toks/s, output: 120.03 toks/s][A
+Processed prompts:  23%|██▎       | 58/250 [02:32<04:39,  1.45s/it, est. speed input: 333.12 toks/s, output: 120.69 toks/s][A
+Processed prompts:  24%|██▎       | 59/250 [02:32<03:55,  1.23s/it, est. speed input: 337.13 toks/s, output: 121.74 toks/s][A
+Processed prompts:  24%|██▍       | 60/250 [02:39<08:55,  2.82s/it, est. speed input: 328.67 toks/s, output: 118.01 toks/s][A
+Processed prompts:  24%|██▍       | 61/250 [02:40<06:54,  2.19s/it, est. speed input: 332.52 toks/s, output: 119.31 toks/s][A
+Processed prompts:  25%|██▍       | 62/250 [02:42<07:32,  2.41s/it, est. speed input: 331.81 toks/s, output: 119.11 toks/s][A
+Processed prompts:  25%|██▌       | 63/250 [02:43<06:09,  1.98s/it, est. speed input: 335.01 toks/s, output: 119.41 toks/s][A
+Processed prompts:  26%|██▌       | 65/250 [02:46<05:02,  1.63s/it, est. speed input: 340.29 toks/s, output: 121.31 toks/s][A
+Processed prompts:  26%|██▋       | 66/250 [02:50<06:56,  2.26s/it, est. speed input: 336.91 toks/s, output: 118.98 toks/s][A
+Processed prompts:  27%|██▋       | 67/250 [02:52<06:15,  2.05s/it, est. speed input: 338.98 toks/s, output: 119.35 toks/s][A
+Processed prompts:  27%|██▋       | 68/250 [02:53<06:02,  1.99s/it, est. speed input: 340.29 toks/s, output: 118.93 toks/s][A
+Processed prompts:  28%|██▊       | 69/250 [02:55<05:38,  1.87s/it, est. speed input: 342.06 toks/s, output: 118.77 toks/s][A
+Processed prompts:  28%|██▊       | 70/250 [02:56<04:37,  1.54s/it, est. speed input: 345.46 toks/s, output: 119.37 toks/s][A
+Processed prompts:  28%|██▊       | 71/250 [02:58<05:24,  1.81s/it, est. speed input: 345.38 toks/s, output: 118.09 toks/s][A
+Processed prompts:  29%|██▉       | 72/250 [03:01<05:54,  1.99s/it, est. speed input: 345.42 toks/s, output: 117.58 toks/s][A
+Processed prompts:  29%|██▉       | 73/250 [03:02<05:31,  1.87s/it, est. speed input: 347.05 toks/s, output: 117.19 toks/s][A
+Processed prompts:  30%|██▉       | 74/250 [03:03<04:48,  1.64s/it, est. speed input: 349.61 toks/s, output: 117.60 toks/s][A
+Processed prompts:  30%|███       | 75/250 [03:09<07:58,  2.74s/it, est. speed input: 344.20 toks/s, output: 114.72 toks/s][A
+Processed prompts:  30%|███       | 76/250 [03:09<05:40,  1.96s/it, est. speed input: 348.46 toks/s, output: 116.35 toks/s][A
+Processed prompts:  31%|███       | 77/250 [03:11<05:50,  2.02s/it, est. speed input: 348.90 toks/s, output: 116.46 toks/s][A
+Processed prompts:  31%|███       | 78/250 [03:12<04:47,  1.67s/it, est. speed input: 351.77 toks/s, output: 117.44 toks/s][A
+Processed prompts:  32%|███▏      | 80/250 [03:15<04:53,  1.73s/it, est. speed input: 354.02 toks/s, output: 118.43 toks/s][A
+Processed prompts:  33%|███▎      | 82/250 [03:15<02:58,  1.06s/it, est. speed input: 362.54 toks/s, output: 123.46 toks/s][A
+Processed prompts:  34%|███▍      | 85/250 [03:17<02:15,  1.21it/s, est. speed input: 372.50 toks/s, output: 130.04 toks/s][A
+Processed prompts:  35%|███▌      | 88/250 [03:22<03:08,  1.16s/it, est. speed input: 375.81 toks/s, output: 132.66 toks/s][A
+Processed prompts:  36%|███▌      | 89/250 [03:25<03:59,  1.49s/it, est. speed input: 374.03 toks/s, output: 132.37 toks/s][A
+Processed prompts:  36%|███▌      | 90/250 [03:27<04:16,  1.60s/it, est. speed input: 374.29 toks/s, output: 131.58 toks/s][A
+Processed prompts:  36%|███▋      | 91/250 [03:28<03:58,  1.50s/it, est. speed input: 376.36 toks/s, output: 132.58 toks/s][A
+Processed prompts:  37%|███▋      | 92/250 [03:30<04:14,  1.61s/it, est. speed input: 376.78 toks/s, output: 132.00 toks/s][A
+Processed prompts:  37%|███▋      | 93/250 [03:31<03:38,  1.39s/it, est. speed input: 379.49 toks/s, output: 132.83 toks/s][A
+Processed prompts:  38%|███▊      | 94/250 [03:34<04:45,  1.83s/it, est. speed input: 377.95 toks/s, output: 131.29 toks/s][A
+Processed prompts:  38%|███▊      | 95/250 [03:36<04:53,  1.89s/it, est. speed input: 378.28 toks/s, output: 132.35 toks/s][A
+Processed prompts:  38%|███▊      | 96/250 [03:38<04:29,  1.75s/it, est. speed input: 379.73 toks/s, output: 131.97 toks/s][A
+Processed prompts:  39%|███▉      | 97/250 [03:40<04:32,  1.78s/it, est. speed input: 380.35 toks/s, output: 133.11 toks/s][A
+Processed prompts:  39%|███▉      | 98/250 [03:41<04:24,  1.74s/it, est. speed input: 381.31 toks/s, output: 132.62 toks/s][A
+Processed prompts:  40%|███▉      | 99/250 [03:43<04:24,  1.75s/it, est. speed input: 382.04 toks/s, output: 132.10 toks/s][A
+Processed prompts:  40%|████      | 100/250 [03:44<03:37,  1.45s/it, est. speed input: 384.58 toks/s, output: 133.90 toks/s][A
+Processed prompts:  40%|████      | 101/250 [03:46<04:19,  1.74s/it, est. speed input: 384.14 toks/s, output: 133.14 toks/s][A
+Processed prompts:  41%|████      | 102/250 [03:47<03:48,  1.54s/it, est. speed input: 386.00 toks/s, output: 133.23 toks/s][A
+Processed prompts:  42%|████▏     | 104/250 [03:50<03:45,  1.54s/it, est. speed input: 388.10 toks/s, output: 132.73 toks/s][A
+Processed prompts:  42%|████▏     | 105/250 [03:53<04:27,  1.85s/it, est. speed input: 387.07 toks/s, output: 131.90 toks/s][A
+Processed prompts:  42%|████▏     | 106/250 [03:54<03:56,  1.65s/it, est. speed input: 388.85 toks/s, output: 131.82 toks/s][A
+Processed prompts:  43%|████▎     | 107/250 [03:55<03:33,  1.49s/it, est. speed input: 390.61 toks/s, output: 131.70 toks/s][A
+Processed prompts:  43%|████▎     | 108/250 [03:56<03:01,  1.28s/it, est. speed input: 392.95 toks/s, output: 132.08 toks/s][A
+Processed prompts:  44%|████▎     | 109/250 [03:56<02:13,  1.05it/s, est. speed input: 396.26 toks/s, output: 132.24 toks/s][A
+Processed prompts:  44%|████▍     | 110/250 [03:58<02:32,  1.09s/it, est. speed input: 397.43 toks/s, output: 133.55 toks/s][A
+Processed prompts:  44%|████▍     | 111/250 [03:59<03:05,  1.33s/it, est. speed input: 397.78 toks/s, output: 134.56 toks/s][A
+Processed prompts:  45%|████▍     | 112/250 [04:01<03:10,  1.38s/it, est. speed input: 398.77 toks/s, output: 134.21 toks/s][A
+Processed prompts:  45%|████▌     | 113/250 [04:03<03:38,  1.59s/it, est. speed input: 398.79 toks/s, output: 134.69 toks/s][A
+Processed prompts:  46%|████▌     | 114/250 [04:04<03:22,  1.49s/it, est. speed input: 400.19 toks/s, output: 134.74 toks/s][A
+Processed prompts:  46%|████▌     | 115/250 [04:05<03:05,  1.37s/it, est. speed input: 401.78 toks/s, output: 134.46 toks/s][A
+Processed prompts:  46%|████▋     | 116/250 [04:07<03:28,  1.56s/it, est. speed input: 401.93 toks/s, output: 133.71 toks/s][A
+Processed prompts:  47%|████▋     | 117/250 [04:08<02:53,  1.30s/it, est. speed input: 404.12 toks/s, output: 133.86 toks/s][A
+Processed prompts:  47%|████▋     | 118/250 [04:10<02:59,  1.36s/it, est. speed input: 405.10 toks/s, output: 135.06 toks/s][A
+Processed prompts:  48%|████▊     | 119/250 [04:12<03:50,  1.76s/it, est. speed input: 404.10 toks/s, output: 134.79 toks/s][A
+Processed prompts:  48%|████▊     | 120/250 [04:14<03:31,  1.63s/it, est. speed input: 405.28 toks/s, output: 134.44 toks/s][A
+Processed prompts:  48%|████▊     | 121/250 [04:16<04:14,  1.97s/it, est. speed input: 404.13 toks/s, output: 133.39 toks/s][A
+Processed prompts:  49%|████▉     | 122/250 [04:17<03:33,  1.67s/it, est. speed input: 405.88 toks/s, output: 134.45 toks/s][A
+Processed prompts:  49%|████▉     | 123/250 [04:18<03:04,  1.45s/it, est. speed input: 407.60 toks/s, output: 134.28 toks/s][A
+Processed prompts:  50%|████▉     | 124/250 [04:19<02:53,  1.38s/it, est. speed input: 408.91 toks/s, output: 134.04 toks/s][A
+Processed prompts:  50%|█████     | 126/250 [04:21<02:07,  1.03s/it, est. speed input: 413.34 toks/s, output: 134.04 toks/s][A
+Processed prompts:  51%|█████     | 127/250 [04:22<02:00,  1.02it/s, est. speed input: 415.20 toks/s, output: 134.78 toks/s][A
+Processed prompts:  51%|█████     | 128/250 [04:24<02:46,  1.37s/it, est. speed input: 414.49 toks/s, output: 134.08 toks/s][A
+Processed prompts:  52%|█████▏    | 129/250 [04:24<02:04,  1.03s/it, est. speed input: 417.44 toks/s, output: 134.27 toks/s][A
+Processed prompts:  52%|█████▏    | 130/250 [04:25<02:12,  1.11s/it, est. speed input: 418.52 toks/s, output: 134.29 toks/s][A
+Processed prompts:  53%|█████▎    | 132/250 [04:27<01:47,  1.09it/s, est. speed input: 422.61 toks/s, output: 134.39 toks/s][A
+Processed prompts:  53%|█████▎    | 133/250 [04:28<02:05,  1.07s/it, est. speed input: 423.24 toks/s, output: 134.14 toks/s][A
+Processed prompts:  54%|█████▎    | 134/250 [04:30<02:22,  1.23s/it, est. speed input: 423.71 toks/s, output: 135.15 toks/s][A
+Processed prompts:  54%|█████▍    | 135/250 [04:30<01:47,  1.07it/s, est. speed input: 426.61 toks/s, output: 136.28 toks/s][A
+Processed prompts:  54%|█████▍    | 136/250 [04:33<02:54,  1.53s/it, est. speed input: 424.88 toks/s, output: 136.49 toks/s][A
+Processed prompts:  55%|█████▍    | 137/250 [04:35<02:47,  1.48s/it, est. speed input: 425.80 toks/s, output: 136.73 toks/s][A
+Processed prompts:  55%|█████▌    | 138/250 [04:36<02:29,  1.33s/it, est. speed input: 427.33 toks/s, output: 136.91 toks/s][A
+Processed prompts:  56%|█████▌    | 139/250 [04:36<02:12,  1.19s/it, est. speed input: 429.02 toks/s, output: 136.73 toks/s][A
+Processed prompts:  56%|█████▌    | 140/250 [04:38<02:28,  1.35s/it, est. speed input: 429.35 toks/s, output: 136.47 toks/s][A
+Processed prompts:  56%|█████▋    | 141/250 [04:39<02:06,  1.16s/it, est. speed input: 431.22 toks/s, output: 136.39 toks/s][A
+Processed prompts:  57%|█████▋    | 142/250 [04:40<01:59,  1.11s/it, est. speed input: 432.67 toks/s, output: 136.19 toks/s][A
+Processed prompts:  57%|█████▋    | 143/250 [04:42<02:37,  1.47s/it, est. speed input: 432.04 toks/s, output: 135.35 toks/s][A
+Processed prompts:  58%|█████▊    | 144/250 [04:43<02:27,  1.39s/it, est. speed input: 433.13 toks/s, output: 135.09 toks/s][A
+Processed prompts:  58%|█████▊    | 145/250 [04:46<02:50,  1.63s/it, est. speed input: 432.72 toks/s, output: 134.39 toks/s][A
+Processed prompts:  58%|█████▊    | 146/250 [04:47<02:35,  1.50s/it, est. speed input: 433.79 toks/s, output: 134.10 toks/s][A
+Processed prompts:  59%|█████▉    | 147/250 [04:48<02:13,  1.30s/it, est. speed input: 435.40 toks/s, output: 133.92 toks/s][A
+Processed prompts:  59%|█████▉    | 148/250 [04:49<02:20,  1.38s/it, est. speed input: 435.88 toks/s, output: 133.45 toks/s][A
+Processed prompts:  60%|█████▉    | 149/250 [04:49<01:45,  1.04s/it, est. speed input: 438.37 toks/s, output: 133.70 toks/s][A
+Processed prompts:  60%|██████    | 150/250 [04:51<02:11,  1.32s/it, est. speed input: 438.29 toks/s, output: 134.34 toks/s][A
+Processed prompts:  60%|██████    | 151/250 [04:54<02:36,  1.58s/it, est. speed input: 437.83 toks/s, output: 133.90 toks/s][A
+Processed prompts:  61%|██████    | 152/250 [04:56<02:53,  1.77s/it, est. speed input: 437.36 toks/s, output: 133.27 toks/s][A
+Processed prompts:  61%|██████    | 153/250 [04:57<02:38,  1.64s/it, est. speed input: 438.20 toks/s, output: 133.18 toks/s][A
+Processed prompts:  62%|██████▏   | 154/250 [04:58<02:25,  1.51s/it, est. speed input: 439.20 toks/s, output: 134.23 toks/s][A
+Processed prompts:  62%|██████▏   | 155/250 [05:00<02:15,  1.43s/it, est. speed input: 440.15 toks/s, output: 134.01 toks/s][A
+Processed prompts:  62%|██████▏   | 156/250 [05:00<01:54,  1.21s/it, est. speed input: 441.89 toks/s, output: 135.35 toks/s][A
+Processed prompts:  63%|██████▎   | 157/250 [05:02<02:14,  1.45s/it, est. speed input: 441.71 toks/s, output: 134.66 toks/s][A
+Processed prompts:  63%|██████▎   | 158/250 [05:04<02:09,  1.41s/it, est. speed input: 442.50 toks/s, output: 134.45 toks/s][A
+Processed prompts:  64%|██████▎   | 159/250 [05:04<01:33,  1.02s/it, est. speed input: 445.04 toks/s, output: 134.89 toks/s][A
+Processed prompts:  64%|██████▍   | 160/250 [05:04<01:20,  1.12it/s, est. speed input: 446.94 toks/s, output: 136.27 toks/s][A
+Processed prompts:  64%|██████▍   | 161/250 [05:05<01:11,  1.25it/s, est. speed input: 448.83 toks/s, output: 137.65 toks/s][A
+Processed prompts:  65%|██████▍   | 162/250 [05:06<01:18,  1.13it/s, est. speed input: 449.94 toks/s, output: 138.79 toks/s][A
+Processed prompts:  66%|██████▌   | 165/250 [05:12<02:04,  1.46s/it, est. speed input: 449.67 toks/s, output: 138.39 toks/s][A
+Processed prompts:  66%|██████▋   | 166/250 [05:12<01:51,  1.33s/it, est. speed input: 451.10 toks/s, output: 138.65 toks/s][A
+Processed prompts:  67%|██████▋   | 167/250 [05:14<01:55,  1.39s/it, est. speed input: 451.43 toks/s, output: 138.24 toks/s][A
+Processed prompts:  67%|██████▋   | 168/250 [05:15<01:45,  1.29s/it, est. speed input: 452.65 toks/s, output: 138.01 toks/s][A
+Processed prompts:  68%|██████▊   | 169/250 [05:17<01:48,  1.33s/it, est. speed input: 453.15 toks/s, output: 137.57 toks/s][A
+Processed prompts:  68%|██████▊   | 170/250 [05:18<01:47,  1.34s/it, est. speed input: 453.80 toks/s, output: 137.21 toks/s][A
+Processed prompts:  68%|██████▊   | 171/250 [05:20<02:02,  1.56s/it, est. speed input: 453.37 toks/s, output: 136.50 toks/s][A
+Processed prompts:  69%|██████▉   | 172/250 [05:21<01:51,  1.42s/it, est. speed input: 454.38 toks/s, output: 136.25 toks/s][A
+Processed prompts:  69%|██████▉   | 173/250 [05:22<01:42,  1.33s/it, est. speed input: 455.40 toks/s, output: 136.99 toks/s][A
+Processed prompts:  70%|██████▉   | 174/250 [05:24<01:50,  1.45s/it, est. speed input: 455.48 toks/s, output: 136.50 toks/s][A
+Processed prompts:  70%|███████   | 175/250 [05:25<01:38,  1.31s/it, est. speed input: 456.64 toks/s, output: 136.36 toks/s][A
+Processed prompts:  70%|███████   | 176/250 [05:26<01:32,  1.25s/it, est. speed input: 457.65 toks/s, output: 137.43 toks/s][A
+Processed prompts:  71%|███████   | 177/250 [05:27<01:33,  1.28s/it, est. speed input: 458.32 toks/s, output: 138.39 toks/s][A
+Processed prompts:  71%|███████   | 178/250 [05:29<01:36,  1.34s/it, est. speed input: 458.73 toks/s, output: 138.07 toks/s][A
+Processed prompts:  72%|███████▏  | 179/250 [05:31<01:43,  1.46s/it, est. speed input: 458.85 toks/s, output: 138.83 toks/s][A
+Processed prompts:  72%|███████▏  | 180/250 [05:34<02:20,  2.01s/it, est. speed input: 456.79 toks/s, output: 137.95 toks/s][A
+Processed prompts:  72%|███████▏  | 181/250 [05:37<02:34,  2.23s/it, est. speed input: 455.48 toks/s, output: 137.26 toks/s][A
+Processed prompts:  73%|███████▎  | 182/250 [05:38<02:19,  2.05s/it, est. speed input: 455.73 toks/s, output: 136.78 toks/s][A
+Processed prompts:  73%|███████▎  | 183/250 [05:39<01:50,  1.65s/it, est. speed input: 457.18 toks/s, output: 136.76 toks/s][A
+Processed prompts:  74%|███████▍  | 185/250 [05:39<00:59,  1.09it/s, est. speed input: 461.85 toks/s, output: 137.40 toks/s][A
+Processed prompts:  75%|███████▍  | 187/250 [05:42<01:12,  1.14s/it, est. speed input: 462.62 toks/s, output: 136.87 toks/s][A
+Processed prompts:  75%|███████▌  | 188/250 [05:43<01:06,  1.08s/it, est. speed input: 463.89 toks/s, output: 137.61 toks/s][A
+Processed prompts:  76%|███████▌  | 189/250 [05:45<01:22,  1.36s/it, est. speed input: 463.25 toks/s, output: 137.03 toks/s][A
+Processed prompts:  76%|███████▌  | 190/250 [05:45<01:02,  1.04s/it, est. speed input: 465.46 toks/s, output: 137.36 toks/s][A
+Processed prompts:  76%|███████▋  | 191/250 [05:46<01:02,  1.06s/it, est. speed input: 466.33 toks/s, output: 137.35 toks/s][A
+Processed prompts:  77%|███████▋  | 192/250 [05:51<01:52,  1.94s/it, est. speed input: 463.03 toks/s, output: 136.23 toks/s][A
+Processed prompts:  78%|███████▊  | 194/250 [05:53<01:24,  1.52s/it, est. speed input: 465.11 toks/s, output: 136.50 toks/s][A
+Processed prompts:  78%|███████▊  | 195/250 [05:54<01:19,  1.44s/it, est. speed input: 465.84 toks/s, output: 136.30 toks/s][A
+Processed prompts:  78%|███████▊  | 196/250 [05:56<01:34,  1.76s/it, est. speed input: 464.63 toks/s, output: 135.42 toks/s][A
+Processed prompts:  79%|███████▉  | 197/250 [05:57<01:18,  1.48s/it, est. speed input: 466.03 toks/s, output: 136.55 toks/s][A
+Processed prompts:  80%|███████▉  | 199/250 [05:57<00:44,  1.16it/s, est. speed input: 470.45 toks/s, output: 137.44 toks/s][A
+Processed prompts:  80%|████████  | 200/250 [06:00<01:08,  1.36s/it, est. speed input: 468.85 toks/s, output: 136.52 toks/s][A
+Processed prompts:  80%|████████  | 201/250 [06:01<01:01,  1.26s/it, est. speed input: 469.88 toks/s, output: 136.41 toks/s][A
+Processed prompts:  81%|████████  | 202/250 [06:03<01:13,  1.53s/it, est. speed input: 469.17 toks/s, output: 135.82 toks/s][A
+Processed prompts:  81%|████████  | 203/250 [06:04<00:53,  1.14s/it, est. speed input: 471.26 toks/s, output: 136.06 toks/s][A
+Processed prompts:  82%|████████▏ | 204/250 [06:04<00:45,  1.01it/s, est. speed input: 472.74 toks/s, output: 136.00 toks/s][A
+Processed prompts:  82%|████████▏ | 205/250 [06:05<00:39,  1.15it/s, est. speed input: 474.24 toks/s, output: 136.70 toks/s][A
+Processed prompts:  82%|████████▏ | 206/250 [06:06<00:48,  1.10s/it, est. speed input: 474.32 toks/s, output: 136.73 toks/s][A
+Processed prompts:  83%|████████▎ | 207/250 [06:08<00:48,  1.14s/it, est. speed input: 475.00 toks/s, output: 137.64 toks/s][A
+Processed prompts:  83%|████████▎ | 208/250 [06:09<00:45,  1.08s/it, est. speed input: 476.01 toks/s, output: 138.39 toks/s][A
+Processed prompts:  84%|████████▎ | 209/250 [06:12<01:10,  1.72s/it, est. speed input: 474.07 toks/s, output: 137.38 toks/s][A
+Processed prompts:  84%|████████▍ | 210/250 [06:12<00:49,  1.25s/it, est. speed input: 476.13 toks/s, output: 138.68 toks/s][A
+Processed prompts:  84%|████████▍ | 211/250 [06:14<00:54,  1.41s/it, est. speed input: 476.05 toks/s, output: 138.70 toks/s][A
+Processed prompts:  85%|████████▍ | 212/250 [06:15<00:52,  1.39s/it, est. speed input: 476.54 toks/s, output: 139.53 toks/s][A
+Processed prompts:  85%|████████▌ | 213/250 [06:16<00:48,  1.30s/it, est. speed input: 477.33 toks/s, output: 139.52 toks/s][A
+Processed prompts:  86%|████████▌ | 214/250 [06:18<00:48,  1.35s/it, est. speed input: 477.62 toks/s, output: 139.52 toks/s][A
+Processed prompts:  86%|████████▌ | 215/250 [06:19<00:42,  1.20s/it, est. speed input: 478.73 toks/s, output: 140.34 toks/s][A
+Processed prompts:  86%|████████▋ | 216/250 [06:19<00:29,  1.14it/s, est. speed input: 480.72 toks/s, output: 140.45 toks/s][A
+Processed prompts:  87%|████████▋ | 217/250 [06:19<00:26,  1.27it/s, est. speed input: 482.13 toks/s, output: 140.38 toks/s][A
+Processed prompts:  87%|████████▋ | 218/250 [06:20<00:25,  1.24it/s, est. speed input: 483.20 toks/s, output: 140.31 toks/s][A
+Processed prompts:  88%|████████▊ | 219/250 [06:20<00:18,  1.66it/s, est. speed input: 485.18 toks/s, output: 140.49 toks/s][A
+Processed prompts:  88%|████████▊ | 220/250 [06:20<00:13,  2.19it/s, est. speed input: 487.19 toks/s, output: 141.30 toks/s][A
+Processed prompts:  89%|████████▉ | 223/250 [06:20<00:05,  4.52it/s, est. speed input: 493.45 toks/s, output: 141.77 toks/s][A
+Processed prompts:  90%|█████████ | 225/250 [06:21<00:06,  3.63it/s, est. speed input: 496.75 toks/s, output: 142.03 toks/s][A
+Processed prompts:  90%|█████████ | 226/250 [06:22<00:08,  2.89it/s, est. speed input: 498.07 toks/s, output: 142.49 toks/s][A
+Processed prompts:  91%|█████████ | 227/250 [06:22<00:07,  3.17it/s, est. speed input: 499.93 toks/s, output: 142.63 toks/s][A
+Processed prompts:  91%|█████████ | 228/250 [06:22<00:07,  2.97it/s, est. speed input: 501.56 toks/s, output: 143.78 toks/s][A
+Processed prompts:  92%|█████████▏| 229/250 [06:23<00:07,  2.66it/s, est. speed input: 503.04 toks/s, output: 143.77 toks/s][A
+Processed prompts:  92%|█████████▏| 230/250 [06:24<00:09,  2.19it/s, est. speed input: 504.28 toks/s, output: 144.21 toks/s][A
+Processed prompts:  93%|█████████▎| 233/250 [06:24<00:04,  3.59it/s, est. speed input: 510.10 toks/s, output: 144.52 toks/s][A
+Processed prompts:  94%|█████████▍| 235/250 [06:24<00:03,  4.38it/s, est. speed input: 513.97 toks/s, output: 144.85 toks/s][A
+Processed prompts:  94%|█████████▍| 236/250 [06:25<00:04,  3.47it/s, est. speed input: 515.37 toks/s, output: 144.94 toks/s][A
+Processed prompts:  95%|█████████▍| 237/250 [06:25<00:03,  3.65it/s, est. speed input: 517.16 toks/s, output: 144.99 toks/s][A
+Processed prompts:  95%|█████████▌| 238/250 [06:26<00:04,  2.74it/s, est. speed input: 518.39 toks/s, output: 145.32 toks/s][A
+Processed prompts:  96%|█████████▌| 239/250 [06:26<00:04,  2.40it/s, est. speed input: 519.72 toks/s, output: 145.30 toks/s][A
+Processed prompts:  96%|█████████▌| 240/250 [06:27<00:05,  1.77it/s, est. speed input: 520.52 toks/s, output: 145.42 toks/s][A
+Processed prompts:  96%|█████████▋| 241/250 [06:28<00:06,  1.45it/s, est. speed input: 521.28 toks/s, output: 146.32 toks/s][A
+Processed prompts:  97%|█████████▋| 242/250 [06:28<00:04,  1.76it/s, est. speed input: 523.02 toks/s, output: 146.72 toks/s][A
+Processed prompts:  97%|█████████▋| 243/250 [06:29<00:03,  2.03it/s, est. speed input: 524.68 toks/s, output: 146.92 toks/s][A
+Processed prompts:  98%|█████████▊| 244/250 [06:30<00:04,  1.34it/s, est. speed input: 524.97 toks/s, output: 147.69 toks/s][A
+Processed prompts:  98%|█████████▊| 245/250 [06:31<00:04,  1.14it/s, est. speed input: 525.45 toks/s, output: 147.67 toks/s][A
+Processed prompts:  98%|█████████▊| 246/250 [06:31<00:02,  1.54it/s, est. speed input: 527.40 toks/s, output: 148.91 toks/s][A
+Processed prompts:  99%|█████████▉| 247/250 [06:36<00:05,  1.80s/it, est. speed input: 523.43 toks/s, output: 148.04 toks/s][A
+Processed prompts:  99%|█████████▉| 248/250 [06:40<00:04,  2.37s/it, est. speed input: 520.63 toks/s, output: 147.87 toks/s][A
+Processed prompts: 100%|█████████▉| 249/250 [06:43<00:02,  2.59s/it, est. speed input: 518.64 toks/s, output: 147.97 toks/s][A
+Processed prompts: 100%|██████████| 250/250 [06:44<00:00,  2.13s/it, est. speed input: 519.29 toks/s, output: 148.82 toks/s][A
+Processed prompts: 100%|██████████| 250/250 [06:44<00:00,  2.13s/it, est. speed input: 519.29 toks/s, output: 148.82 toks/s][AProcessed prompts: 100%|██████████| 250/250 [06:44<00:00,  1.62s/it, est. speed input: 519.29 toks/s, output: 148.82 toks/s]
+Running generate_until requests:   0%|          | 1/250 [06:44<27:58:56, 404.56s/it]Running generate_until requests: 100%|██████████| 250/250 [06:44<00:00,  1.62s/it]  
+fatal: not a git repository (or any of the parent directories): .git
+QL_STAGE gsm8k_cot_chat done in 425.2 s: {"gsm8k_cot": {"name": "gsm8k_cot", "alias": "gsm8k_cot", "sample_len": 250, "exact_match,strict-match": 0.8, "exact_match_stderr,strict-match": 0.02534897002097909, "exact_match,flexible-extract": 0.796, "exact_match_stderr,flexible-extract": 0.02553712157454815}}
+(MainProcess pid=2373) INFO 12-08 15:26:50 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=2402) INFO 12-08 15:26:50 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=2402) INFO 12-08 15:26:50 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=2402) INFO 12-08 15:26:50 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2402) INFO 12-08 15:26:50 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=2402) INFO 12-08 15:26:50 [multiproc_executor.py:614] [shutdown] Executor: waiting for worker exit count=2
+(Worker_TP0 pid=2428) INFO 12-08 15:26:50 [multiproc_executor.py:978] Parent process exited, terminating worker queues
+(MainProcess pid=2373) WARNING 12-08 15:26:55 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=2373) WARNING 12-08 15:26:55 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 2402
+(MainProcess pid=2373) WARNING 12-08 15:26:55 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP1 pid 2427
+(MainProcess pid=2373) WARNING 12-08 15:26:55 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP0 pid 2428
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/mp-s2u4acvn', '/mp-xdsoc_0g'}
+  warnings.warn(
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown: {'/psm_0a21c848', '/psm_4084a606'}
+  warnings.warn(
