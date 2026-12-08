@@ -25,5 +25,7 @@
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": null,
   "push_output": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05a-quantize-awq",
-  "kernel_version": 3
+  "kernel_version": 3,
+  "final_status": "cancelled by the owner while QUEUED (never started)",
+  "notes": "Stuck in the Kaggle queue; owner cancelled and asked for a re-push (05a_quantize_awq_4), same code."
 }
