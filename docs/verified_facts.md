@@ -364,3 +364,18 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   Candidate causes to check in Step 6 (do not assume): FP16 accumulation/overflow in the F16
   baseline on CUDA (massive activations ~12k, §4), few windows, llama.cpp scoring only the second
   halves. The full run (all windows) and the HF FP16 reference (D23) will tell.
+
+## 15. GGUF benchmark scheduling (2026-12-08, local, `runs/2026-12-08_local_gguf_slots_check`, D28)
+
+- lm-eval's GGUFLM sends **one request per continuation token**: full subsets = 4,560 requests (MMLU 1140)
+  + 118,826 (HellaSwag 1000). Counted exactly with lm-eval @ ad8737ae + the 8B tokenizer (`tools/gguf_sched_sim.py count`).
+- T4 cost per request (5b server log, Q4_K_M 8B, 1 GPU): ~31 ms for 1 new token, ~460 ms for 433 tokens.
+  Simulation reproduces the 5b smoke phase (575 requests; 25.2 s vs 24.7 s compute, 23.1 s vs 23.8 s wall).
+- lm-eval's scheduling pins a question's pairs to one slot but gives consecutive pairs to different threads
+  → slots wait on each other (T4: 1.08× at 2 slots; CPU: 1.03× at 2, 1.7× at 4).
+  `GGUFChatLM(group_slots=True)`: CPU 1.29× at 2, 2.95× at 4 slots.
+- Simulated T4 wall time, HellaSwag 1000 + MMLU 1140: lm-eval 2 slots ≈ 100 min; group_slots 8 slots
+  ≈ 14 min (batch speed-up F(8)=5× ASSUMED; with no batching gain ≈ 66 min). KV for 8×4096 tokens = 5 GiB.
+- Batching changes log-likelihoods slightly and deterministically (CPU, 3B Q4_K_M): HellaSwag identical,
+  MMLU up to 0.9 nat on single choices (long 5-shot prompts batched together), no changed answer.
+  1-token steps batched together are bitwise identical. Accepted by the owner; not investigated further.

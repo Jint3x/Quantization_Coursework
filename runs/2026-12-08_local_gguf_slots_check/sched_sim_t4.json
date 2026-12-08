@@ -1,0 +1,210 @@
+{
+ "cost_model": {
+  "new_tokens": [
+   1,
+   2,
+   4,
+   10.6,
+   28.7,
+   433,
+   4096
+  ],
+  "seconds": [
+   0.0306,
+   0.0318,
+   0.0453,
+   0.0543,
+   0.0713,
+   0.4606,
+   5.112610000000001
+  ]
+ },
+ "batch_speedup_assumed": {
+  "1": 1.0,
+  "2": 1.85,
+  "3": 2.6,
+  "4": 3.3,
+  "5": 3.8,
+  "6": 4.3,
+  "7": 4.7,
+  "8": 5.0
+ },
+ "results": [
+  {
+   "slots": 2,
+   "scheduler": "lm-eval",
+   "requests": 575,
+   "new_prompt_tokens": 3816,
+   "serial_min": 0.42,
+   "wall_min": 0.38,
+   "task": "hellaswag_10_smoke",
+   "measured": {
+    "requests": 575,
+    "compute_s": 24.7,
+    "wall_s": 23.8
+   }
+  },
+  {
+   "slots": 1,
+   "scheduler": "lm-eval",
+   "requests": 4560,
+   "new_prompt_tokens": 138404,
+   "serial_min": 4.81,
+   "wall_min": 4.81,
+   "task": "mmlu"
+  },
+  {
+   "slots": 2,
+   "scheduler": "lm-eval",
+   "requests": 4560,
+   "new_prompt_tokens": 167971,
+   "serial_min": 5.34,
+   "wall_min": 4.81,
+   "task": "mmlu"
+  },
+  {
+   "slots": 2,
+   "scheduler": "group-per-slot",
+   "requests": 4560,
+   "new_prompt_tokens": 167988,
+   "serial_min": 5.34,
+   "wall_min": 2.89,
+   "task": "mmlu"
+  },
+  {
+   "slots": 4,
+   "scheduler": "lm-eval",
+   "requests": 4560,
+   "new_prompt_tokens": 226773,
+   "serial_min": 6.41,
+   "wall_min": 4.84,
+   "task": "mmlu"
+  },
+  {
+   "slots": 4,
+   "scheduler": "group-per-slot",
+   "requests": 4560,
+   "new_prompt_tokens": 226839,
+   "serial_min": 6.41,
+   "wall_min": 1.94,
+   "task": "mmlu"
+  },
+  {
+   "slots": 8,
+   "scheduler": "lm-eval",
+   "requests": 4560,
+   "new_prompt_tokens": 344925,
+   "serial_min": 8.55,
+   "wall_min": 3.94,
+   "task": "mmlu"
+  },
+  {
+   "slots": 8,
+   "scheduler": "group-per-slot",
+   "requests": 4560,
+   "new_prompt_tokens": 344781,
+   "serial_min": 8.55,
+   "wall_min": 1.71,
+   "task": "mmlu"
+  },
+  {
+   "slots": 16,
+   "scheduler": "lm-eval",
+   "requests": 4560,
+   "new_prompt_tokens": 581906,
+   "serial_min": 12.84,
+   "wall_min": 3.62,
+   "task": "mmlu"
+  },
+  {
+   "slots": 16,
+   "scheduler": "group-per-slot",
+   "requests": 4560,
+   "new_prompt_tokens": 581263,
+   "serial_min": 12.83,
+   "wall_min": 1.94,
+   "task": "mmlu"
+  },
+  {
+   "slots": 1,
+   "scheduler": "lm-eval",
+   "requests": 118826,
+   "new_prompt_tokens": 166170,
+   "serial_min": 61.6,
+   "wall_min": 61.6,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 2,
+   "scheduler": "lm-eval",
+   "requests": 118826,
+   "new_prompt_tokens": 1617678,
+   "serial_min": 102.88,
+   "wall_min": 95.1,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 2,
+   "scheduler": "group-per-slot",
+   "requests": 118826,
+   "new_prompt_tokens": 166254,
+   "serial_min": 61.6,
+   "wall_min": 33.32,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 4,
+   "scheduler": "lm-eval",
+   "requests": 118826,
+   "new_prompt_tokens": 1323634,
+   "serial_min": 94.82,
+   "wall_min": 57.2,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 4,
+   "scheduler": "group-per-slot",
+   "requests": 118826,
+   "new_prompt_tokens": 166371,
+   "serial_min": 61.6,
+   "wall_min": 18.69,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 8,
+   "scheduler": "lm-eval",
+   "requests": 118826,
+   "new_prompt_tokens": 1631453,
+   "serial_min": 103.78,
+   "wall_min": 40.03,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 8,
+   "scheduler": "group-per-slot",
+   "requests": 118826,
+   "new_prompt_tokens": 166401,
+   "serial_min": 61.6,
+   "wall_min": 12.35,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 16,
+   "scheduler": "lm-eval",
+   "requests": 118826,
+   "new_prompt_tokens": 1791337,
+   "serial_min": 108.54,
+   "wall_min": 27.71,
+   "task": "hellaswag"
+  },
+  {
+   "slots": 16,
+   "scheduler": "group-per-slot",
+   "requests": 118826,
+   "new_prompt_tokens": 166368,
+   "serial_min": 61.6,
+   "wall_min": 9.37,
+   "task": "hellaswag"
+  }
+ ]
+}

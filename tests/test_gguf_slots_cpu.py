@@ -12,7 +12,9 @@ is memory-bound at batch 1); the T4 estimate is in tools/gguf_sched_sim.py.
 
 Usage: python tests/test_gguf_slots_cpu.py --hf <3B dir> --q4 <q4km.gguf> --server <llama-server>
        --out <result.json> [--hellaswag-n 16] [--mmlu-subjects 4]
-Exit 0 = all scores agree within --tol and every chosen answer is the same.
+Exit 0 = every chosen answer is the same as with 1 slot. Small log-likelihood differences are
+accepted (owner, 2026-12-08): they appear whenever llama-server computes several sequences in one
+batch (other kernels for larger batches), with lm-eval's scheduling too; reported as max_abs_diff.
 """
 from __future__ import annotations
 
@@ -105,14 +107,14 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--hellaswag-n", type=int, default=16)
     ap.add_argument("--mmlu-subjects", type=int, default=4)
-    ap.add_argument("--tol", type=float, default=1e-3)
+    ap.add_argument("--configs", default="1g,2l,2g,4l,4g", help="slots + l(m-eval) / g(roup_slots)")
     a = ap.parse_args()
     full = json.loads((REPO / "data" / "manifests" / "lm_eval_samples.json").read_text())
     samples = {k: v[:1] for k, v in full.items() if k.startswith("mmlu_")}
     samples = dict(list(samples.items())[:a.mmlu_subjects])
     samples["hellaswag"] = full["hellaswag"][:a.hellaswag_n]
     out = Path(a.out)
-    configs = [(1, True), (2, False), (2, True), (4, False), (4, True)]
+    configs = [(int(c[:-1]), c[-1] == "g") for c in a.configs.split(",")]
     res: dict = {"configs": [], "hellaswag_n": a.hellaswag_n, "mmlu_subjects": a.mmlu_subjects}
     ref = None
     ok = True
@@ -133,9 +135,10 @@ def main() -> int:
         else:
             c["max_abs_diff_vs_1slot"] = max(abs(x - y) for k in ref for x, y in zip(ref[k]["lls"], scores[k]["lls"]))
             c["picks_differ"] = [k for k in ref if ref[k]["pick"] != scores[k]["pick"]]
-            ok &= c["max_abs_diff_vs_1slot"] <= a.tol and not c["picks_differ"]
+            ok &= not c["picks_differ"]
+        c["scores"] = scores
         res["configs"].append(c)
-        print(json.dumps(c), flush=True)
+        print(json.dumps({k: v for k, v in c.items() if k != "scores"}), flush=True)
         out.write_text(json.dumps(res, indent=2))
     res["reference_1slot"] = ref
     res["ok"] = ok
