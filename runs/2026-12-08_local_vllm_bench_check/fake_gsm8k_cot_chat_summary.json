@@ -1,0 +1,72 @@
+{
+  "model": "/tmp/claude-0/s/667719908794/scratchpad/tok8b",
+  "bench": "gsm8k_cot_chat",
+  "tp": 1,
+  "max_model_len": 4096,
+  "limit": 4,
+  "versions": {
+    "vllm": "0.34.0-fake"
+  },
+  "load_s": 2.1,
+  "gpu_mem_after_load": {},
+  "quantization": "compressed-tensors",
+  "seconds": 6.7,
+  "n": 4,
+  "results": {
+    "gsm8k_cot": {
+      "name": "gsm8k_cot",
+      "alias": "gsm8k_cot",
+      "sample_len": 4,
+      "exact_match,strict-match": 0.0,
+      "exact_match_stderr,strict-match": 0.0,
+      "exact_match,flexible-extract": 0.0,
+      "exact_match_stderr,flexible-extract": 0.0
+    }
+  },
+  "generation": {
+    "items": [
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1,
+        "prompt_tokens": 805,
+        "completion_tokens": 37,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 6,
+        "prompt_tokens": 820,
+        "completion_tokens": 37,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 11,
+        "prompt_tokens": 840,
+        "completion_tokens": 500,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 14,
+        "prompt_tokens": 830,
+        "completion_tokens": 37,
+        "finish_reason": "stop",
+        "truncated": false
+      }
+    ],
+    "n_with_meta": 4,
+    "truncation_rate": 0.25,
+    "requests": 4,
+    "requests_cut_by_length": 1,
+    "max_prompt_tokens": 840,
+    "mean_tokens": 152.75,
+    "median_tokens": 37.0,
+    "max_tokens": 500
+  },
+  "gpu_mem_end": {},
+  "vram_peak_mib": {}
+}

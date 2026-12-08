@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dryrun_quantize as dq  # noqa: E402
 
-from quantlab.steps import eval_hellaswag, eval_q4km  # noqa: E402
+from quantlab.steps import eval_hellaswag, eval_q4km, eval_vllm  # noqa: E402
 
 
 def fake_run_logged(ctx, name, cmd, timeout=None, cwd="/tmp", milestones=None):
@@ -35,10 +35,12 @@ def main() -> int:
     real_du = shutil.disk_usage
     try:
         eval_q4km.locate_q4km = dq.stub("locate_q4km", eval_q4km.locate_q4km)
+        eval_vllm.locate_awq = dq.stub("locate_awq", eval_vllm.locate_awq)
+        eval_vllm.pinned_awq(dq.REPO)["files"]["model.safetensors"]     # the pin exists and parses
         shutil.disk_usage = lambda p: du(2.6e12, 0, 2.6e12)    # Kaggle /tmp, not this container
         orig_rl = dq.fake_run_logged
         dq.fake_run_logged = fake_run_logged
-        for mod in (eval_q4km, eval_hellaswag):
+        for mod in (eval_q4km, eval_hellaswag, eval_vllm):
             rep, problems = dq.run_one(mod, tmp)
             print(f"== {mod.STEP}")
             print(json.dumps(rep, indent=1))

@@ -234,6 +234,10 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 ## 10. State for resuming (updated 2026-12-08)
 
 **2026-12-08 ~12:40 UTC — CURRENT STATE (read first):**
+- **6b written + tested** (`src/quantlab/jobs/vllm_bench.py`, `src/quantlab/steps/eval_vllm.py`, `kaggle/06_eval_vllm`,
+  CPU test `tests/test_vllm_bench_cpu.py` with fake vLLM `tests/fakes/vllm`, `runs/2026-12-08_local_vllm_bench_check`;
+  AWQ pinned in versions.yaml `artifacts.awq`); being pushed to Kaggle as `qc-06-eval-vllm` — see the run folder.
+  Next: 6c (`06_eval_hf_ppl`).
 - Step 5 DONE (5a AWQ run 4, 5b GGUF). Step 6 Q4_K_M: run 1 (`runs/2026-12-08_06_eval_q4km_1`) gave MMLU
   68.25 %, GSM8K 75.6/77.6 % (24 % truncated), llama.cpp PPL ratio 1.002, KLD mean 0.324 (verified_facts §17);
   HellaSwag crashed (incomplete-UTF-8 token, fixed + verified, `runs/2026-12-08_local_gguf_utf8_check`).

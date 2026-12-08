@@ -1,0 +1,49 @@
+{
+ "mmlu_5shot": {
+  "exit": 0,
+  "n": 228,
+  "results_keys": [
+   "mmlu_abstract_algebra",
+   "mmlu_anatomy",
+   "mmlu_astronomy"
+  ],
+  "loglikelihood_requests": 912,
+  "max_abs_diff": 0.0,
+  "ok": true
+ },
+ "hellaswag_0shot": {
+  "exit": 0,
+  "n": 4,
+  "results_keys": [
+   "hellaswag"
+  ],
+  "loglikelihood_requests": 16,
+  "max_abs_diff": 0.0,
+  "ok": true
+ },
+ "gsm8k_cot_chat": {
+  "exit": 0,
+  "n": 4,
+  "results_keys": [
+   "gsm8k_cot"
+  ],
+  "n_with_meta": 4,
+  "truncation_rate": 0.25,
+  "requests_cut_by_length": 1,
+  "requests": 4,
+  "max_prompt_tokens": 840,
+  "expected_truncated": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "got_truncated": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "ok": true
+ }
+}

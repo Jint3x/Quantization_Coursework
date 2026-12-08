@@ -1,0 +1,28 @@
+{
+  "model": "/tmp/claude-0/s/667719908794/scratchpad/tok8b",
+  "bench": "hellaswag_0shot",
+  "tp": 1,
+  "max_model_len": 4096,
+  "limit": 4,
+  "versions": {
+    "vllm": "0.34.0-fake"
+  },
+  "load_s": 2.2,
+  "gpu_mem_after_load": {},
+  "quantization": "compressed-tensors",
+  "seconds": 9.7,
+  "n": 4,
+  "results": {
+    "hellaswag": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 4,
+      "acc,none": 0.5,
+      "acc_stderr,none": 0.28867513459481287,
+      "acc_norm,none": 0.25,
+      "acc_norm_stderr,none": 0.25
+    }
+  },
+  "gpu_mem_end": {},
+  "vram_peak_mib": {}
+}
