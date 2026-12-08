@@ -1,0 +1,29 @@
+{
+  "step": "05a_quantize_awq",
+  "run": "2026-12-08_05a_quantize_awq_3",
+  "kernel_id": "jint3x/qc-05a-quantize-awq",
+  "code_commit": "5368665a6778e8b5de1886953d5c69915f0741b0",
+  "prepared_utc": "2026-12-08T07:23:08+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-08T07:23:09+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "7481.634839.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-08T07:23:09+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": null,
+  "push_output": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05a-quantize-awq",
+  "kernel_version": 3
+}
