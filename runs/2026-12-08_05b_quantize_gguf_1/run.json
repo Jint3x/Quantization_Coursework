@@ -1,0 +1,29 @@
+{
+  "step": "05b_quantize_gguf",
+  "run": "2026-12-08_05b_quantize_gguf_1",
+  "kernel_id": "jint3x/qc-05b-quantize-gguf",
+  "code_commit": "bb7027a96a328bc17a9aeeee515875d4812f5438",
+  "prepared_utc": "2026-12-08T07:08:19+00:00",
+  "quota_before": {
+    "queried_utc": "2026-12-08T07:08:25+00:00",
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "6211.956.0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "pushed_utc": "2026-12-08T07:08:25+00:00",
+  "accelerator": "NvidiaTeslaT4",
+  "timeout_s": 7200,
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-05b-quantize-gguf",
+  "kernel_version": 1
+}
