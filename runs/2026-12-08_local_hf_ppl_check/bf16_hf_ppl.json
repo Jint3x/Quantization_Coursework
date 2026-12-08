@@ -1,0 +1,47 @@
+{
+  "model": "/tmp/claude-0/s/667719908794/scratchpad/awq5/tiny",
+  "name": "bf16",
+  "mode": "reference",
+  "window": 2048,
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.21.0",
+    "compressed_tensors": "0.20.1"
+  },
+  "n_windows": 3,
+  "load_s": 0.1,
+  "layer_types": [
+    "GraniteAttention",
+    "GraniteDecoderLayer",
+    "GraniteMLP",
+    "GraniteRMSNorm",
+    "Linear",
+    "SiLUActivation"
+  ],
+  "nonfinite_logits": 0,
+  "forward_s": 0.6,
+  "io_s": 0.3,
+  "scored_tokens": 6141,
+  "nll_mean": 11.51792049407959,
+  "ppl": 100500.75250644863,
+  "ppl_per_window": [
+    100565.0851,
+    100423.3396,
+    100513.8841
+  ],
+  "ppl_se_windows": 41.44439821364233,
+  "top1_accuracy": 0.0,
+  "self_check": [
+    {
+      "window": 0,
+      "kld_max": 0.0,
+      "top1_agreement": 1.0
+    },
+    {
+      "window": 1,
+      "kld_max": 0.0,
+      "top1_agreement": 1.0
+    }
+  ],
+  "ref_bytes": 1232523648
+}
