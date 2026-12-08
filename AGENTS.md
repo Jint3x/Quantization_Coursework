@@ -253,15 +253,51 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
   reports run state. Re-push = new run folder; commit run folders after push and after fetch.
 - Step-by-step: describe the next step, wait for the owner's go-ahead.
 
-### Next steps (proposed 2026-12-07; owner will continue on 2026-12-08 — still ask for go-ahead per step)
-1. **Step 5 — quantization session (T4×2):** venvs + copy BF16 to /tmp (~6 min); AWQ 8B with the
-   D21 patch on GPU, **full calibration 256×1024 (owner decision 2026-12-07, ~2.8 h estimated)**;
-   in parallel on CPU: convert 8B → F16 GGUF and Q4_K_M; CPU tokenization/BOS check llama.cpp vs HF;
-   then smoke checks: AWQ 8B in vLLM (TP1 and TP2), Q4_K_M via llama-server + lm-eval (few items),
-   F16 GGUF loads on 2 GPUs in llama.cpp. Save AWQ checkpoint + both GGUFs as kernel output
-   (≤ 20 GB in /kaggle/working: AWQ ≈ 5.5 GB + Q4_K_M ≈ 5 GB; the F16 GGUF ≈ 17.6 GB does NOT fit
-   alongside → keep in /tmp and regenerate in Step 6, or upload only AWQ+Q4_K_M). Estimated ≈ 3–3.3 h GPU.
-2. **Step 6 — evaluations** (≈ 2.5–3.5 h GPU total, sessions to be split by model):
-   bf16 + awq in vLLM (benchmarks + D20 speed grid) and HF (PPL, reference logits, KLD);
-   q4km + F16 GGUF baseline in llama.cpp.
+### Next steps (status 2026-12-08: Step 5 NOT yet approved — ask before pushing anything to Kaggle)
+1. **Step 5 — quantization session (T4×2).** First write the orchestrator + dry run locally (no GPU),
+   then describe it to the owner and wait for the go-ahead. Implementation checklist (all agreed or
+   learned so far — do not lose these):
+   - New `src/quantlab/steps/quantize_gpu.py` + `kaggle/05_quantize_gpu/` (kernel_sources:
+     `jint3x/qc-03-prep-cpu`, `jint3x/qc-04b-llamacpp-cuda`; push `--accelerator NvidiaTeslaT4`,
+     timeout ≈ 5 h to cover the ~2.8 h AWQ estimate + setup + smoke checks) + `tools/dryrun_quantize.py`
+     (copy the venv-order check). Move `run_logged`, `free_gpus`, `probe`, `skip_confirmed`,
+     `prepare_llama_bins`, `copy_bf16_local`, venv builders from `pilot_gpu.py` into a shared module
+     (`quantlab/kaggle_tasks.py`); leave `pilot_gpu.py` behaviour as the record of what ran.
+   - **Eval venv pin changed (D25):** use `lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e`
+     instead of `lm-eval==0.4.13` (pilot `EVAL_VARIANTS` still shows 0.4.13 = what ran then).
+     Drop `vllm-gguf-plugin` (unusable, D22). Q4_K_M goes through `quantlab.gguf_lm.GGUFChatLM`
+     (`--model gguf-chat`, `base_url=http://127.0.0.1:<port>`, `tokenizer=<HF dir of the original>`).
+   - AWQ: `awq_probe.py` logic scaled to the 8B, D21 patch (`awq_patches.apply()`), calibration
+     `data/calibration/calibration.jsonl` (256 × ≤1024 tokens, 161,606 tokens, D5/D24), FP16,
+     recipe in verified_facts §5. RAM: Kaggle has 32 GB, the BF16 8B is 17.6 GB on CPU → watch RAM
+     (log peak), consider `sequential_offload_device="cuda:1"`. Log per-layer timings/losses
+     (`awq_patches.STATS`) — material for §2.2.9.
+   - GGUF in parallel on CPU (4 vCPU shared with AWQ onloading — measure contention): convert the
+     local BF16 copy → F16 GGUF in `/tmp` (convert is lazy, modest RAM), then `llama-quantize` Q4_K_M
+     (copy+chmod CPU tools or use the CUDA tar's llama-quantize). Record sizes, times, per-tensor types
+     (`gguf-py` dump) for the bits-per-weight analysis (D20).
+   - Smoke checks after AWQ (fail fast): AWQ 8B in vLLM TP1 and TP2 (chat + a few lm-eval items);
+     llama-server (CUDA tar) with Q4_K_M on 1 GPU + `GGUFChatLM` on a few items (MMLU, HellaSwag,
+     GSM8K); F16 GGUF loads split over 2 GPUs (`-sm layer`). Optionally rerun
+     `tests/test_gguf_lmeval_cpu.py` logic against the CUDA server (same checks, 8B).
+   - Outputs: AWQ checkpoint (~5.5 GB) + Q4_K_M (~5 GB) to `/kaggle/working/cache/` (limit 20 GB);
+     F16 GGUF (~17.6 GB) stays in `/tmp` → regenerate in Step 6 or keep the convert step cheap.
+     `small/` = logs, status, sha256 of every artifact, quantization stats.
+   - Afterwards (agent container): fetch only `small/`; the big artifacts are downloaded later for
+     the HF upload (Step 7) via www.kaggleusercontent.com.
+   - Estimated ≈ 3–3.3 h GPU. Budget so far 6212 s ≈ 1.73 h of 10–15 h.
+2. **Step 6 — evaluations** (≈ 2.5–3.5 h GPU total, sessions split by model): bf16 + awq in vLLM
+   (benchmarks + D20 speed grid) and HF (PPL, reference logits, KLD — confirm D23 with the owner first);
+   q4km + F16 GGUF baseline in llama.cpp (llama-server + GGUFChatLM; llama-perplexity KLD; llama-bench).
 3. Step 7: HF upload from the agent container; tidy tables. Step 8: analysis with the owner.
+
+### Working-style notes (implicit until 2026-12-08)
+- The owner writes in English; reply in English, repo prose in Bulgarian (§2). Formulas in LaTeX.
+- The owner sometimes relays findings from **their own "always-on" agent**: treat them as leads to
+  verify against sources (2026-12-08: lm-eval/llama-server mismatch — it was right, see D25).
+- The owner prefers short status updates and says when a Kaggle run is queued/started/finished
+  (status API is rate-limited). They cancel stuck queued runs themselves and ask for a re-push.
+- Hooks report "unpushed commits"/"untracked files" after each turn: commit run folders and new
+  code promptly; if the hook is stale, refresh with `git fetch origin +refs/heads/main:refs/remotes/origin/main`.
+- Do not chain `sleep` in Bash (blocked); use background commands or an until-loop. Avoid broad
+  Monitor filters (progress bars match "100%" and flood the chat).

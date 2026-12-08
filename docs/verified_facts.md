@@ -272,3 +272,33 @@ Other observations:
 - Speed on CPU: one MMLU item (4 choices, ~700-token prompt) ≈ 11 s first, < 1 s with the prompt
   cache; HellaSwag item ≈ 13 s; GSM8K item ≈ 50 s (Q4_K_M). Not indicative of T4 speed.
 - Local 3B Q4_K_M quantization: 71 s on 4 cores (Kaggle: 185 s).
+
+## 12. Agent-container setup for local CPU tests (lost when the container is reclaimed)
+
+Agent container: 4 CPU cores, 15 GB RAM, ~56 GB free disk, Python 3.13, no GPU. Recreate (≈15 min,
+mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
+1. Agent venv: `python3 -m venv <S>/venv && <S>/venv/bin/pip install -r tools/requirements-agent.txt`.
+2. llama.cpp at the pinned commit: `git clone https://github.com/ggml-org/llama.cpp <S>/llama.cpp &&
+   git -C <S>/llama.cpp checkout 1579b02545274244eb159d204218d8dfab37baf0`; CPU build:
+   `cmake -B build-cpu -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=ON -DCMAKE_BUILD_TYPE=Release`
+   then `cmake --build build-cpu -j 4 --target llama-server llama-quantize llama-tokenize` (~10 min).
+   (A local CUDA build also works with the PyPI toolkit, §6; it cannot run here — no GPU.)
+3. Convert venv: `uv venv <S>/venv-conv --python 3.13 && uv pip install --python <S>/venv-conv/bin/python
+   torch==2.11.0+cpu transformers==4.57.6 gguf==0.19.0 numpy==2.2.6 sentencepiece==0.2.3 protobuf==4.25.9
+   --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu`.
+4. lm-eval venv: `uv venv <S>/venv-lmeval --python 3.13 && uv pip install --python <S>/venv-lmeval/bin/python
+   --torch-backend cpu torch==2.14.0 transformers==5.22.2 requests pyyaml pyarrow
+   "lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e"`.
+5. 3B stand-in: `snapshot_download('ibm-granite/granite-4.2-3b', revision='4e9c275e232f10211ec88644d106a1f6a1b60e06',
+   local_dir=<S>/g3b)` (HF token via proxy: `HF_TOKEN=hf_proxy_injected`); convert:
+   `PYTHONPATH=<S>/llama.cpp/gguf-py <S>/venv-conv/bin/python <S>/llama.cpp/convert_hf_to_gguf.py <S>/g3b
+   --outtype f16 --outfile <S>/g3b-f16.gguf` (~1 min); `llama-quantize <S>/g3b-f16.gguf <S>/g3b-q4km.gguf Q4_K_M 4` (71 s).
+6. Run the check: `HF_TOKEN=hf_proxy_injected HF_HOME=<S>/hfcache PYTHONPATH=src <S>/venv-lmeval/bin/python
+   tests/test_gguf_lmeval_cpu.py --hf <S>/g3b --f16 <S>/g3b-f16.gguf --q4 <S>/g3b-q4km.gguf
+   --server <S>/llama.cpp/build-cpu/bin/llama-server --out <dir>/result.json` (~6–8 min; peak RAM ≈ 7–8 GB
+   for the HF BF16 model, servers are stopped before it loads).
+- GitHub API access to other repos is limited in this container; public repos can be cloned
+  (e.g. lm-evaluation-harness, after `add_repo`, read-only). PRs: fetch `pull/<n>/head`.
+- `lm_eval.models.vllm_causallms` cannot be imported without vllm (it reads vllm's version at
+  import); the test stubs the modules and `importlib.metadata.version` to call its real
+  `apply_chat_template`.
