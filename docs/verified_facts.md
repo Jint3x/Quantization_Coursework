@@ -302,3 +302,39 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
 - `lm_eval.models.vllm_causallms` cannot be imported without vllm (it reads vllm's version at
   import); the test stubs the modules and `importlib.metadata.version` to call its real
   `apply_chat_template`.
+
+## 13. Step 5 design facts (source-checked / local CPU tests, 2026-12-08)
+
+- **llm-compressor 0.15.0 AWQ memory** (`modifiers/transform/awq/base.py`, `pipelines/cache.py`):
+  `AWQModifier.offload_device` defaults to **None = keep the per-parent input cache on the execution
+  GPU**; it caches the inputs of *every* parent module of the current layer (all batches) during
+  the calibration pass, then smooths mapping by mapping. For the 8B with 256×1024 tokens, FP16:
+  self_attn input 2.0 GiB + mlp input 2.0 GiB + down_proj input 6.25 GiB = **10.25 GiB** (the
+  `v_proj→o_proj` mapping is skipped for GQA: "mappings were skipped due to incompatible shapes",
+  seen in the tiny-model test). `_run_samples` keeps all reference outputs (2 GiB) plus one
+  candidate's outputs (2 GiB) on the GPU. → cache on `cuda:1`, execution on `cuda:0`.
+  `sequential_offload_device` (activations between layers, 2 GiB) default "cpu"; docs recommend
+  `cuda:1` with >1 GPU, but cuda:1 is taken by the AWQ cache here. Tensors on a CUDA offload device
+  are not pinned (pinning only applies to CPU tensors).
+- The sequential pipeline calls `AWQModifier._apply_smoothing` once per subgraph: **layers + 1**
+  (subgraph 1 = embeddings only, no mapping). AWQ keeps per-mapping `initial_error`, `best_error`,
+  `reduction` in `_error_metrics` and clears them at finalize (our job copies them first).
+  `log_sequential_error=True` would add per-subgraph SQNR (another 2 GiB cache); not used.
+- Tiny random Granite (3 layers, hidden 256) on CPU: job runs end to end, saves
+  `pack-quantized` W4A16 asym g128 (compressed-tensors 0.20.1, `ignore: [lm_head]`).
+- `convert_hf_to_gguf.py` names the model from the directory unless `--model-name` is given
+  (3B test file says `general.name: G3B`) → Step 5b passes `--model-name granite-4.2-8b`.
+- **3B Q4_K_M tensor mix** (`quantlab.jobs.gguf_info`): 4.8975 bpw overall; Q4_K (4.5 bpw) for
+  q/k/o, gate/up, token_embd and half of attn_v/ffn_down; Q6_K (6.5625 bpw) for `output` and the
+  other half of attn_v/ffn_down; F32 for the 81 norm vectors. GGUF metadata: bos 100283,
+  eos/pad 100257, no `add_bos_token` key.
+- lm-eval `GGUFLM` (ad8737ae) stores `max_length` but never truncates; llama-server with
+  `-c 8192 --parallel 2` gives 4096 tokens per slot = vLLM's `max_model_len 4096` in our probes.
+- **Q4_K_M from a BF16 GGUF ≠ from an F16 GGUF** (3B, local, 2026-12-08): same sizes and tensor
+  types, but **207 of 363 tensors differ bitwise** (Q4_K/Q6_K blocks). BF16→F16 is not lossless
+  (values below the FP16 normal range lose precision / underflow), which shifts some block scales.
+  Step 5b therefore quantizes from the **BF16 GGUF** (as `config/experiment.yaml` always said; the
+  pilot used F16 only for speed). BF16 conversion is slower: 3B ≈ 4.8 min locally (F16 ≈ 1 min);
+  `llama-quantize` from BF16 69 s (4 threads).
+- `gguf_smoke` on the 3B Q4_K_M with the CPU llama-server (local): tokens identical (no BOS),
+  chat answers fine, lm-eval MMLU 3 / HellaSwag 10 / GSM8K 3 — 52 log-likelihoods, all finite.

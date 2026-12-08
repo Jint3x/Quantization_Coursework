@@ -183,7 +183,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 2 | Push to GitHub | done (3845196) |
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
-| 5 | Quantization session (AWQ on GPU ‖ GGUF on CPU) | **next (2026-12-08)** — orchestrator not written yet; owner chose FULL AWQ calibration 256×1024 |
+| 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **approved 2026-12-08**; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
 | 6 | Evaluations: bf16, awq, q4km | pending |
 | 7 | HF upload, collect results, tidy tables | pending |
 | 8 | Analysis/diagrams (later, with the owner) | pending |
@@ -232,6 +232,9 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 
 ## 10. State for resuming (updated 2026-12-08)
 
+**2026-12-08 (later):** owner approved Step 5 as two parallel T4×2 notebooks (D26); code, local
+CPU tests (AWQ job on a tiny random Granite, GGUF smoke + BF16→Q4_K_M path on the 3B) and dry run done.
+
 **2026-12-08:** GGUF evaluation path fixed and verified on CPU (D25: lm-eval @ `ad8737ae` for all
 models, `quantlab.gguf_lm.GGUFChatLM` for Q4_K_M; `runs/2026-12-08_local_gguf_lmeval_check`,
 verified_facts §10–11). Next: write the Step 5 orchestrator + dry run, then ask for the go-ahead.
@@ -253,39 +256,30 @@ GPU used so far: **6212 s ≈ 1.73 h** of the owner's 10–15 h budget.
   reports run state. Re-push = new run folder; commit run folders after push and after fetch.
 - Step-by-step: describe the next step, wait for the owner's go-ahead.
 
-### Next steps (status 2026-12-08: Step 5 NOT yet approved — ask before pushing anything to Kaggle)
-1. **Step 5 — quantization session (T4×2).** First write the orchestrator + dry run locally (no GPU),
-   then describe it to the owner and wait for the go-ahead. Implementation checklist (all agreed or
-   learned so far — do not lose these):
-   - New `src/quantlab/steps/quantize_gpu.py` + `kaggle/05_quantize_gpu/` (kernel_sources:
-     `jint3x/qc-03-prep-cpu`, `jint3x/qc-04b-llamacpp-cuda`; push `--accelerator NvidiaTeslaT4`,
-     timeout ≈ 5 h to cover the ~2.8 h AWQ estimate + setup + smoke checks) + `tools/dryrun_quantize.py`
-     (copy the venv-order check). Move `run_logged`, `free_gpus`, `probe`, `skip_confirmed`,
-     `prepare_llama_bins`, `copy_bf16_local`, venv builders from `pilot_gpu.py` into a shared module
-     (`quantlab/kaggle_tasks.py`); leave `pilot_gpu.py` behaviour as the record of what ran.
-   - **Eval venv pin changed (D25):** use `lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness@ad8737ae7fad24cf64e50fc7fc31397bff586b9e`
-     instead of `lm-eval==0.4.13` (pilot `EVAL_VARIANTS` still shows 0.4.13 = what ran then).
-     Drop `vllm-gguf-plugin` (unusable, D22). Q4_K_M goes through `quantlab.gguf_lm.GGUFChatLM`
-     (`--model gguf-chat`, `base_url=http://127.0.0.1:<port>`, `tokenizer=<HF dir of the original>`).
-   - AWQ: `awq_probe.py` logic scaled to the 8B, D21 patch (`awq_patches.apply()`), calibration
-     `data/calibration/calibration.jsonl` (256 × ≤1024 tokens, 161,606 tokens, D5/D24), FP16,
-     recipe in verified_facts §5. RAM: Kaggle has 32 GB, the BF16 8B is 17.6 GB on CPU → watch RAM
-     (log peak), consider `sequential_offload_device="cuda:1"`. Log per-layer timings/losses
-     (`awq_patches.STATS`) — material for §2.2.9.
-   - GGUF in parallel on CPU (4 vCPU shared with AWQ onloading — measure contention): convert the
-     local BF16 copy → F16 GGUF in `/tmp` (convert is lazy, modest RAM), then `llama-quantize` Q4_K_M
-     (copy+chmod CPU tools or use the CUDA tar's llama-quantize). Record sizes, times, per-tensor types
-     (`gguf-py` dump) for the bits-per-weight analysis (D20).
-   - Smoke checks after AWQ (fail fast): AWQ 8B in vLLM TP1 and TP2 (chat + a few lm-eval items);
-     llama-server (CUDA tar) with Q4_K_M on 1 GPU + `GGUFChatLM` on a few items (MMLU, HellaSwag,
-     GSM8K); F16 GGUF loads split over 2 GPUs (`-sm layer`). Optionally rerun
-     `tests/test_gguf_lmeval_cpu.py` logic against the CUDA server (same checks, 8B).
-   - Outputs: AWQ checkpoint (~5.5 GB) + Q4_K_M (~5 GB) to `/kaggle/working/cache/` (limit 20 GB);
-     F16 GGUF (~17.6 GB) stays in `/tmp` → regenerate in Step 6 or keep the convert step cheap.
-     `small/` = logs, status, sha256 of every artifact, quantization stats.
-   - Afterwards (agent container): fetch only `small/`; the big artifacts are downloaded later for
-     the HF upload (Step 7) via www.kaggleusercontent.com.
-   - Estimated ≈ 3–3.3 h GPU. Budget so far 6212 s ≈ 1.73 h of 10–15 h.
+### Next steps (status 2026-12-08: Step 5 APPROVED by the owner — two T4×2 notebooks, D26)
+1. **Step 5 — quantization, two notebooks pushed at the same time (both `--accelerator NvidiaTeslaT4`).**
+   Shared code: `src/quantlab/kaggle_tasks.py` (watchdog `run_logged`, `free_gpus`, cache location,
+   llama.cpp tools, BF16 copy, uv venvs; lm-eval git pin `LMEVAL_PKG`, D25). Dry run for both:
+   `tools/dryrun_quantize.py` (stubs, real arg parsers of the job scripts, venv-order check).
+   - **5a AWQ** `kaggle/05a_quantize_awq` → `quantlab.steps.quantize_awq` (kernel_sources: qc-03 only).
+     Job `quantlab.jobs.awq_quantize` (quant venv): D21 patch, calibration.jsonl 256×≤1024 (161,606
+     tokens), **AWQ input cache on `cuda:1`** (`AWQModifier(offload_device=cuda:1)`, ~10.3 GiB/layer:
+     2 GiB self_attn + 2 GiB mlp + 6.25 GiB down_proj inputs; v→o mapping is skipped for GQA),
+     **activations between layers on CPU** (`sequential_offload_device="cpu"`, 2 GiB), model FP16 on
+     CPU (16.4 GiB). Per-subgraph line `QL_STAGE awq_subgraph i/41` (+ `awq_layers.jsonl`), RAM/VRAM
+     CSV every 15 s, AWQ per-mapping errors saved; after subgraph 5 the total is projected and the
+     job stops itself if > 5.5 h. Watchdog: loaded ≤ 1200 s, subgraph 2 ≤ 3000 s, projection ≤ 4500 s,
+     hard timeout 6.5 h. Then manifest (sha256) and vLLM TP=1 smoke (chat, b1/b8 speed, 3 MMLU
+     subjects + 10 HellaSwag + 3 GSM8K). Output: `cache/granite-4.2-8b-AWQ-W4A16/` (~5.5 GB).
+   - **5b GGUF** `kaggle/05b_quantize_gguf` → `quantlab.steps.quantize_gguf` (kernel_sources: qc-03 +
+     qc-04b). HF → **BF16 GGUF** (`--outtype bf16`, lossless) → `llama-quantize Q4_K_M 4` (no imatrix);
+     HF → F16 GGUF (/tmp, for checks; too big to keep, regenerate in Step 6). `quantlab.jobs.gguf_info`
+     dumps per-tensor types/bytes/bpw of all three files. Checks: `quantlab.jobs.gguf_smoke` with the
+     CUDA llama-server (Q4_K_M on 1 GPU + GGUFChatLM lm-eval on 3+10+3 items; F16 split over 2 GPUs),
+     llama-perplexity KLD F16→Q4_K_M on 8×2048. Output: `cache/granite-4.2-8b-Q4_K_M.gguf` (~5 GB).
+   - Push timeouts: 5a 27,000 s (7.5 h), 5b 7,200 s. Estimated GPU: 5a ≈ 3–3.3 h, 5b ≈ 0.5–0.7 h (BF16 convert is ~5× slower than F16).
+   - Afterwards (agent container): fetch only `small/` (`--pattern '^(small/|<slug>\.log)'`); big
+     artifacts are downloaded later for the HF upload (Step 7).
 2. **Step 6 — evaluations** (≈ 2.5–3.5 h GPU total, sessions split by model): bf16 + awq in vLLM
    (benchmarks + D20 speed grid) and HF (PPL, reference logits, KLD — confirm D23 with the owner first);
    q4km + F16 GGUF baseline in llama.cpp (llama-server + GGUFChatLM; llama-perplexity KLD; llama-bench).

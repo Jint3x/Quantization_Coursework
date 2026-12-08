@@ -81,7 +81,7 @@ def gpu_mem() -> dict:
             for l in q if l.strip()}
 
 
-def main() -> None:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
@@ -92,8 +92,15 @@ def main() -> None:
     ap.add_argument("--max-model-len", type=int, default=4096)
     ap.add_argument("--lm-eval", action="store_true")
     ap.add_argument("--batches", default="1,8")
+    ap.add_argument("--mmlu-subjects", type=int, default=0, help="lm-eval smoke: first N MMLU subjects (0 = all 57)")
+    ap.add_argument("--hellaswag-n", type=int, default=50)
+    ap.add_argument("--gsm8k-n", type=int, default=10)
     ap.add_argument("--load-strategy", help="vLLM safetensors_load_strategy (e.g. eager for FUSE mounts)")
-    a = ap.parse_args()
+    return ap
+
+
+def main() -> None:
+    a = parser().parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     res: dict = {"model": a.model, "name": a.name, "tp": a.tp, "errors": {}}
@@ -163,10 +170,12 @@ def main() -> None:
             res["versions"]["lm_eval"] = lm_eval.__version__ if hasattr(lm_eval, "__version__") else "?"
             samples = json.loads((REPO / "data" / "manifests" / "lm_eval_samples.json").read_text())
             mmlu = {k: v[:1] for k, v in samples.items() if k.startswith("mmlu_")}
+            if a.mmlu_subjects:
+                mmlu = dict(list(mmlu.items())[:a.mmlu_subjects])
             runs = [
                 ("mmlu_5shot", list(mmlu), mmlu, dict(num_fewshot=5)),
-                ("hellaswag_0shot", ["hellaswag"], {"hellaswag": samples["hellaswag"][:50]}, dict(num_fewshot=0)),
-                ("gsm8k_cot_chat", ["gsm8k_cot"], {"gsm8k_cot": samples["gsm8k"][:10]},
+                ("hellaswag_0shot", ["hellaswag"], {"hellaswag": samples["hellaswag"][:a.hellaswag_n]}, dict(num_fewshot=0)),
+                ("gsm8k_cot_chat", ["gsm8k_cot"], {"gsm8k_cot": samples["gsm8k"][:a.gsm8k_n]},
                  dict(apply_chat_template=True, fewshot_as_multiturn=True, gen_kwargs="max_gen_toks=500")),
             ]
             res["lm_eval"] = {}
