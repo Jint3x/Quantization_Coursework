@@ -5,10 +5,10 @@
   "code_commit": "91f33b8a632aace9d01d47eea3975ad0a9f1be30",
   "prepared_utc": "2026-12-08T14:16:29+00:00",
   "quota_before": {
-    "queried_utc": "2026-12-08T14:16:37+00:00",
+    "queried_utc": "2026-12-08T14:17:45+00:00",
     "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
     "gpuQuota": {
-      "timeUsed": "33856.806452.0s",
+      "timeUsed": "33902.632037.0s",
       "timeReserved": "0s",
       "totalTimeAllowed": "21600s",
       "minimumTimeAllowed": "21600s",
@@ -21,9 +21,9 @@
       "minimumTimeAllowed": "72000s"
     }
   },
-  "pushed_utc": "2026-12-08T14:16:37+00:00",
+  "pushed_utc": "2026-12-08T14:17:45+00:00",
   "accelerator": "NvidiaTeslaT4",
   "timeout_s": null,
-  "push_output": "Kernel push error: Maximum batch GPU session count of 2 reached.",
-  "kernel_version": null
+  "push_output": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jint3x/qc-06-eval-vllmbf16",
+  "kernel_version": 1
 }
