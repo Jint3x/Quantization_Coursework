@@ -1,0 +1,138 @@
+2026-12-08T08:40:39 INFO === task environment: start
+2026-12-08T08:40:39 INFO $ /usr/bin/python3 -m pip freeze
+2026-12-08T08:40:42 INFO   [exit 0, 2.4s]
+2026-12-08T08:40:42 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+2026-12-08T08:40:42 INFO   [exit 0, 0.4s]
+2026-12-08T08:40:42 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:42 INFO $ lscpu
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:42 INFO $ free -m
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:42 INFO $ df -h
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:42 INFO $ cat /etc/os-release; uname -a
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:42 INFO $ git rev-parse HEAD
+2026-12-08T08:40:42 INFO   12f3083baa832c3545f1409b0eeb23e7687a2970
+2026-12-08T08:40:42 INFO   [exit 0, 0.0s]
+2026-12-08T08:40:48 INFO === task environment: ok (8.7s)
+2026-12-08T08:40:48 INFO === task locate_cache: start
+2026-12-08T08:40:53 INFO === task locate_cache: ok (5.0s)
+2026-12-08T08:40:53 INFO === task locate_q4km: start
+2026-12-08T08:41:28 INFO === task locate_q4km: ok (34.8s)
+2026-12-08T08:41:28 INFO === task llama_bins: start
+2026-12-08T08:41:29 INFO $ rm -rf /tmp/llama-cuda && mkdir -p /tmp/llama-cuda && tar -xzf '/kaggle/input/notebooks/jint3x/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz' -C /tmp/llama-cuda
+2026-12-08T08:41:38 INFO   [exit 0, 8.4s]
+2026-12-08T08:41:42 INFO === task llama_bins: ok (14.4s)
+2026-12-08T08:41:42 INFO === task install_uv: start
+2026-12-08T08:41:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:41:52 INFO   [exit 0, 0.0s]
+2026-12-08T08:41:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:41:52 INFO   [exit 0, 0.0s]
+2026-12-08T08:41:52 INFO === task install_uv: ok (10.1s)
+2026-12-08T08:41:52 INFO === task venv_eval: start
+2026-12-08T08:41:52 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+2026-12-08T08:41:52 INFO   580.178.04
+2026-12-08T08:41:52 INFO   580.178.04
+2026-12-08T08:41:52 INFO   [exit 0, 0.0s]
+2026-12-08T08:41:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:41:57 INFO   [exit 0, 0.0s]
+2026-12-08T08:41:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:41:57 INFO   [exit 0, 0.0s]
+2026-12-08T08:46:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:46:53 INFO   [exit 0, 0.1s]
+2026-12-08T08:46:53 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T08:46:53 INFO   [exit 0, 0.0s]
+2026-12-08T08:46:57 INFO === task venv_eval: ok (305.1s)
+2026-12-08T08:46:57 INFO === task bench_mmlu_5shot: start
+2026-12-08T08:47:27 INFO [bench_mmlu_5shot] QL_STAGE loaded 24.1
+2026-12-08T08:47:32 INFO [bench_mmlu_5shot] QL_STAGE mmlu_5shot started (slots 8)
+2026-12-08T09:00:27 INFO [bench_mmlu_5shot] QL_STAGE mmlu_5shot done in 777.5 s: {"mmlu_abstract_algebra": {"name": "mmlu_abstract_algebra", "alias": "abstract_algebra", "sample_len": 20, "acc,none": 0.45, "acc_stderr,none": 0.11413288653790232}, "mmlu_anatomy": {"name": "mmlu_anatomy", "alias": "anatomy", "sample_len": 20, "acc,none": 0.5, "acc_stderr,none": 0.11470786693528086}, "mmlu_astronomy": {"name": "mmlu_astronomy", "alias": "astronomy", "sample_len": 20, "acc,none":
+2026-12-08T09:00:32 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:00:32 INFO   [exit 0, 0.0s]
+2026-12-08T09:00:32 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:00:33 INFO   [exit 0, 0.0s]
+2026-12-08T09:00:33 INFO === task bench_mmlu_5shot: ok (815.1s)
+2026-12-08T09:00:33 INFO === task bench_hellaswag_0shot: start
+2026-12-08T09:00:38 INFO [bench_hellaswag_0shot] QL_STAGE loaded 3.0
+2026-12-08T09:00:43 INFO [bench_hellaswag_0shot] QL_STAGE hellaswag_0shot started (slots 8)
+2026-12-08T09:41:18 INFO [bench_hellaswag_0shot] 99%|█████████▉| 3972/4000 [40:08<00:43,  1.55s/it]QL_FATAL gguf bench failed
+2026-12-08T09:41:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:41:18 INFO   1506, 122
+2026-12-08T09:41:18 INFO   [exit 0, 0.0s]
+2026-12-08T09:41:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:41:18 INFO   1506, 122
+2026-12-08T09:41:18 INFO   [exit 0, 0.1s]
+2026-12-08T09:41:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:41:19 INFO   [exit 0, 0.0s]
+2026-12-08T09:41:19 WARNING killed leftover GPU processes: ['1506, 122']
+2026-12-08T09:41:19 ERROR === task bench_hellaswag_0shot FAILED: RuntimeError('bench_hellaswag_0shot stopped early after 2445.7s: fatal log pattern \'QL_FATAL\'\n:57,  1.59s/it]\r 99%|█████████▉| 3968/4000 [40:02<00:50,  1.59s/it]\r 99%|█████████▉| 3972/4000 [40:08<00:43,  1.55s/it]QL_FATAL gguf bench failed\nTraceback (most recent call last):\n  File "/tmp/repo/src/quantlab/jobs/gguf_bench.py", line 113, in main\n    r = bench.run_benchmark(lm, a.bench, out, a.name, limit=a.limit)\n  File "/tmp/repo/src/quantlab/bench.py", line 51, in run_benchmark\n    r = lm_eval.simple_evaluate(model=lm, tasks=tasks, samples=smp, log_samples=True, **SEEDS, **extra)\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/utils.py", line 580, in _wrapper\n    return fn(*args, **kwargs)\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/evaluator.py", line 363, in simple_evaluate\n    results = evaluate(\n        lm=lm,\n    ...<12 lines>...\n        confirm_run_unsafe_code=confirm_run_unsafe_code,\n    )\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/utils.py", line 580, in _wrapper\n    return fn(*args, **kwargs)\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/evaluator.py", line 600, in evaluate\n    resps = getattr(lm, reqtype)(cloned_reqs)\n  File "/tmp/repo/src/quantlab/gguf_lm.py", line 97, in loglikelihood\n    f.result()\n    ~~~~~~~~^^\n  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 460, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result\n    raise self._exception\n  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File "/tmp/repo/src/quantlab/gguf_lm.py", line 90, in worker\n    out[i] = self._loglikelihood_one((args[i], slot))\n             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/models/gguf.py", line 231, in _loglikelihood_one\n    logprob, greedy = self._score_position(\n                      ~~~~~~~~~~~~~~~~~~~~^\n        context_ids + continuation_ids[:j], target_id, id_slot=id_slot\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File "/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/models/gguf.py", line 199, in _score_position\n    content = response["choices"][0].get("logprobs", {}).get("content") or []\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'get\'\n\n\n[killed after 2446s: fatal log pattern \'QL_FATAL\']\n')
+2026-12-08T09:41:19 INFO === task bench_hellaswag_0shot: failed (2446.9s)
+2026-12-08T09:41:19 INFO === task bench_gsm8k_cot_chat: start
+2026-12-08T09:41:24 INFO [bench_gsm8k_cot_chat] QL_STAGE loaded 3.0
+2026-12-08T09:41:29 INFO [bench_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat started (slots 8)
+2026-12-08T09:58:04 INFO [bench_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat done in 995.8 s: {"gsm8k_cot": {"name": "gsm8k_cot", "alias": "gsm8k_cot", "sample_len": 250, "exact_match,strict-match": 0.756, "exact_match_stderr,strict-match": 0.027217995464553175, "exact_match,flexible-extract": 0.776, "exact_match_stderr,flexible-extract": 0.0264213616873479}}
+2026-12-08T09:58:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:05 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:05 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:05 INFO === task bench_gsm8k_cot_chat: ok (1005.2s)
+2026-12-08T09:58:05 INFO === task wikitext_txt: start
+2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-08T09:58:07 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 302 Found"
+2026-12-08T09:58:07 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?xip=sVF34Z9KAJQ&user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B&Expires=1796727487&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD94aXA9c1ZGMzRaOUtBSlEmdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mjc0ODd9fX1dfQ__&Signature=MEYCIQDA%7EJr4f1Ac7kbzC2fRhh-Fhuv2lkS0ypnFOXgGyHSUkQIhAM6yR%7EVC8dMfBeyhjRRHkEQyL7JujYY14EGvqc9o4t9U&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-08T09:58:07 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 302 Found"
+2026-12-08T09:58:08 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?user_id=public&X-Xet-Cas-Uid=public&xip=sVF34Z9KAJQ&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B&Expires=1796727487&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD91c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZ4aXA9c1ZGMzRaOUtBSlEmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mjc0ODd9fX1dfQ__&Signature=MEUCIDhZHhD9nYYGtoIUKtL%7EWzMrdS5GqBeeWe1pvka403gYAiEAtqLSPo5t0b0OrcuVcqIhgM%7E0OD6YTt9A2XHkSEOGzOQ_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-08T09:58:08 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)
+2026-12-08T09:58:08 INFO === task wikitext_txt: ok (3.7s)
+2026-12-08T09:58:08 INFO === task clone_llama_src: start
+2026-12-08T09:58:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:18 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:18 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:18 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD
+2026-12-08T09:58:18 INFO   1579b02545274244eb159d204218d8dfab37baf0
+2026-12-08T09:58:18 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:18 INFO === task clone_llama_src: ok (10.1s)
+2026-12-08T09:58:18 INFO === task venv_convert: start
+2026-12-08T09:58:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:23 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:23 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:33 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T09:58:33 INFO   [exit 0, 0.0s]
+2026-12-08T09:58:34 INFO === task venv_convert: ok (15.3s)
+2026-12-08T09:58:34 INFO === task copy_bf16_local: start
+2026-12-08T10:00:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:00:24 INFO   [exit 0, 0.0s]
+2026-12-08T10:00:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:00:24 INFO   [exit 0, 0.0s]
+2026-12-08T10:00:24 INFO === task copy_bf16_local: ok (110.1s)
+2026-12-08T10:00:24 INFO === task convert_f16: start
+2026-12-08T10:04:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:04:04 INFO   [exit 0, 0.0s]
+2026-12-08T10:04:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:04:04 INFO   [exit 0, 0.0s]
+2026-12-08T10:04:04 INFO === task convert_f16: ok (220.5s)
+2026-12-08T10:04:04 INFO === task ppl_f16_base: start
+2026-12-08T10:10:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:10:24 INFO   [exit 0, 0.1s]
+2026-12-08T10:10:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:10:24 INFO   [exit 0, 0.0s]
+2026-12-08T10:10:24 INFO === task ppl_f16_base: ok (380.1s)
+2026-12-08T10:10:24 INFO === task ppl_q4km_kld: start
+2026-12-08T10:17:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:17:44 INFO   [exit 0, 0.0s]
+2026-12-08T10:17:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:17:44 INFO   [exit 0, 0.0s]
+2026-12-08T10:17:45 INFO === task ppl_q4km_kld: ok (440.3s)
+2026-12-08T10:17:45 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:17:45 INFO   [exit 0, 0.0s]
+2026-12-08T10:17:45 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits
+2026-12-08T10:17:45 INFO   [exit 0, 0.0s]
+2026-12-08T10:17:45 INFO 06_eval_q4km done in 5825s: partial

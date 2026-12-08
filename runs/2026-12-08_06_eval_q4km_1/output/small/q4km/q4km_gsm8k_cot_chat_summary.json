@@ -1,0 +1,2059 @@
+{
+  "model": "/tmp/q4km/granite-4.2-8b-Q4_K_M.gguf",
+  "bench": "gsm8k_cot_chat",
+  "gpus": "0",
+  "parallel": 8,
+  "limit": null,
+  "server_start_s": 3.0,
+  "gpu_mem_after_load": {
+    "gpu0": {
+      "used_mib": 10235,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "props": {
+    "total_slots": 8,
+    "model_path": "/tmp/q4km/granite-4.2-8b-Q4_K_M.gguf",
+    "build_info": "b1-1579b02"
+  },
+  "seconds": 995.8,
+  "n": 250,
+  "results": {
+    "gsm8k_cot": {
+      "name": "gsm8k_cot",
+      "alias": "gsm8k_cot",
+      "sample_len": 250,
+      "exact_match,strict-match": 0.756,
+      "exact_match_stderr,strict-match": 0.027217995464553175,
+      "exact_match,flexible-extract": 0.776,
+      "exact_match_stderr,flexible-extract": 0.0264213616873479
+    }
+  },
+  "generation": {
+    "items": [
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1,
+        "completion_tokens": 57,
+        "prompt_tokens": 805,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 6,
+        "completion_tokens": 101,
+        "prompt_tokens": 820,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 11,
+        "completion_tokens": 114,
+        "prompt_tokens": 840,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 14,
+        "completion_tokens": 474,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 18,
+        "completion_tokens": 92,
+        "prompt_tokens": 807,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 24,
+        "completion_tokens": 110,
+        "prompt_tokens": 816,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 27,
+        "completion_tokens": 236,
+        "prompt_tokens": 834,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 29,
+        "completion_tokens": 292,
+        "prompt_tokens": 845,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 36,
+        "completion_tokens": 500,
+        "prompt_tokens": 820,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 46,
+        "completion_tokens": 278,
+        "prompt_tokens": 873,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 60,
+        "completion_tokens": 500,
+        "prompt_tokens": 815,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 67,
+        "completion_tokens": 129,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 82,
+        "completion_tokens": 79,
+        "prompt_tokens": 807,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 91,
+        "completion_tokens": 96,
+        "prompt_tokens": 815,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 99,
+        "completion_tokens": 147,
+        "prompt_tokens": 859,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 120,
+        "completion_tokens": 69,
+        "prompt_tokens": 817,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 133,
+        "completion_tokens": 87,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 136,
+        "completion_tokens": 102,
+        "prompt_tokens": 822,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 140,
+        "completion_tokens": 152,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 143,
+        "completion_tokens": 248,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 145,
+        "completion_tokens": 500,
+        "prompt_tokens": 824,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 148,
+        "completion_tokens": 74,
+        "prompt_tokens": 842,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 152,
+        "completion_tokens": 254,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 161,
+        "completion_tokens": 163,
+        "prompt_tokens": 850,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 164,
+        "completion_tokens": 320,
+        "prompt_tokens": 844,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 171,
+        "completion_tokens": 103,
+        "prompt_tokens": 832,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 174,
+        "completion_tokens": 500,
+        "prompt_tokens": 877,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 175,
+        "completion_tokens": 500,
+        "prompt_tokens": 841,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 178,
+        "completion_tokens": 121,
+        "prompt_tokens": 820,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 196,
+        "completion_tokens": 64,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 198,
+        "completion_tokens": 279,
+        "prompt_tokens": 852,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 199,
+        "completion_tokens": 150,
+        "prompt_tokens": 856,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 202,
+        "completion_tokens": 83,
+        "prompt_tokens": 828,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 213,
+        "completion_tokens": 110,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 217,
+        "completion_tokens": 59,
+        "prompt_tokens": 812,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 223,
+        "completion_tokens": 82,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 242,
+        "completion_tokens": 500,
+        "prompt_tokens": 846,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 257,
+        "completion_tokens": 271,
+        "prompt_tokens": 825,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 259,
+        "completion_tokens": 500,
+        "prompt_tokens": 816,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 265,
+        "completion_tokens": 269,
+        "prompt_tokens": 869,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 269,
+        "completion_tokens": 59,
+        "prompt_tokens": 816,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 271,
+        "completion_tokens": 102,
+        "prompt_tokens": 826,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 275,
+        "completion_tokens": 253,
+        "prompt_tokens": 871,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 277,
+        "completion_tokens": 99,
+        "prompt_tokens": 825,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 278,
+        "completion_tokens": 72,
+        "prompt_tokens": 816,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 282,
+        "completion_tokens": 186,
+        "prompt_tokens": 833,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 284,
+        "completion_tokens": 185,
+        "prompt_tokens": 877,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 289,
+        "completion_tokens": 372,
+        "prompt_tokens": 839,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 291,
+        "completion_tokens": 204,
+        "prompt_tokens": 831,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 293,
+        "completion_tokens": 500,
+        "prompt_tokens": 858,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 294,
+        "completion_tokens": 135,
+        "prompt_tokens": 834,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 296,
+        "completion_tokens": 238,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 297,
+        "completion_tokens": 199,
+        "prompt_tokens": 851,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 300,
+        "completion_tokens": 86,
+        "prompt_tokens": 833,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 301,
+        "completion_tokens": 500,
+        "prompt_tokens": 865,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 304,
+        "completion_tokens": 500,
+        "prompt_tokens": 834,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 313,
+        "completion_tokens": 500,
+        "prompt_tokens": 839,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 321,
+        "completion_tokens": 65,
+        "prompt_tokens": 811,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 324,
+        "completion_tokens": 105,
+        "prompt_tokens": 838,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 329,
+        "completion_tokens": 67,
+        "prompt_tokens": 825,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 333,
+        "completion_tokens": 194,
+        "prompt_tokens": 852,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 340,
+        "completion_tokens": 500,
+        "prompt_tokens": 902,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 341,
+        "completion_tokens": 284,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 352,
+        "completion_tokens": 61,
+        "prompt_tokens": 820,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 362,
+        "completion_tokens": 272,
+        "prompt_tokens": 860,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 364,
+        "completion_tokens": 222,
+        "prompt_tokens": 833,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 367,
+        "completion_tokens": 241,
+        "prompt_tokens": 855,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 375,
+        "completion_tokens": 96,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 376,
+        "completion_tokens": 99,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 377,
+        "completion_tokens": 117,
+        "prompt_tokens": 851,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 383,
+        "completion_tokens": 480,
+        "prompt_tokens": 872,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 395,
+        "completion_tokens": 200,
+        "prompt_tokens": 848,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 401,
+        "completion_tokens": 80,
+        "prompt_tokens": 817,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 403,
+        "completion_tokens": 500,
+        "prompt_tokens": 843,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 420,
+        "completion_tokens": 88,
+        "prompt_tokens": 832,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 422,
+        "completion_tokens": 500,
+        "prompt_tokens": 853,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 423,
+        "completion_tokens": 500,
+        "prompt_tokens": 891,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 430,
+        "completion_tokens": 214,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 433,
+        "completion_tokens": 148,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 439,
+        "completion_tokens": 500,
+        "prompt_tokens": 890,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 447,
+        "completion_tokens": 100,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 451,
+        "completion_tokens": 176,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 456,
+        "completion_tokens": 218,
+        "prompt_tokens": 827,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 461,
+        "completion_tokens": 94,
+        "prompt_tokens": 816,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 465,
+        "completion_tokens": 135,
+        "prompt_tokens": 849,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 466,
+        "completion_tokens": 204,
+        "prompt_tokens": 823,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 469,
+        "completion_tokens": 110,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 476,
+        "completion_tokens": 63,
+        "prompt_tokens": 823,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 483,
+        "completion_tokens": 500,
+        "prompt_tokens": 835,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 494,
+        "completion_tokens": 500,
+        "prompt_tokens": 861,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 495,
+        "completion_tokens": 69,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 499,
+        "completion_tokens": 261,
+        "prompt_tokens": 884,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 502,
+        "completion_tokens": 112,
+        "prompt_tokens": 845,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 506,
+        "completion_tokens": 310,
+        "prompt_tokens": 831,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 511,
+        "completion_tokens": 58,
+        "prompt_tokens": 813,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 514,
+        "completion_tokens": 97,
+        "prompt_tokens": 809,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 525,
+        "completion_tokens": 129,
+        "prompt_tokens": 865,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 526,
+        "completion_tokens": 500,
+        "prompt_tokens": 846,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 530,
+        "completion_tokens": 500,
+        "prompt_tokens": 852,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 532,
+        "completion_tokens": 213,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 556,
+        "completion_tokens": 500,
+        "prompt_tokens": 818,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 581,
+        "completion_tokens": 97,
+        "prompt_tokens": 827,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 591,
+        "completion_tokens": 174,
+        "prompt_tokens": 898,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 601,
+        "completion_tokens": 500,
+        "prompt_tokens": 883,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 606,
+        "completion_tokens": 500,
+        "prompt_tokens": 826,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 608,
+        "completion_tokens": 500,
+        "prompt_tokens": 848,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 609,
+        "completion_tokens": 118,
+        "prompt_tokens": 842,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 614,
+        "completion_tokens": 158,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 616,
+        "completion_tokens": 86,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 628,
+        "completion_tokens": 377,
+        "prompt_tokens": 833,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 631,
+        "completion_tokens": 224,
+        "prompt_tokens": 845,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 638,
+        "completion_tokens": 500,
+        "prompt_tokens": 815,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 641,
+        "completion_tokens": 500,
+        "prompt_tokens": 824,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 645,
+        "completion_tokens": 49,
+        "prompt_tokens": 816,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 646,
+        "completion_tokens": 162,
+        "prompt_tokens": 823,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 652,
+        "completion_tokens": 101,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 657,
+        "completion_tokens": 238,
+        "prompt_tokens": 843,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 658,
+        "completion_tokens": 500,
+        "prompt_tokens": 850,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 660,
+        "completion_tokens": 208,
+        "prompt_tokens": 823,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 670,
+        "completion_tokens": 76,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 673,
+        "completion_tokens": 138,
+        "prompt_tokens": 809,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 675,
+        "completion_tokens": 500,
+        "prompt_tokens": 882,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 676,
+        "completion_tokens": 246,
+        "prompt_tokens": 836,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 677,
+        "completion_tokens": 73,
+        "prompt_tokens": 891,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 680,
+        "completion_tokens": 92,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 693,
+        "completion_tokens": 191,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 695,
+        "completion_tokens": 74,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 703,
+        "completion_tokens": 218,
+        "prompt_tokens": 839,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 705,
+        "completion_tokens": 66,
+        "prompt_tokens": 814,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 709,
+        "completion_tokens": 500,
+        "prompt_tokens": 829,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 710,
+        "completion_tokens": 224,
+        "prompt_tokens": 863,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 714,
+        "completion_tokens": 500,
+        "prompt_tokens": 835,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 718,
+        "completion_tokens": 127,
+        "prompt_tokens": 840,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 724,
+        "completion_tokens": 500,
+        "prompt_tokens": 833,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 735,
+        "completion_tokens": 112,
+        "prompt_tokens": 834,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 737,
+        "completion_tokens": 123,
+        "prompt_tokens": 856,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 738,
+        "completion_tokens": 88,
+        "prompt_tokens": 815,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 743,
+        "completion_tokens": 152,
+        "prompt_tokens": 846,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 751,
+        "completion_tokens": 299,
+        "prompt_tokens": 883,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 752,
+        "completion_tokens": 106,
+        "prompt_tokens": 813,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 755,
+        "completion_tokens": 78,
+        "prompt_tokens": 826,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 760,
+        "completion_tokens": 330,
+        "prompt_tokens": 839,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 762,
+        "completion_tokens": 69,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 766,
+        "completion_tokens": 68,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 797,
+        "completion_tokens": 87,
+        "prompt_tokens": 841,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 799,
+        "completion_tokens": 64,
+        "prompt_tokens": 814,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 804,
+        "completion_tokens": 114,
+        "prompt_tokens": 844,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 806,
+        "completion_tokens": 291,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 807,
+        "completion_tokens": 500,
+        "prompt_tokens": 842,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 808,
+        "completion_tokens": 187,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 809,
+        "completion_tokens": 500,
+        "prompt_tokens": 860,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 813,
+        "completion_tokens": 500,
+        "prompt_tokens": 864,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 816,
+        "completion_tokens": 65,
+        "prompt_tokens": 811,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 831,
+        "completion_tokens": 500,
+        "prompt_tokens": 860,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 832,
+        "completion_tokens": 134,
+        "prompt_tokens": 827,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 833,
+        "completion_tokens": 500,
+        "prompt_tokens": 851,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 837,
+        "completion_tokens": 500,
+        "prompt_tokens": 898,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 839,
+        "completion_tokens": 129,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 856,
+        "completion_tokens": 148,
+        "prompt_tokens": 853,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 860,
+        "completion_tokens": 72,
+        "prompt_tokens": 815,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 862,
+        "completion_tokens": 117,
+        "prompt_tokens": 857,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 863,
+        "completion_tokens": 77,
+        "prompt_tokens": 814,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 872,
+        "completion_tokens": 330,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 875,
+        "completion_tokens": 74,
+        "prompt_tokens": 817,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 876,
+        "completion_tokens": 407,
+        "prompt_tokens": 878,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 883,
+        "completion_tokens": 161,
+        "prompt_tokens": 850,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 885,
+        "completion_tokens": 65,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 917,
+        "completion_tokens": 55,
+        "prompt_tokens": 813,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 919,
+        "completion_tokens": 292,
+        "prompt_tokens": 859,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 935,
+        "completion_tokens": 500,
+        "prompt_tokens": 862,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 946,
+        "completion_tokens": 56,
+        "prompt_tokens": 822,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 947,
+        "completion_tokens": 63,
+        "prompt_tokens": 833,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 948,
+        "completion_tokens": 492,
+        "prompt_tokens": 860,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 952,
+        "completion_tokens": 164,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 955,
+        "completion_tokens": 298,
+        "prompt_tokens": 829,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 957,
+        "completion_tokens": 69,
+        "prompt_tokens": 821,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 960,
+        "completion_tokens": 500,
+        "prompt_tokens": 897,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 961,
+        "completion_tokens": 101,
+        "prompt_tokens": 849,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 965,
+        "completion_tokens": 500,
+        "prompt_tokens": 909,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 966,
+        "completion_tokens": 500,
+        "prompt_tokens": 887,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 967,
+        "completion_tokens": 123,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 972,
+        "completion_tokens": 220,
+        "prompt_tokens": 839,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 977,
+        "completion_tokens": 116,
+        "prompt_tokens": 834,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 980,
+        "completion_tokens": 100,
+        "prompt_tokens": 834,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 984,
+        "completion_tokens": 500,
+        "prompt_tokens": 861,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 985,
+        "completion_tokens": 65,
+        "prompt_tokens": 810,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 986,
+        "completion_tokens": 375,
+        "prompt_tokens": 846,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 990,
+        "completion_tokens": 500,
+        "prompt_tokens": 867,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 997,
+        "completion_tokens": 500,
+        "prompt_tokens": 857,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 998,
+        "completion_tokens": 149,
+        "prompt_tokens": 854,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1002,
+        "completion_tokens": 115,
+        "prompt_tokens": 827,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1013,
+        "completion_tokens": 208,
+        "prompt_tokens": 851,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1021,
+        "completion_tokens": 500,
+        "prompt_tokens": 842,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1025,
+        "completion_tokens": 196,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1026,
+        "completion_tokens": 233,
+        "prompt_tokens": 846,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1049,
+        "completion_tokens": 88,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1066,
+        "completion_tokens": 148,
+        "prompt_tokens": 817,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1067,
+        "completion_tokens": 312,
+        "prompt_tokens": 837,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1068,
+        "completion_tokens": 500,
+        "prompt_tokens": 837,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1069,
+        "completion_tokens": 134,
+        "prompt_tokens": 883,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1070,
+        "completion_tokens": 500,
+        "prompt_tokens": 853,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1090,
+        "completion_tokens": 171,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1094,
+        "completion_tokens": 500,
+        "prompt_tokens": 875,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1095,
+        "completion_tokens": 114,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1096,
+        "completion_tokens": 500,
+        "prompt_tokens": 853,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1097,
+        "completion_tokens": 500,
+        "prompt_tokens": 830,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1098,
+        "completion_tokens": 59,
+        "prompt_tokens": 823,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1108,
+        "completion_tokens": 65,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1115,
+        "completion_tokens": 127,
+        "prompt_tokens": 844,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1120,
+        "completion_tokens": 112,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1131,
+        "completion_tokens": 150,
+        "prompt_tokens": 845,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1141,
+        "completion_tokens": 112,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1156,
+        "completion_tokens": 94,
+        "prompt_tokens": 843,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1157,
+        "completion_tokens": 118,
+        "prompt_tokens": 837,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1162,
+        "completion_tokens": 392,
+        "prompt_tokens": 804,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1166,
+        "completion_tokens": 500,
+        "prompt_tokens": 903,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1175,
+        "completion_tokens": 263,
+        "prompt_tokens": 856,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1176,
+        "completion_tokens": 500,
+        "prompt_tokens": 926,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1179,
+        "completion_tokens": 500,
+        "prompt_tokens": 813,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1191,
+        "completion_tokens": 75,
+        "prompt_tokens": 826,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1196,
+        "completion_tokens": 98,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1203,
+        "completion_tokens": 500,
+        "prompt_tokens": 834,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1209,
+        "completion_tokens": 181,
+        "prompt_tokens": 941,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1210,
+        "completion_tokens": 77,
+        "prompt_tokens": 836,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1215,
+        "completion_tokens": 500,
+        "prompt_tokens": 885,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1218,
+        "completion_tokens": 500,
+        "prompt_tokens": 879,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1222,
+        "completion_tokens": 61,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1230,
+        "completion_tokens": 163,
+        "prompt_tokens": 877,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1231,
+        "completion_tokens": 164,
+        "prompt_tokens": 822,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1233,
+        "completion_tokens": 170,
+        "prompt_tokens": 830,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1235,
+        "completion_tokens": 485,
+        "prompt_tokens": 843,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1237,
+        "completion_tokens": 329,
+        "prompt_tokens": 818,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1242,
+        "completion_tokens": 149,
+        "prompt_tokens": 831,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1243,
+        "completion_tokens": 100,
+        "prompt_tokens": 831,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1246,
+        "completion_tokens": 119,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1247,
+        "completion_tokens": 500,
+        "prompt_tokens": 866,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1249,
+        "completion_tokens": 500,
+        "prompt_tokens": 890,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1251,
+        "completion_tokens": 500,
+        "prompt_tokens": 852,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1263,
+        "completion_tokens": 450,
+        "prompt_tokens": 886,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1267,
+        "completion_tokens": 419,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1275,
+        "completion_tokens": 125,
+        "prompt_tokens": 847,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1276,
+        "completion_tokens": 142,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1278,
+        "completion_tokens": 119,
+        "prompt_tokens": 831,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1280,
+        "completion_tokens": 49,
+        "prompt_tokens": 824,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1286,
+        "completion_tokens": 76,
+        "prompt_tokens": 819,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1288,
+        "completion_tokens": 474,
+        "prompt_tokens": 835,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1293,
+        "completion_tokens": 66,
+        "prompt_tokens": 827,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1298,
+        "completion_tokens": 270,
+        "prompt_tokens": 822,
+        "finish_reason": "stop",
+        "truncated": false
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1310,
+        "completion_tokens": 500,
+        "prompt_tokens": 848,
+        "finish_reason": "length",
+        "truncated": true
+      },
+      {
+        "task": "gsm8k_cot",
+        "doc_id": 1315,
+        "completion_tokens": 425,
+        "prompt_tokens": 837,
+        "finish_reason": "stop",
+        "truncated": false
+      }
+    ],
+    "n_with_meta": 250,
+    "truncation_rate": 0.24,
+    "mean_tokens": 244.144,
+    "median_tokens": 172.5,
+    "max_tokens": 500
+  },
+  "gpu_mem_end": {
+    "gpu0": {
+      "used_mib": 10263,
+      "total_mib": 15360
+    },
+    "gpu1": {
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  },
+  "vram_peak_mib": {
+    "0": 10263,
+    "1": 3
+  }
+}

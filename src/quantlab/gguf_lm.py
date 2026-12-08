@@ -22,11 +22,17 @@ changes. `group_slots=False` restores lm-eval's scheduling.
 Generation metadata: lm-eval keeps only the text of a completion. For the GSM8K truncation rate
 (responses that hit max_gen_toks) `gen_meta` records, per prompt (SHA-1 of the prompt text), the
 server's finish_reason ("length" = cut off) and the number of generated tokens.
+
+Retries (2026-12-08, Step 6 run 1): once in ~118,500 scoring requests llama-server answered without
+`logprobs`, and lm-eval's `_score_position` crashed (HellaSwag lost at 3,972 of 4,000 pairs). A
+scoring request whose answer is unusable is sent again (up to 5 times); every retry is recorded in
+`score_retries`.
 """
 from __future__ import annotations
 
 import hashlib
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from lm_eval.api.registry import register_model
@@ -40,6 +46,7 @@ class GGUFChatLM(GGUFLM):
         super().__init__(base_url=base_url, **kwargs)
         self.group_slots = group_slots in (True, "True", "true", 1, "1")
         self.gen_meta: dict[str, dict] = {}
+        self.score_retries: list[dict] = []
         self._meta_lock = threading.Lock()
         assert tokenizer, "pass tokenizer=<HF model dir or repo> for the chat template"
         from transformers import AutoTokenizer  # noqa: PLC0415
@@ -97,6 +104,18 @@ class GGUFChatLM(GGUFLM):
                 f.result()
         bar.close()
         return out
+
+    def _score_position(self, prompt_ids, target_id, id_slot=None):
+        for attempt in range(5):
+            try:
+                return super()._score_position(prompt_ids, target_id, id_slot=id_slot)
+            except (RuntimeError, AttributeError, KeyError, TypeError, IndexError) as e:
+                with self._meta_lock:
+                    self.score_retries.append({"attempt": attempt + 1, "slot": id_slot, "target_id": target_id,
+                                               "prompt_tokens": len(prompt_ids), "error": repr(e)[:300]})
+                if attempt == 4:
+                    raise
+                time.sleep(1 + attempt)
 
     def gguf_completion(self, context, continuation=None, stop=None, max_tokens=None, id_slot=None, **kwargs):
         # used by lm-eval only for generation (scoring posts its own requests in _score_position)

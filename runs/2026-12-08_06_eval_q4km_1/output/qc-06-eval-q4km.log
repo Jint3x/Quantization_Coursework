@@ -1,0 +1,146 @@
+[{"stream_name":"stdout","time":0.813209069,"data":"$ git clone -q https://github.com/Jint3x/Quantization_Coursework /tmp/repo \u0026\u0026 git -C /tmp/repo checkout -q 12f3083baa832c3545f1409b0eeb23e7687a2970\n"}
+,{"stream_name":"stdout","time":2.737730585,"data":"2026-12-08T08:40:39 INFO === task environment: start\n"}
+,{"stream_name":"stdout","time":2.738138853,"data":"2026-12-08T08:40:39 INFO $ /usr/bin/python3 -m pip freeze\n"}
+,{"stream_name":"stdout","time":5.172676285,"data":"2026-12-08T08:40:42 INFO   [exit 0, 2.4s]\n"}
+,{"stream_name":"stdout","time":5.172954573,"data":"2026-12-08T08:40:42 INFO $ nvidia-smi; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv\n"}
+,{"stream_name":"stdout","time":5.593854702,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.4s]\n"}
+,{"stream_name":"stdout","time":5.594091101,"data":"2026-12-08T08:40:42 INFO $ nvcc --version || ls /usr/local/cuda*/bin/nvcc\n"}
+,{"stream_name":"stdout","time":5.608502735,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5.608750094,"data":"2026-12-08T08:40:42 INFO $ lscpu\n"}
+,{"stream_name":"stdout","time":5.616513697,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5.616734922,"data":"2026-12-08T08:40:42 INFO $ free -m\n"}
+,{"stream_name":"stdout","time":5.631651566,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5.63190588,"data":"2026-12-08T08:40:42 INFO $ df -h\n"}
+,{"stream_name":"stdout","time":5.6368544830000005,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5.637092736,"data":"2026-12-08T08:40:42 INFO $ cat /etc/os-release; uname -a\n"}
+,{"stream_name":"stdout","time":5.643466769,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5.645058295,"data":"2026-12-08T08:40:42 INFO $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":5.649253972,"data":"2026-12-08T08:40:42 INFO   12f3083baa832c3545f1409b0eeb23e7687a2970\n"}
+,{"stream_name":"stdout","time":5.649295091,"data":"2026-12-08T08:40:42 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":11.399653287,"data":"2026-12-08T08:40:48 INFO === task environment: ok (8.7s)\n"}
+,{"stream_name":"stdout","time":11.399805088,"data":"2026-12-08T08:40:48 INFO === task locate_cache: start\n"}
+,{"stream_name":"stdout","time":16.415459787,"data":"2026-12-08T08:40:53 INFO === task locate_cache: ok (5.0s)\n"}
+,{"stream_name":"stdout","time":16.415489904,"data":"2026-12-08T08:40:53 INFO === task locate_q4km: start\n"}
+,{"stream_name":"stdout","time":51.170664495,"data":"2026-12-08T08:41:28 INFO === task locate_q4km: ok (34.8s)\n"}
+,{"stream_name":"stdout","time":51.170803676,"data":"2026-12-08T08:41:28 INFO === task llama_bins: start\n"}
+,{"stream_name":"stdout","time":52.483607273,"data":"2026-12-08T08:41:29 INFO $ rm -rf /tmp/llama-cuda \u0026\u0026 mkdir -p /tmp/llama-cuda \u0026\u0026 tar -xzf '/kaggle/input/notebooks/jint3x/qc-04b-llamacpp-cuda/cache/llama.cpp-cuda.tar.gz' -C /tmp/llama-cuda\n"}
+,{"stream_name":"stdout","time":60.850721448,"data":"2026-12-08T08:41:38 INFO   [exit 0, 8.4s]\n"}
+,{"stream_name":"stdout","time":65.52751702,"data":"2026-12-08T08:41:42 INFO === task llama_bins: ok (14.4s)\n"}
+,{"stream_name":"stdout","time":65.527986473,"data":"2026-12-08T08:41:42 INFO === task install_uv: start\n"}
+,{"stream_name":"stdout","time":75.529904727,"data":"2026-12-08T08:41:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":75.570985603,"data":"2026-12-08T08:41:52 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":75.571054382,"data":"2026-12-08T08:41:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":75.609446008,"data":"2026-12-08T08:41:52 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":75.610060296,"data":"2026-12-08T08:41:52 INFO === task install_uv: ok (10.1s)\n"}
+,{"stream_name":"stdout","time":75.610163243,"data":"2026-12-08T08:41:52 INFO === task venv_eval: start\n"}
+,{"stream_name":"stdout","time":75.610664936,"data":"2026-12-08T08:41:52 INFO $ nvidia-smi --query-gpu=driver_version --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":75.645690216,"data":"2026-12-08T08:41:52 INFO   580.178.04\n"}
+,{"stream_name":"stdout","time":75.645743564,"data":"2026-12-08T08:41:52 INFO   580.178.04\n"}
+,{"stream_name":"stdout","time":75.645802176,"data":"2026-12-08T08:41:52 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":80.646930899,"data":"2026-12-08T08:41:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":80.688316478,"data":"2026-12-08T08:41:57 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":80.688339432,"data":"2026-12-08T08:41:57 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":80.725217071,"data":"2026-12-08T08:41:57 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":375.748327274,"data":"2026-12-08T08:46:52 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":375.804991934,"data":"2026-12-08T08:46:53 INFO   [exit 0, 0.1s]\n"}
+,{"stream_name":"stdout","time":375.805245109,"data":"2026-12-08T08:46:53 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":375.845207341,"data":"2026-12-08T08:46:53 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":380.681164185,"data":"2026-12-08T08:46:57 INFO === task venv_eval: ok (305.1s)\n"}
+,{"stream_name":"stdout","time":380.681199058,"data":"2026-12-08T08:46:57 INFO === task bench_mmlu_5shot: start\n"}
+,{"stream_name":"stdout","time":410.684490372,"data":"2026-12-08T08:47:27 INFO [bench_mmlu_5shot] QL_STAGE loaded 24.1\n"}
+,{"stream_name":"stdout","time":415.684951795,"data":"2026-12-08T08:47:32 INFO [bench_mmlu_5shot] QL_STAGE mmlu_5shot started (slots 8)\n"}
+,{"stream_name":"stdout","time":1190.736065943,"data":"2026-12-08T09:00:27 INFO [bench_mmlu_5shot] QL_STAGE mmlu_5shot done in 777.5 s: {\"mmlu_abstract_algebra\": {\"name\": \"mmlu_abstract_algebra\", \"alias\": \"abstract_algebra\", \"sample_len\": 20, \"acc,none\": 0.45, \"acc_stderr,none\": 0.11413288653790232}, \"mmlu_anatomy\": {\"name\": \"mmlu_anatomy\", \"alias\": \"anatomy\", \"sample_len\": 20, \"acc,none\": 0.5, \"acc_stderr,none\": 0.11470786693528086}, \"mmlu_astronomy\": {\"name\": \"mmlu_astronomy\", \"alias\": \"astronomy\", \"sample_len\": 20, \"acc,none\":\n"}
+,{"stream_name":"stdout","time":1195.736699813,"data":"2026-12-08T09:00:32 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":1195.774668676,"data":"2026-12-08T09:00:32 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":1195.77492349,"data":"2026-12-08T09:00:32 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":1195.809416848,"data":"2026-12-08T09:00:33 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":1195.811456786,"data":"2026-12-08T09:00:33 INFO === task bench_mmlu_5shot: ok (815.1s)\n"}
+,{"stream_name":"stdout","time":1195.811579234,"data":"2026-12-08T09:00:33 INFO === task bench_hellaswag_0shot: start\n"}
+,{"stream_name":"stdout","time":1200.813914841,"data":"2026-12-08T09:00:38 INFO [bench_hellaswag_0shot] QL_STAGE loaded 3.0\n"}
+,{"stream_name":"stdout","time":1205.814431225,"data":"2026-12-08T09:00:43 INFO [bench_hellaswag_0shot] QL_STAGE hellaswag_0shot started (slots 8)\n"}
+,{"stream_name":"stdout","time":3641.526101779,"data":"2026-12-08T09:41:18 INFO [bench_hellaswag_0shot] 99%|█████████▉| 3972/4000 [40:08\u003c00:43,  1.55s/it]QL_FATAL gguf bench failed\n"}
+,{"stream_name":"stdout","time":3641.526685727,"data":"2026-12-08T09:41:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":3641.568785974,"data":"2026-12-08T09:41:18 INFO   1506, 122\n"}
+,{"stream_name":"stdout","time":3641.56889013,"data":"2026-12-08T09:41:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":3641.569368224,"data":"2026-12-08T09:41:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":3641.625925813,"data":"2026-12-08T09:41:18 INFO   1506, 122\n"}
+,{"stream_name":"stdout","time":3641.625981626,"data":"2026-12-08T09:41:18 INFO   [exit 0, 0.1s]\n"}
+,{"stream_name":"stdout","time":3642.626471093,"data":"2026-12-08T09:41:19 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":3642.665272334,"data":"2026-12-08T09:41:19 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":3642.665613124,"data":"2026-12-08T09:41:19 WARNING killed leftover GPU processes: ['1506, 122']\n"}
+,{"stream_name":"stdout","time":3642.667445936,"data":"2026-12-08T09:41:19 ERROR === task bench_hellaswag_0shot FAILED: RuntimeError('bench_hellaswag_0shot stopped early after 2445.7s: fatal log pattern \\'QL_FATAL\\'\\n:57,  1.59s/it]\\r 99%|█████████▉| 3968/4000 [40:02\u003c00:50,  1.59s/it]\\r 99%|█████████▉| 3972/4000 [40:08\u003c00:43,  1.55s/it]QL_FATAL gguf bench failed\\nTraceback (most recent call last):\\n  File \"/tmp/repo/src/quantlab/jobs/gguf_bench.py\", line 113, in main\\n    r = bench.run_benchmark(lm, a.bench, out, a.name, limit=a.limit)\\n  File \"/tmp/repo/src/quantlab/bench.py\", line 51, in run_benchmark\\n    r = lm_eval.simple_evaluate(model=lm, tasks=tasks, samples=smp, log_samples=True, **SEEDS, **extra)\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/utils.py\", line 580, in _wrapper\\n    return fn(*args, **kwargs)\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/evaluator.py\", line 363, in simple_evaluate\\n    results = evaluate(\\n        lm=lm,\\n    ...\u003c12 lines\u003e...\\n        confirm_run_unsafe_code=confirm_run_unsafe_code,\\n    )\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/utils.py\", line 580, in _wrapper\\n    return fn(*args, **kwargs)\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/evaluator.py\", line 600, in evaluate\\n    resps = getattr(lm, reqtype)(cloned_reqs)\\n  File \"/tmp/repo/src/quantlab/gguf_lm.py\", line 97, in loglikelihood\\n    f.result()\\n    ~~~~~~~~^^\\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 460, in result\\n    return self.__get_result()\\n           ~~~~~~~~~~~~~~~~~^^\\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\\n    raise self._exception\\n  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\\n    result = self.fn(*self.args, **self.kwargs)\\n  File \"/tmp/repo/src/quantlab/gguf_lm.py\", line 90, in worker\\n    out[i] = self._loglikelihood_one((args[i], slot))\\n             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/models/gguf.py\", line 231, in _loglikelihood_one\\n    logprob, greedy = self._score_position(\\n                      ~~~~~~~~~~~~~~~~~~~~^\\n        context_ids + continuation_ids[:j], target_id, id_slot=id_slot\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    )\\n    ^\\n  File \"/tmp/venv-eval/lib/python3.13/site-packages/lm_eval/models/gguf.py\", line 199, in _score_position\\n    content = response[\"choices\"][0].get(\"logprobs\", {}).get(\"content\") or []\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAttributeError: \\'NoneType\\' object has no attribute \\'get\\'\\n\\n\\n[killed after 2446s: fatal log pattern \\'QL_FATAL\\']\\n')\n"}
+,{"stream_name":"stdout","time":3642.668999805,"data":"2026-12-08T09:41:19 INFO === task bench_hellaswag_0shot: failed (2446.9s)\n"}
+,{"stream_name":"stdout","time":3642.669016005,"data":"2026-12-08T09:41:19 INFO === task bench_gsm8k_cot_chat: start\n"}
+,{"stream_name":"stdout","time":3647.671316216,"data":"2026-12-08T09:41:24 INFO [bench_gsm8k_cot_chat] QL_STAGE loaded 3.0\n"}
+,{"stream_name":"stdout","time":3652.671962437,"data":"2026-12-08T09:41:29 INFO [bench_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat started (slots 8)\n"}
+,{"stream_name":"stdout","time":4647.767046187,"data":"2026-12-08T09:58:04 INFO [bench_gsm8k_cot_chat] QL_STAGE gsm8k_cot_chat done in 995.8 s: {\"gsm8k_cot\": {\"name\": \"gsm8k_cot\", \"alias\": \"gsm8k_cot\", \"sample_len\": 250, \"exact_match,strict-match\": 0.756, \"exact_match_stderr,strict-match\": 0.027217995464553175, \"exact_match,flexible-extract\": 0.776, \"exact_match_stderr,flexible-extract\": 0.0264213616873479}}\n"}
+,{"stream_name":"stdout","time":4647.769157038,"data":"2026-12-08T09:58:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4647.804821416,"data":"2026-12-08T09:58:05 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4647.804917897,"data":"2026-12-08T09:58:05 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4647.83902817,"data":"2026-12-08T09:58:05 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4647.841334932,"data":"2026-12-08T09:58:05 INFO === task bench_gsm8k_cot_chat: ok (1005.2s)\n"}
+,{"stream_name":"stdout","time":4647.841563976,"data":"2026-12-08T09:58:05 INFO === task wikitext_txt: start\n"}
+,{"stream_name":"stdout","time":4649.371420018,"data":"2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":4649.571358765,"data":"2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":4649.770194032,"data":"2026-12-08T09:58:06 INFO HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1?recursive=false\u0026expand=false \"HTTP/1.1 200 OK\"\n"}
+,{"stream_name":"stdout","time":4649.981965733,"data":"2026-12-08T09:58:07 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet \"HTTP/1.1 302 Found\"\n"}
+,{"stream_name":"stdout","time":4650.465916193,"data":"2026-12-08T09:58:07 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?xip=sVF34Z9KAJQ\u0026user_id=public\u0026X-Xet-Cas-Uid=public\u0026response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B\u0026Expires=1796727487\u0026Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD94aXA9c1ZGMzRaOUtBSlEmdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mjc0ODd9fX1dfQ__\u0026Signature=MEYCIQDA%7EJr4f1Ac7kbzC2fRhh-Fhuv2lkS0ypnFOXgGyHSUkQIhAM6yR%7EVC8dMfBeyhjRRHkEQyL7JujYY14EGvqc9o4t9U\u0026Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F\u0026Hash-Algorithm=SHA256 \"HTTP/1.1 206 Partial Content\"\n"}
+,{"stream_name":"stdout","time":4650.716759226,"data":"2026-12-08T09:58:07 INFO HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet \"HTTP/1.1 302 Found\"\n"}
+,{"stream_name":"stdout","time":4651.261463986,"data":"2026-12-08T09:58:08 INFO HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/7de3dcce1cea5e705855da1066e35fa2936b25bfeda0133d1cb6662410de1561?user_id=public\u0026X-Xet-Cas-Uid=public\u0026xip=sVF34Z9KAJQ\u0026response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test-00000-of-00001.parquet%3B+filename%3D%22test-00000-of-00001.parquet%22%3B\u0026Expires=1796727487\u0026Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzdkZTNkY2NlMWNlYTVlNzA1ODU1ZGExMDY2ZTM1ZmEyOTM2YjI1YmZlZGEwMTMzZDFjYjY2NjI0MTBkZTE1NjFcXD91c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZ4aXA9c1ZGMzRaOUtBSlEmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mjc0ODd9fX1dfQ__\u0026Signature=MEUCIDhZHhD9nYYGtoIUKtL%7EWzMrdS5GqBeeWe1pvka403gYAiEAtqLSPo5t0b0OrcuVcqIhgM%7E0OD6YTt9A2XHkSEOGzOQ_\u0026Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F\u0026Hash-Algorithm=SHA256 \"HTTP/1.1 206 Partial Content\"\n"}
+,{"stream_name":"stdout","time":4651.516564674,"data":"2026-12-08T09:58:08 INFO read 4358 rows from datasets/Salesforce/wikitext@b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet (row groups all of 5)\n"}
+,{"stream_name":"stdout","time":4651.521394617,"data":"2026-12-08T09:58:08 INFO === task wikitext_txt: ok (3.7s)\n"}
+,{"stream_name":"stdout","time":4651.521427184,"data":"2026-12-08T09:58:08 INFO === task clone_llama_src: start\n"}
+,{"stream_name":"stdout","time":4661.524372584,"data":"2026-12-08T09:58:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4661.56762448,"data":"2026-12-08T09:58:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4661.567713698,"data":"2026-12-08T09:58:18 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4661.604153184,"data":"2026-12-08T09:58:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4661.604218644,"data":"2026-12-08T09:58:18 INFO $ git -C /tmp/llama.cpp-src rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":4661.607289575,"data":"2026-12-08T09:58:18 INFO   1579b02545274244eb159d204218d8dfab37baf0\n"}
+,{"stream_name":"stdout","time":4661.607461778,"data":"2026-12-08T09:58:18 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4661.609000742,"data":"2026-12-08T09:58:18 INFO === task clone_llama_src: ok (10.1s)\n"}
+,{"stream_name":"stdout","time":4661.60965655,"data":"2026-12-08T09:58:18 INFO === task venv_convert: start\n"}
+,{"stream_name":"stdout","time":4666.611934931,"data":"2026-12-08T09:58:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4666.65236356,"data":"2026-12-08T09:58:23 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4666.652474162,"data":"2026-12-08T09:58:23 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4666.689164537,"data":"2026-12-08T09:58:23 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4676.691045452,"data":"2026-12-08T09:58:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4676.730297374,"data":"2026-12-08T09:58:33 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4676.73032461,"data":"2026-12-08T09:58:33 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4676.767100621,"data":"2026-12-08T09:58:33 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4676.875582367,"data":"2026-12-08T09:58:34 INFO === task venv_convert: ok (15.3s)\n"}
+,{"stream_name":"stdout","time":4676.87560438,"data":"2026-12-08T09:58:34 INFO === task copy_bf16_local: start\n"}
+,{"stream_name":"stdout","time":4786.893130589,"data":"2026-12-08T10:00:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4786.945398801,"data":"2026-12-08T10:00:24 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4786.94546,"data":"2026-12-08T10:00:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":4786.981285832,"data":"2026-12-08T10:00:24 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":4786.983062592,"data":"2026-12-08T10:00:24 INFO === task copy_bf16_local: ok (110.1s)\n"}
+,{"stream_name":"stdout","time":4786.983251491,"data":"2026-12-08T10:00:24 INFO === task convert_f16: start\n"}
+,{"stream_name":"stdout","time":5007.003061785,"data":"2026-12-08T10:04:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5007.050591315,"data":"2026-12-08T10:04:04 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5007.050626469,"data":"2026-12-08T10:04:04 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5007.087792988,"data":"2026-12-08T10:04:04 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5007.463903812,"data":"2026-12-08T10:04:04 INFO === task convert_f16: ok (220.5s)\n"}
+,{"stream_name":"stdout","time":5007.463973085,"data":"2026-12-08T10:04:04 INFO === task ppl_f16_base: start\n"}
+,{"stream_name":"stdout","time":5387.496392442,"data":"2026-12-08T10:10:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5387.554213734,"data":"2026-12-08T10:10:24 INFO   [exit 0, 0.1s]\n"}
+,{"stream_name":"stdout","time":5387.554266667,"data":"2026-12-08T10:10:24 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5387.585670161,"data":"2026-12-08T10:10:24 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5387.594548164,"data":"2026-12-08T10:10:24 INFO === task ppl_f16_base: ok (380.1s)\n"}
+,{"stream_name":"stdout","time":5387.594611791,"data":"2026-12-08T10:10:24 INFO === task ppl_q4km_kld: start\n"}
+,{"stream_name":"stdout","time":5827.630866618,"data":"2026-12-08T10:17:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5827.681935236,"data":"2026-12-08T10:17:44 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5827.681979011,"data":"2026-12-08T10:17:44 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5827.715687573,"data":"2026-12-08T10:17:44 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5827.907064418,"data":"2026-12-08T10:17:45 INFO === task ppl_q4km_kld: ok (440.3s)\n"}
+,{"stream_name":"stdout","time":5827.907219852,"data":"2026-12-08T10:17:45 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5827.943993807,"data":"2026-12-08T10:17:45 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5827.944084805,"data":"2026-12-08T10:17:45 INFO $ nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":5827.979384686,"data":"2026-12-08T10:17:45 INFO   [exit 0, 0.0s]\n"}
+,{"stream_name":"stdout","time":5827.982621807,"data":"2026-12-08T10:17:45 INFO 06_eval_q4km done in 5825s: partial\n"}
+,{"stream_name":"stderr","time":5834.880033651,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5834.880058353,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5835.138278601,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5835.138302782,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5836.523631521,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5837.445507737,"data":"[NbConvertApp] Writing 275618 bytes to __results__.html\n"}
+]

@@ -111,7 +111,7 @@ def main() -> None:
         lm = GGUFChatLM(base_url=BASE, tokenizer=a.tokenizer, max_gen_toks=500, group_slots=True)
         print(f"QL_STAGE {a.bench} started (slots {a.parallel})", flush=True)
         r = bench.run_benchmark(lm, a.bench, out, a.name, limit=a.limit)
-        res.update(seconds=r["seconds"], n=r["n"], results=r["results"])
+        res.update(seconds=r["seconds"], n=r["n"], results=r["results"], score_retries=lm.score_retries)
         if a.bench.startswith("gsm8k"):
             rows = generation_meta(lm, r["samples"])
             toks = [x["completion_tokens"] for x in rows if x["completion_tokens"] is not None]

@@ -397,3 +397,20 @@ mostly the llama.cpp build and the 7.3 GB download) with `<S>` = scratchpad:
   used after load (weights + KV cache at gpu_memory_utilization 0.9); chat answers correct;
   lm-eval smoke: 3 MMLU items, HellaSwag 10 (acc_norm 0.7), GSM8K 3 (3/3).
 - GPU quota after both Step 5 sessions and part of Step 6 q4km: timeUsed 19,666 s (5.46 h).
+
+## 17. Step 6 Q4_K_M, run 1 (runs/2026-12-08_06_eval_q4km_1, T4×2, 5825 s; HellaSwag failed)
+
+- MMLU 1140 (5-shot): **68.25 %** micro accuracy (lm-eval 778 s, 8 slots; VRAM peak 10.3 GiB on GPU 0).
+- GSM8K 250 (8-shot CoT, chat, thinking off, greedy, ≤500 tokens): strict **75.6 %**, flexible **77.6 %**;
+  **24 % of answers hit the 500-token cap** (finish_reason=length); tokens mean 244, median 172.5 (996 s).
+- HellaSwag: **failed at pair 3,972 / 4,000** after 2446 s — one scoring answer of llama-server had
+  `logprobs: null`, lm-eval's `_score_position` raised AttributeError. Nothing saved (lm-eval writes at the
+  end). Fix: `GGUFChatLM._score_position` retries up to 5× and records retries; rerun as step
+  `06_eval_hellaswag`. Real T4 speed ≈ 1/3 of the simulated one (batching gain at 8 slots ≈ 1.5×, not 5×).
+- llama-perplexity, all 141 windows of 2048 (second halves scored): F16 final PPL 22.15 ± 0.24;
+  KLD run: PPL(Q) 21.278, PPL(base) 21.235, ratio **1.0020 ± 0.0034**, cor 94.75 %.
+  KLD mean **0.324**, median 0.041, p90 0.348, p99 8.15, p99.9 18.4, max 31.6; same top token
+  **84.19 %**; mean Δp −0.16 %, RMS Δp 11.1 %. The 5b "Q4 lower PPL" (8 windows) was noise.
+  Heavy KLD tail not investigated (owner); hypothesis: CUDA quantized matmul also quantizes
+  activations to 8 bit (q8_1) and Granite has huge activation outliers (AWQ saw |x| up to 12,368).
+- Quota after the run: 21,788 s used (> the API's 21,600 s "totalTimeAllowed", session not stopped).

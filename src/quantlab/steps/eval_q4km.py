@@ -176,12 +176,16 @@ def _read_json(p: Path) -> dict:
 
 
 def main(out_root: Path, repo_dir: Path) -> None:
+    run(out_root, repo_dir, STEP, BENCHES, with_ppl=True)
+
+
+def run(out_root: Path, repo_dir: Path, step: str, benches: tuple, with_ppl: bool) -> None:
     ctx = kt.Ctx(out_root, repo_dir)
     out_dir(ctx).mkdir(parents=True, exist_ok=True)
     setup_logging(ctx.small)
-    kt.write_session_info(ctx, STEP, {"q4km": pinned_q4km(repo_dir), "slots": SLOTS, "benches": BENCHES,
-                                      "bench_timeout_s": BENCH_TIMEOUT})
-    r = Runner(ctx.small, STEP, fail_fast=False)
+    kt.write_session_info(ctx, step, {"q4km": pinned_q4km(repo_dir), "slots": SLOTS, "benches": benches,
+                                      "bench_timeout_s": BENCH_TIMEOUT, "with_ppl": with_ppl})
+    r = Runner(ctx.small, step, fail_fast=False)
     try:
         r.task("environment", env.snapshot, ctx.small / "env", ctx.repo)
         r.task("locate_cache", kt.locate_cache, ctx, True, required=True)
@@ -189,17 +193,18 @@ def main(out_root: Path, repo_dir: Path) -> None:
         r.task("llama_bins", kt.prepare_llama_bins, ctx, required=True)
         r.task("install_uv", kt.install_uv, ctx, required=True)
         r.task("venv_eval", kt.make_venv, ctx, "eval", required=True)
-        for b in BENCHES:
+        for b in benches:
             r.task(f"bench_{b}", run_bench, ctx, b)
-        r.task("wikitext_txt", kt.write_wikitext_txt, ctx, required=True)
-        r.task("clone_llama_src", kt.clone_llama_src, ctx, required=True)
-        r.task("venv_convert", kt.venv_convert, ctx, required=True)
-        r.task("copy_bf16_local", kt.copy_bf16_local, ctx, required=True)
-        r.task("convert_f16", convert_f16, ctx, required=True)
-        r.task("ppl_f16_base", ppl_f16_base, ctx, required=True)
-        r.task("ppl_q4km_kld", ppl_q4km_kld, ctx)
+        if with_ppl:
+            r.task("wikitext_txt", kt.write_wikitext_txt, ctx, required=True)
+            r.task("clone_llama_src", kt.clone_llama_src, ctx, required=True)
+            r.task("venv_convert", kt.venv_convert, ctx, required=True)
+            r.task("copy_bf16_local", kt.copy_bf16_local, ctx, required=True)
+            r.task("convert_f16", convert_f16, ctx, required=True)
+            r.task("ppl_f16_base", ppl_f16_base, ctx, required=True)
+            r.task("ppl_q4km_kld", ppl_q4km_kld, ctx)
     finally:
         KLD_BASE.unlink(missing_ok=True)
         kt.finish(ctx, r, T_START)
     r.finish()
-    log.info("%s done in %.0fs: %s", STEP, time.time() - T_START, r.status.get("overall"))
+    log.info("%s done in %.0fs: %s", step, time.time() - T_START, r.status.get("overall"))

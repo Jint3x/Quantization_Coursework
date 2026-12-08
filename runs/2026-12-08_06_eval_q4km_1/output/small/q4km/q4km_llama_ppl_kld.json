@@ -1,0 +1,179 @@
+{
+ "chunk_running_ppl": [],
+ "ppl": {
+  "Mean PPL(Q)": {
+   "value": 21.277794,
+   "err": 0.221439,
+   "percent": false
+  },
+  "Mean PPL(base)": {
+   "value": 21.234735,
+   "err": 0.217837,
+   "percent": false
+  },
+  "Cor(ln(PPL(Q)), ln(PPL(base)))": {
+   "value": 94.75,
+   "err": null,
+   "percent": true
+  },
+  "Mean ln(PPL(Q)/PPL(base))": {
+   "value": 0.002026,
+   "err": 0.003352,
+   "percent": false
+  },
+  "Mean PPL(Q)/PPL(base)": {
+   "value": 1.002028,
+   "err": 0.003359,
+   "percent": false
+  },
+  "Mean PPL(Q)-PPL(base)": {
+   "value": 0.043058,
+   "err": 0.07128,
+   "percent": false
+  }
+ },
+ "kld": {
+  "Mean KLD": {
+   "value": 0.324169,
+   "err": 0.003947,
+   "percent": false
+  },
+  "Maximum KLD": {
+   "value": 31.612686,
+   "err": null,
+   "percent": false
+  },
+  "99.9% KLD": {
+   "value": 18.407139,
+   "err": null,
+   "percent": false
+  },
+  "99.0% KLD": {
+   "value": 8.148741,
+   "err": null,
+   "percent": false
+  },
+  "95.0% KLD": {
+   "value": 0.891219,
+   "err": null,
+   "percent": false
+  },
+  "90.0% KLD": {
+   "value": 0.348363,
+   "err": null,
+   "percent": false
+  },
+  "Median KLD": {
+   "value": 0.040963,
+   "err": null,
+   "percent": false
+  },
+  "10.0% KLD": {
+   "value": 0.000507,
+   "err": null,
+   "percent": false
+  },
+  "5.0% KLD": {
+   "value": 0.000117,
+   "err": null,
+   "percent": false
+  },
+  "1.0% KLD": {
+   "value": 9e-06,
+   "err": null,
+   "percent": false
+  },
+  "0.1% KLD": {
+   "value": -0.0,
+   "err": null,
+   "percent": false
+  },
+  "Minimum KLD": {
+   "value": -4.4e-05,
+   "err": null,
+   "percent": false
+  }
+ },
+ "token_probability": {
+  "Mean \u0394p": {
+   "value": -0.163,
+   "err": 0.029,
+   "percent": true
+  },
+  "Maximum \u0394p": {
+   "value": 99.998,
+   "err": null,
+   "percent": true
+  },
+  "99.9% \u0394p": {
+   "value": 98.068,
+   "err": null,
+   "percent": true
+  },
+  "99.0% \u0394p": {
+   "value": 36.618,
+   "err": null,
+   "percent": true
+  },
+  "95.0% \u0394p": {
+   "value": 11.127,
+   "err": null,
+   "percent": true
+  },
+  "90.0% \u0394p": {
+   "value": 5.297,
+   "err": null,
+   "percent": true
+  },
+  "75.0% \u0394p": {
+   "value": 0.527,
+   "err": null,
+   "percent": true
+  },
+  "Median \u0394p": {
+   "value": -0.001,
+   "err": null,
+   "percent": true
+  },
+  "25.0% \u0394p": {
+   "value": -0.972,
+   "err": null,
+   "percent": true
+  },
+  "10.0% \u0394p": {
+   "value": -6.626,
+   "err": null,
+   "percent": true
+  },
+  "5.0% \u0394p": {
+   "value": -12.793,
+   "err": null,
+   "percent": true
+  },
+  "1.0% \u0394p": {
+   "value": -34.173,
+   "err": null,
+   "percent": true
+  },
+  "0.1% \u0394p": {
+   "value": -86.094,
+   "err": null,
+   "percent": true
+  },
+  "Minimum \u0394p": {
+   "value": -99.957,
+   "err": null,
+   "percent": true
+  },
+  "RMS \u0394p": {
+   "value": 11.12,
+   "err": 0.083,
+   "percent": true
+  },
+  "Same top p": {
+   "value": 84.191,
+   "err": 0.096,
+   "percent": true
+  }
+ }
+}
