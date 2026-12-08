@@ -185,7 +185,7 @@ Workflow: **get model → quantize → evaluate → save everything**.
 | 3 | Kaggle CPU preparation session (data, calibration, weight cache, llama.cpp build) | done (runs/2026-12-07_03_prep_cpu_1) |
 | 4 | Pilot on T4×2 (≤60 min cap): toolchain, engines, throughput, quota accounting | **done** — attempt 16 ok (runs/2026-12-07_04_pilot_gpu_16); 4b llama.cpp CUDA build done |
 | 5 | Quantization: two T4×2 notebooks in parallel, 5a AWQ ‖ 5b GGUF (D26) | **DONE** — 5b (runs/2026-12-08_05b_quantize_gguf_1, verified_facts §14), 5a run 4 (runs/2026-12-08_05a_quantize_awq_4, verified_facts §16); approved 2026-12-08; code + dry run written (`quantize_awq.py`, `quantize_gguf.py`); FULL AWQ calibration 256×1024 (D24) |
-| 6 | Evaluations: bf16, awq, q4km | q4km part A approved 2026-12-08 (`kaggle/06_eval_q4km`, `quantlab.steps.eval_q4km`); bf16/awq pending |
+| 6 | Evaluations: bf16, awq, q4km | q4km: MMLU/GSM8K/PPL-KLD done (run 1), HellaSwag rerun running; bf16+awq: 6b (vLLM benchmarks) + 6c (HF PPL/KLD) approved, being written (see §10) |
 | 7 | HF upload, collect results, tidy tables | pending |
 | 8 | Analysis/diagrams (later, with the owner) | pending |
 
@@ -232,6 +232,41 @@ fallback llama.cpp / llama-cpp-python); AWQ runtime on T4; Kaggle image versions
 - Commits end with the attribution trailer required by the session.
 
 ## 10. State for resuming (updated 2026-12-08)
+
+**2026-12-08 ~12:40 UTC — CURRENT STATE (read first):**
+- Step 5 DONE (5a AWQ run 4, 5b GGUF). Step 6 Q4_K_M: run 1 (`runs/2026-12-08_06_eval_q4km_1`) gave MMLU
+  68.25 %, GSM8K 75.6/77.6 % (24 % truncated), llama.cpp PPL ratio 1.002, KLD mean 0.324 (verified_facts §17);
+  HellaSwag crashed (incomplete-UTF-8 token, fixed + verified, `runs/2026-12-08_local_gguf_utf8_check`).
+  **HellaSwag rerun `runs/2026-12-08_06_eval_hellaswag_2` (kernel qc-06-eval-hellaswag v2) is RUNNING**
+  (~45 min); when the owner says it finished: fetch `--pattern '^(small/|qc-06-eval-hellaswag\.log)'`,
+  gzip any server log > 50 MB before committing (GitHub 100 MB limit hit once), check `score_fallbacks`
+  (expect 8), record acc_norm in verified_facts/JOURNAL, commit.
+- The API `totalTimeAllowed` 21,600 s is NOT a limit: runs started and finished after timeUsed passed it
+  (21,788 s at 12:16 UTC). Owner: "fake limit".
+- **Presentation is on Thursday 2026-12-10** — no time to wait for the Saturday quota reset.
+- **Owner APPROVED (2026-12-08): write + test sessions 6b and 6c, push 6b as soon as its dry run passes.**
+  - **6b `06_eval_vllm`** (vLLM 0.34, eval venv): AWQ TP=1 (Marlin) then BF16 as FP16 TP=2; MMLU, HellaSwag,
+    GSM8K through `quantlab.bench.run_benchmark` (identical to Q4_K_M). lm-eval `VLLM(pretrained=..,
+    enable_thinking=False, batch_size="auto", dtype="half", tensor_parallel_size=tp, gpu_memory_utilization=0.9,
+    max_model_len=4096, seed=1234, enable_prefix_caching=False)` as in `quantlab.probes.vllm_probe`.
+    GSM8K truncation: subclass VLLM, override `_model_generate` (vllm_causallms.py:388 at ad8737ae; returns
+    RequestOutput list; `generate_until` calls it at line ~636) to record per prompt token ids
+    `outputs[0].finish_reason` ("length" = cut) and `len(outputs[0].token_ids)`. Note `generate_until` uses
+    `maybe_truncate` on long contexts (check it never truncates GSM8K prompts at 4096). One job per
+    (model, benchmark) like `quantlab.jobs.gguf_bench`; fail_fast=False, setup tasks required; AWQ from
+    kernel output `jint3x/qc-05a-quantize-awq` (pin sha256 of model.safetensors 5,785,211,592 B from
+    `runs/2026-12-08_05a_quantize_awq_4/output/small/awq/awq_files.json` into config/versions.yaml artifacts);
+    BF16 from qc-03 (copy to /tmp). Estimate ≈ 1–1.3 h. Add to `tools/dryrun_eval.py`.
+  - **6c `06_eval_hf_ppl`** (HF transformers, eval venv): BF16 FP16 device_map over 2 GPUs: PPL on all 141
+    windows × 2048 (score all tokens after the first, `data/wikitext/wikitext2_test_tokens.npy`), write
+    reference log-probs (fp16, ~58 GB) to /tmp (D23); then AWQ (compressed-tensors via transformers) PPL +
+    exact full-vocab KLD vs the reference, per-token parquet (nll, kld, top1_match, p_correct_ref, p_correct_q).
+    Test locally first that transformers 5.22 + compressed-tensors loads our W4A16 asym format (tiny AWQ
+    model from earlier CPU tests is in the scratchpad: `awq5`/`awqtest`). Estimate ≈ 40 min. Push after
+    HellaSwag finishes (≤ 2 concurrent GPU sessions observed).
+- Local test setup (scratchpad `/tmp/claude-0/s/667719908794/scratchpad`, lost with the container):
+  `venv` (agent tools), `venv-lmeval` (lm-eval @ ad8737ae + transformers 5.22, CPU), `g3b` + `g3b-q4km.gguf`
+  (3B stand-in), `tok8b` (8B tokenizer), `llama.cpp/build-cpu/bin/llama-server`, `speed/reqs.pkl`.
 
 **2026-12-08 (later):** owner approved Step 5 as two parallel T4×2 notebooks (D26); code, local
 CPU tests (AWQ job on a tiny random Granite, GGUF smoke + BF16→Q4_K_M path on the 3B) and dry run done.
