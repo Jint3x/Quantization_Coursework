@@ -1,5 +1,5 @@
 // Phone dashboard. Buttons send commands; "Arm remote" turns the earbuds into a remote:
-// a near-silent audio loop keeps the page the active media session, and the Media Session API
+// an inaudible 20 Hz hum loop keeps the page the active media session, and the Media Session API
 // delivers the earbud taps: nexttrack -> next, previoustrack -> prev; play/pause only keeps the audio going.
 
 type Cmd = "next" | "prev" | "reset";
@@ -97,7 +97,11 @@ function ensureAudioCtx() {
   if (ctx.state === "suspended") ctx.resume();
 }
 
-/** 10 s mono WAV of very quiet noise (near-silent; Chrome takes full audio focus only for media >= 5 s). */
+/** 10 s mono WAV: a 20 Hz sine at about -51 dBFS (RMS).
+ *  - Below human hearing at this level (hearing threshold at 20 Hz is ~78 dB SPL; this is far under it even at full volume).
+ *  - Above Chrome's silence threshold (-72.25 dBFS), so Chrome counts the tab as playing sound and does not freeze it
+ *    in the background after ~5 min (the old near-silent noise, ~-86 dBFS, counted as silence).
+ *  - 10 s x 20 Hz = 200 whole cycles, so the loop seam is smooth (no click). >= 5 s so Chrome takes audio focus. */
 function quietWav(seconds = 10, rate = 8000): string {
   const n = seconds * rate;
   const buf = new ArrayBuffer(44 + n * 2);
@@ -107,7 +111,7 @@ function quietWav(seconds = 10, rate = 8000): string {
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
   v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
   w(36, "data"); v.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round((Math.random() - 0.5) * 6), true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(128 * Math.sin((2 * Math.PI * 20 * i) / rate)), true);
   return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
 
