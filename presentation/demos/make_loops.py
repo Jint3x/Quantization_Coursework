@@ -199,6 +199,86 @@ tl.set({}, {}, 4.4);
 """
 
 
+SLIDE11 = r"""
+const OR = '#FFB020', WH = '#FFFFFF';
+const lineBox = (l) => { const x1 = +l.getAttribute('x1'), x2 = +l.getAttribute('x2'), y = +l.getAttribute('y1');
+                         return box(x1 - 6, y - 9, x2 - x1 + 12, 18, OR, 9); };
+const attrBox = (s, c, pad = 8) => box(+s.getAttribute('x') - pad, +s.getAttribute('y') - pad,
+                                     +s.getAttribute('width') + 2 * pad, +s.getAttribute('height') + 2 * pad, c, 12);
+// static: one scale, fixed in advance (calibration) - the ceiling stays lit while every token passes under it
+const sG = [...svg.querySelectorAll('#st-bars rect')].map((r) => glowOver(r, WH, 0, 8));
+const ceil = lineBox(svg.querySelector('#st-ceiling'));
+const lock = glowOver(svg.querySelector('#st-scale'), WH, 8, 14);
+// dynamic: each token gets its own scale the moment it arrives
+const dk = [...svg.querySelector('#dy-bars').children];
+const dG = [], dL = [], dS = [];
+for (let i = 0; i + 2 < dk.length; i += 3) { dG.push(glowOver(dk[i], WH, 0, 8)); dL.push(lineBox(dk[i + 1])); dS.push(attrBox(dk[i + 2], WH, 6)); }
+const formula = attrBox(svg.querySelector('#dy-formula'), WH, 10);
+const STEP = 0.6, N = dG.length, END = 0.4 + N * STEP;
+const tl = gsap.timeline({ repeat: -1 });
+pulse(tl, lock, 0, 0.2, 0.3);
+tl.to(ceil, { opacity: 0.35, duration: 0.3 }, 0.1).to(ceil, { opacity: 0, duration: 0.4 }, END);
+for (let i = 0; i < N; i++) {
+  const at = 0.4 + i * STEP;
+  pulse(tl, sG[i], at, 0.3, 0.25);
+  pulse(tl, dG[i], at, 0.3, 0.25);
+  pulse(tl, dL[i], at + 0.1, 0.6, 0.25);
+  pulse(tl, dS[i], at + 0.1, 0.18, 0.25);
+  pulse(tl, formula, at, 0.07, 0.25);
+}
+tl.set({}, {}, END + 0.8);
+"""
+
+SLIDE13 = r"""
+const WH = '#FFFFFF', MI = '#7CFFB2';
+const attrBox = (s, c, pad = 8) => box(+s.getAttribute('x') - pad, +s.getAttribute('y') - pad,
+                                     +s.getAttribute('width') + 2 * pad, +s.getAttribute('height') + 2 * pad, c, 14);
+const docs = glowOver(svg.querySelector('#calib-data'), WH, 6, 12);
+const d1 = dotEl(10, WH), d2 = dotEl(10, WH);
+const layers = [...svg.querySelectorAll('#model rect')].map((r) => glowOver(r, WH, 0, 8));
+const acts = [...svg.querySelectorAll('#act-bars rect')];
+const aG = acts.map((r) => glowOver(r, WH, 0, 6));
+const big = acts.map((r) => +r.getAttribute('width') > 300);
+const rows = [...svg.querySelectorAll('#important rect')].map((r) => glowOver(r, MI, -2, 10));
+const formula = attrBox(svg.querySelector('#f-objective'), WH, 12);
+const tl = gsap.timeline({ repeat: -1 });
+pulse(tl, docs, 0, 0.2, 0.3);
+along(tl, d1, [[300, 510], [380, 510]], 0.4, 0.3);
+tl.to(layers, { opacity: 0.35, duration: 0.2, stagger: 0.1, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.7);
+along(tl, d2, [[620, 510], [700, 510]], 0.4, 1.4);
+acts.forEach((_, i) => pulse(tl, aG[i], 1.8 + i * 0.08, big[i] ? 0.5 : 0.15, big[i] ? 0.45 : 0.25));
+tl.to(rows, { opacity: 0.3, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 2.5);
+pulse(tl, formula, 3.2, 0.1, 0.45);
+tl.set({}, {}, 4.6);
+"""
+
+SLIDE15 = r"""
+const WH = '#FFFFFF', MI = '#7CFFB2';
+// one user: the KV cache is already as big as the weights
+const w = glowOver(svg.querySelector('#bar-W rect'), WH, 4, 10);
+const u1 = glowOver(svg.querySelector('#bar-kv1 rect'), WH, 4, 10);
+// 32 users join one by one: every bar fills at its own bytes-per-user rate (BF16 > FP8 > NVFP4)
+function fill(id) {
+  const g = svg.querySelector('#' + id), r = g.querySelector('rect');
+  const o = el('rect', { x: r.getAttribute('x'), y: r.getAttribute('y'), width: 0, height: r.getAttribute('height'),
+                         rx: 8, fill: WH, opacity: 0 }, g, g.querySelector('text'));
+  return [o, +r.getAttribute('width')];
+}
+const fills = ['bar-kv32', 'bar-kv32-fp8', 'bar-kv32-fp4'].map(fill);
+const gains = ['#gain-fp8', '#gain-fp4'].map((s) => glowOver(svg.querySelector(s), MI, 2, 32));
+const tl = gsap.timeline({ repeat: -1 });
+pulse(tl, w, 0, 0.3, 0.3);
+pulse(tl, u1, 0, 0.3, 0.3);
+for (const [o, full] of fills) {
+  tl.set(o, { attr: { width: 0 }, opacity: 0.3 }, 0.6)
+    .to(o, { attr: { width: full }, duration: 2.8, ease: 'steps(32)' }, 0.6)
+    .to(o, { opacity: 0, duration: 0.5 }, 4.6);
+}
+tl.to(gains, { opacity: 0.35, duration: 0.3, stagger: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.5);
+tl.set({}, {}, 5.4);
+"""
+
+
 def page(n, title, js):
     svg = open(os.path.join(deck, f"{n:02d}.svg")).read()
     bg = open(os.path.join(deck, "background.svg")).read()
@@ -222,6 +302,15 @@ LOOPS = ((2, "Обучение и извод", SLIDE02, "slide02_loop.html"),
                            (21, "Последователност на работа", SLIDE21, "slide21_loop.html"),
                            (23, "Квантизиране с AWQ", SLIDE23, "slide23_loop.html"))
 for n, title, js, name in LOOPS:
+    out = os.path.join(H, name)
+    open(out, "w").write(page(n, title, js))
+    print(out)
+
+# previews only (not on the website until approved)
+PREVIEWS = ((11, "Статична и динамична квантизация", SLIDE11, "slide11_loop.html"),
+            (13, "Калибриране", SLIDE13, "slide13_loop.html"),
+            (15, "Квантизиране на KV кеша", SLIDE15, "slide15_loop.html"))
+for n, title, js, name in PREVIEWS:
     out = os.path.join(H, name)
     open(out, "w").write(page(n, title, js))
     print(out)
