@@ -35,7 +35,7 @@ def title_slide():
         '</g>')
 
 
-MEME_TITLE = "Conclusion"
+MEME_TITLE = "Заключение"
 
 
 def meme_slide():

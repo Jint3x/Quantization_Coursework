@@ -37,7 +37,7 @@ the whole time the slide is shown; the full diagram is always visible. There is 
 Source: `demos/make_loops.py` (writes the `demos/slideNN_loop.html` previews and `web/src/loops.gen.ts`; edit there and
 run `python3 demos/make_loops.py`). Slide changes use a gentle 450 ms fade.
 
-**Website-only last slide (31, "Conclusion"):** looping meme (Tenor GIF converted to animated WebP, `deck/web_extra/necklace.webp`),
+**Website-only last slide (31, "Заключение"):** looping meme (Tenor GIF converted to animated WebP, `deck/web_extra/necklace.webp`),
 added by `deck/export_web.py`. It is not in the PPTX, which stays at 30 slides; the server allows slides 1–31 (`SLIDE_COUNT`).
 
 Old step-by-step preview (not used): `python3 demos/make_demo.py` → `demos/slide06_animation.html`.
