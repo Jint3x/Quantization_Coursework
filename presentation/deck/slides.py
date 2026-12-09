@@ -244,11 +244,12 @@ def s_granularity():
     b = []
     rows, cols, cw, ch, gap = 6, 16, 19, 30, 3
     W_, H_ = cols * (cw + gap) - gap, rows * (ch + gap) - gap
-    specs = [("tensor", cols * rows, r"g = M \cdot N", "4,000"),
-             ("row", cols, r"g = N", "4,004"),   # doc: 512 x 4096 layer -> 4 + 16/4096
-             ("group", 8, r"g = 128", "4,125"),
-             ("block", 4, r"g = 16", "5,000")]
-    for i, (name, span, glab, bits) in enumerate(specs):
+    # (name, drawn span, g label, number of scales M*N/g for 512 x 4096, bits 4 + 16/g)
+    specs = [("tensor", cols * rows, r"g = M \cdot N", "1", "4,000"),
+             ("row", cols, r"g = N", "512", "4,004"),
+             ("group", 8, r"g = 128", "16 384", "4,125"),
+             ("block", 4, r"g = 16", "131 072", "5,000")]
+    for i, (name, span, glab, nsc, bits) in enumerate(specs):
         x0, y0 = 390 + i * 375, 300
         per_row = max(1, cols // span) if span <= cols else 0
 
@@ -270,14 +271,19 @@ def s_granularity():
         rad = 9 if span >= 8 else 7
         for cx, cy in centres:
             parts.append(C(cx, cy, rad, P["quant"], P["dark"], 2.5))
-        parts += [tex(glab, x0 + W_ / 2, 630, 56, P["text"], "middle"),
-                  T(x0 + W_ / 2, 770, bits, 72, 800, P["quant"], "middle")]
+        parts += [tex(glab, x0 + W_ / 2, 610, 56, P["text"], "middle"),
+                  T(x0 + W_ / 2, 725, nsc, 56, 700, P["sub"], "middle"),
+                  T(x0 + W_ / 2, 840, bits, 72, 800, P["quant"], "middle")]
         b.append(G(f"gran-{name}", *parts))
-    b.append(tex(r"4 + \frac{16}{g}", 100, 770, 64, P["quant"], id="f-bits"))
-    b.append(G("legend-s", C(130, 420, 12, P["quant"], P["dark"], 2), tex("s", 160, 438, 64, P["quant"])))
-    b.append(tex(r"\varepsilon", 140, 920, 80, P["err"], "middle", id="lbl-eps"))
+    b.append(G("layer-size", tex(r"M \times N", 100, 345, 56, P["orig"]),
+               T(100, 415, "512 × 4096", 48, 800, P["text"])))
+    b.append(G("legend-s", C(122, 478, 12, P["quant"], P["dark"], 2), tex("s", 148, 496, 60, P["quant"]),
+               T(100, 560, "16 бита", 48, 700, P["sub"])))
+    b.append(tex(r"M \cdot N / g", 100, 725, 56, P["sub"], id="f-count"))
+    b.append(tex(r"4 + 16 / g", 100, 840, 60, P["quant"], id="f-bits"))
+    b.append(tex(r"\varepsilon", 140, 960, 80, P["err"], "middle", id="lbl-eps"))
     xa, xb = 390, 390 + 3 * 375 + W_
-    b.append(PATH(f"M{xa},{875} L{xb},{898} L{xb},{904} L{xa},{927} Z", fill=P["err"], op=0.9, id="eps-wedge"))
+    b.append(PATH(f"M{xa},{915} L{xb},{938} L{xb},{944} L{xa},{967} Z", fill=P["err"], op=0.9, id="eps-wedge"))
     return dict(num="2.2.4", title="Гранулярност и споделяне на мащаба", body="".join(b))
 
 
