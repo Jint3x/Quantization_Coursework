@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Квантизация на големи езикови модели</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <img id="bg" src="/deck/background.svg" alt="">
+      <div id="slide"></div>
+      <div id="manual-badge" hidden>РЪЧЕН РЕЖИМ</div>
+
+      <section id="checklist" hidden>
+        <h1>Проверка преди презентацията</h1>
+        <p class="meta" id="meta"></p>
+        <ol id="checks"></ol>
+        <div id="check-detail"></div>
+        <button id="start" disabled>Start presentation</button>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="/src/projector.ts"></script>
+</body>
+</html>

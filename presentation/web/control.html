@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="cmd-password" content="__CMD_PASSWORD__">
+  <meta name="theme-color" content="#0B2A63">
+  <title>Remote</title>
+  <link rel="stylesheet" href="/src/control.css">
+</head>
+<body>
+  <header>
+    <div id="slide">Slide – / –</div>
+    <div id="status">connecting…</div>
+  </header>
+  <button id="arm" class="arm">Arm remote (earbuds)</button>
+  <div class="grid">
+    <button data-cmd="animate" class="big">Start animation</button>
+    <button data-cmd="prev">◀ Prev slide</button>
+    <button data-cmd="next">Next slide ▶</button>
+    <button data-cmd="reset" class="reset">Reset all</button>
+  </div>
+  <p id="log"></p>
+  <audio id="loop" loop preload="auto"></audio>
+  <script type="module" src="/src/control.ts"></script>
+</body>
+</html>

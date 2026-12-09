@@ -1,0 +1,21 @@
+{
+  "name": "quantd12",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "cd ../deck && python3 export_web.py",
+    "build": "vite build && node scripts/embed.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "wrangler": "^4.50.0"
+  }
+}

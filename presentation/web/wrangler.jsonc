@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quantd12",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "STATE", "class_name": "DeckState" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DeckState"] }],
+  // Secrets (never in the repo): CMD_PASSWORD, CONTROL_PATH  ->  `wrangler secret put NAME`
+  // Local dev reads them from .dev.vars (git-ignored).
+  "observability": { "enabled": true }
+}
