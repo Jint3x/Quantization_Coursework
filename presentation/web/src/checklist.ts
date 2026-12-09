@@ -2,7 +2,7 @@
 // "Start presentation" unlocks only after every check passes. Server commands are recognised from the
 // change in {slide, animate} the projector sees while polling.
 
-type State = { slide: number; animate: boolean };
+type State = { slide: number; animate: boolean; n?: number; cmd?: string };
 type Cmd = "next" | "prev" | "animate" | "reset";
 
 export interface ChecklistHooks {
@@ -23,8 +23,9 @@ const LABEL: Record<string, string> = {
   "ctrl+q": "Ctrl+Q", "ctrl+e": "Ctrl+E", right: "→", left: "←", space: "Space",
 };
 
-/** Which commands could have produced this state change. */
+/** The command behind this state change (server reports it; fallback: infer from the change). */
 function cmdsFor(prev: State, s: State): Cmd[] {
+  if (s.n !== undefined && s.n !== prev.n) return s.cmd === "display" ? [] : [s.cmd as Cmd];
   const out: Cmd[] = [];
   if (s.slide === prev.slide + 1 && !s.animate) out.push("next");
   if (s.slide === prev.slide - 1 && !s.animate) out.push("prev");
@@ -58,7 +59,7 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
       feed(ev: string[]) {
         if (c.pass) return;
         if (ev.includes(steps[i])) { i++; msg = ""; if (i === steps.length) c.pass = true; }
-        else { msg = `Unexpected (${ev.map((e) => LABEL[e] ?? e).join("/") || "?"}). Start again from the first step.`; i = 0; }
+        else { msg = `Unexpected (${ev.map((e) => LABEL[e] ?? e).join("/") || "?"}). Start again from the first step.`; i = ev.includes(steps[0]) ? 1 : 0; }
         draw();
       },
     };
@@ -99,17 +100,13 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   document.addEventListener("fullscreenchange", () => draw());
 
   // 3 dashboard buttons
-  const c3 = sequence(["next", "animate", "reset", "next", "prev"],
-    ["Next", "Start animation", "Reset all", "Next", "Prev"],
+  const c3 = sequence(["next", "animate", "prev", "reset"],
+    ["Next", "Start animation", "Prev", "Reset all"],
     "On the phone dashboard press, one at a time and in this order:");
   // 4 earbuds animate + next
-  const c4 = sequence(["animate", "next", "animate", "next", "animate", "next"],
-    ["1 tap", "2 taps", "1 tap", "2 taps", "1 tap", "2 taps"],
+  const c4 = sequence(["animate", "next", "animate", "next", "prev"],
+    ["1 tap", "2 taps", "1 tap", "2 taps", "3 taps"],
     "Arm remote on the dashboard, lock the phone. Then on the earbuds:");
-  // 5 earbuds prev (needs slide >= 4; after check 4 it is)
-  const c5 = sequence(["prev", "prev", "prev"], ["3 taps", "3 taps", "3 taps"],
-    "Phone still locked. Triple tap three times:",
-    () => ((h.state()?.slide ?? 1) < 4 ? "Needs slide ≥ 4 first (double tap a few times)." : ""));
 
   // 6 animation playback
   let played = false;
@@ -136,8 +133,8 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
 
   // 7 manual mode
   const c7 = sequence(
-    ["ctrl+q", "right", "left", "space", "ctrl+q", "ctrl+e", "right", "left", "space", "ctrl+e"],
-    ["Ctrl+Q", "→", "←", "Space", "Ctrl+Q", "Ctrl+E", "→", "←", "Space", "Ctrl+E"],
+    ["ctrl+q", "right", "left", "space", "ctrl+e"],
+    ["Ctrl+Q", "→", "←", "Space", "Ctrl+E"],
     "On the laptop keyboard (the orange MANUAL badge shows manual mode):");
 
   // 8 start
@@ -151,21 +148,20 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
     },
   };
 
-  const checks: Check[] = [c1, c2, c3, c4, c5, c6, c7, c8];
-  ["Server reachable", "Screen", "Dashboard buttons", "Earbuds: animation and next", "Earbuds: previous",
-    "Animation playback", "Manual mode", "Start presentation"].forEach((t, i) => (checks[i].title = t));
+  const checks: Check[] = [c1, c2, c3, c4, c6, c7, c8];
+  ["Server reachable", "Screen", "Dashboard buttons", "Earbuds", "Animation playback", "Manual mode", "Start presentation"].forEach((t, i) => (checks[i].title = t));
 
   h.onState((s, prev) => {
     if (!prev) { draw(); return; }
     const ev = cmdsFor(prev, s);
+    if (!ev.length) { draw(); return; }            // e.g. a display change: not a navigation command
     if (active === 2) c3.feed(ev);
     else if (active === 3) c4.feed(ev);
-    else if (active === 4) c5.feed(ev);
     else draw();
   });
   h.onKey((k) => {
     h.setBadge();
-    if (active === 6) c7.feed([k]);
+    if (active === 5) c7.feed([k]);
     else draw();
   });
 
@@ -182,7 +178,7 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
     screenOk.fullscreen = !!document.fullscreenElement;
     c2.pass = Object.values(screenOk).every(Boolean);
     const s = h.state();
-    const before = checks.slice(0, 7).every((c) => c.pass);
+    const before = checks.slice(0, 6).every((c) => c.pass);
     c8.pass = before && s?.slide === 1 && !s.animate;
     list.innerHTML = checks.map((c, i) =>
       `<li data-i="${i}" class="${c.pass ? "pass" : ""} ${i === active ? "active" : ""}">${i + 1}. ${c.title}</li>`).join("");
@@ -210,6 +206,12 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   drawAndAdvance();
 
   return new Promise((resolve) => {
+    // Skip all checks: e.g. after a page reload mid-talk; the page simply follows the server again.
+    ($("skip") as HTMLButtonElement).onclick = () => {
+      clearInterval(timer);
+      box.hidden = true;
+      resolve();
+    };
     start.onclick = () => {
       if (start.disabled) return;
       clearInterval(timer);

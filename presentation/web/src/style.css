@@ -10,7 +10,7 @@ body.checklist-open { cursor: default; }
 #stage { position: relative; width: 1920px; height: 1080px; flex: none; transform-origin: center center;
          overflow: hidden; font-family: "Sofia Sans", sans-serif; color: #fff; }
 #bg, #slide, #slide > svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
-#slide.fade { animation: fadein 180ms ease-out; }
+#slide.fade { animation: fadein 450ms ease-out; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
 #manual-badge { position: absolute; top: 24px; right: 32px; padding: 8px 22px; border-radius: 10px;
@@ -40,7 +40,8 @@ body.checklist-open { cursor: default; }
 #checklist button, #check-detail button { font: 700 30px "Sofia Sans", sans-serif; padding: 12px 28px; margin: 10px 14px 0 0;
                     border-radius: 12px; border: 3px solid #9AF2FF; background: #0D3577; color: #fff; cursor: pointer; }
 #check-detail button.on { background: #2a9d74; border-color: #7CFFB2; }
-#start { align-self: flex-end; background: #FFB020 !important; color: #0B2A63 !important; border-color: #FFB020 !important; }
+.actions { display: flex; justify-content: space-between; align-items: center; }
+#start { background: #FFB020 !important; color: #0B2A63 !important; border-color: #FFB020 !important; }
 #start:disabled { opacity: .35; cursor: not-allowed; }
 .swatches { display: flex; gap: 14px; margin: 10px 0; }
 .swatches i { width: 110px; height: 56px; border-radius: 8px; display: block; }

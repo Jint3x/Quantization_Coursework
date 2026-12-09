@@ -2,8 +2,10 @@
 // a near-silent audio loop keeps the page the active media session, and the Media Session API
 // delivers the earbud taps: play/pause -> animate, nexttrack -> next, previoustrack -> prev.
 
-type Cmd = "next" | "prev" | "animate" | "reset";
-type State = { slide: number; animate: boolean; ignored?: boolean };
+type Cmd = "next" | "prev" | "animate" | "reset" | "display";
+type Display = { contrast: number; brightness: number; zoom: number; bg: "grad" | "dark" | "black" };
+type State = { slide: number; animate: boolean; ignored?: boolean; display?: Display };
+let display: Display = { contrast: 1, brightness: 1, zoom: 1, bg: "grad" };
 
 const PASSWORD = document.querySelector<HTMLMetaElement>('meta[name="cmd-password"]')!.content;
 const $ = (id: string) => document.getElementById(id)!;
@@ -37,6 +39,11 @@ const ignoredTick = () => tone(900, 0, 0.05, 0.15);
 
 // ---------------------------------------------------------------- state display
 function showState(s: State) {
+  if (s.display) {
+    display = s.display;
+    for (const k of ["contrast", "brightness", "zoom"] as const) $("v-" + k).textContent = display[k].toFixed(2);
+    $("v-bg").textContent = display.bg;
+  }
   slideEl.textContent = `Slide ${s.slide} / ${total}${s.animate ? " ▶" : ""}`;
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
@@ -50,12 +57,12 @@ function setStatus(text: string, bad = false) {
 }
 
 // ---------------------------------------------------------------- commands
-async function send(cmd: Cmd, via: string) {
+async function send(cmd: Cmd, via: string, disp?: Partial<Display>) {
   try {
     const r = await fetch("/api/cmd", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ cmd, password: PASSWORD }),
+      body: JSON.stringify({ cmd, password: PASSWORD, display: disp }),
       cache: "no-store",
     });
     if (!r.ok) throw new Error(r.status === 401 ? "wrong password" : `HTTP ${r.status}`);
@@ -90,6 +97,17 @@ document.querySelectorAll<HTMLButtonElement>("button[data-cmd]").forEach((b) => 
     send(cmd, "button");
   };
 });
+
+// ---------------------------------------------------------------- display settings (live, from the phone)
+const BGS: Display["bg"][] = ["grad", "dark", "black"];
+document.querySelectorAll<HTMLButtonElement>("button[data-d]").forEach((b) => {
+  b.onclick = () => {
+    const k = b.dataset.d as keyof Display;
+    if (k === "bg") send("display", "display", { bg: BGS[(BGS.indexOf(display.bg) + 1) % BGS.length] });
+    else send("display", "display", { [k]: Math.round((display[k] + Number(b.dataset.step)) * 100) / 100 });
+  };
+});
+$("disp-reset").onclick = () => send("display", "display", {});
 
 // ---------------------------------------------------------------- remote mode (earbuds)
 function ensureAudioCtx() {

@@ -35,12 +35,12 @@ await proj.waitForFunction(() => document.querySelector("#slide svg"));
 ok((await shownTitle())?.startsWith("Квантизация"), "slide 1 shown");
 await cmd("next"); await sleep(900);
 ok((await shownTitle()) === "Обучение и извод", "next -> slide 2 on projector");
-await cmd("animate"); await sleep(250);
-const playing = await proj.evaluate(() => [...document.querySelectorAll("#diagram > *")].some((e) => getComputedStyle(e).opacity !== "1"));
+await cmd("animate");
+const playing = await proj.waitForFunction(() => getComputedStyle(document.querySelector("#diagram")).opacity !== "1", null, { timeout: 2000, polling: 20 }).then(() => true, () => false);
 ok(playing, "animate -> animation plays on slide 2");
-await sleep(5000);
+await sleep(2500);
 await proj.screenshot({ path: "tests/out/slide2_after_anim.png" });
-const full = await proj.evaluate(() => [...document.querySelectorAll("#diagram > *")].every((e) => e.style.opacity === ""));
+const full = await proj.evaluate(() => document.querySelector("#diagram").style.opacity === "");
 ok(full, "animation ends on the full diagram");
 ok((await cmd("animate"))[1].ignored === true, "second animate ignored");
 await cmd("next"); await sleep(100); const r2 = await cmd("next");
@@ -78,15 +78,29 @@ await proj2.waitForSelector("#checks li"); await sleep(1500);
 ok(await proj2.evaluate(() => document.querySelector("#checks li").classList.contains("pass")), "checklist: server reachable");
 ok(await proj2.evaluate(() => document.getElementById("start").disabled), "checklist: start locked");
 await proj2.click("#checks li[data-i='2']");
-for (const c of ["next", "animate", "reset", "next", "prev"]) { await cmd(c); await sleep(700); }
+await cmd("next"); await sleep(700);  // step 1
+await (await fetch(BASE + "/api/cmd", { method: "POST", body: JSON.stringify({ cmd: "display", display: { contrast: 1.2 }, password: PW }) })).json();
+await sleep(700);  // a display change in between must not break the sequence
+for (const c of ["animate", "prev", "reset"]) { await cmd(c); await sleep(700); }
 await sleep(1200);
 ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='2']").classList.contains("pass")), "checklist: dashboard sequence detected");
-await proj2.click("#checks li[data-i='6']");
-for (const k of ["Control+q", "ArrowRight", "ArrowLeft", "Space", "Control+q", "Control+e", "ArrowRight", "ArrowLeft", "Space", "Control+e"]) { await proj2.keyboard.press(k); await sleep(150); }
+ok(await proj2.evaluate(() => document.getElementById("stage").style.filter.includes("contrast(1.2)")), "display: contrast applied on projector");
+await proj2.click("#checks li[data-i='5']");
+for (const k of ["Control+q", "ArrowRight", "ArrowLeft", "Space", "Control+e"]) { await proj2.keyboard.press(k); await sleep(150); }
 await sleep(1200);
-ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='6']").classList.contains("pass")), "checklist: manual mode keys detected");
+ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='5']").classList.contains("pass")), "checklist: manual mode keys detected");
 await proj2.click("#checks li[data-i='1']"); await sleep(300);
 await proj2.screenshot({ path: "tests/out/checklist.png" });
+
+// skip all checks -> page follows the server
+await cmd("next"); await sleep(600); await cmd("next"); await sleep(600);
+await proj2.click("#skip"); await sleep(1200);
+ok(await proj2.evaluate(() => document.getElementById("checklist").hidden), "skip: checklist closed");
+ok((await proj2.evaluate(() => document.querySelector("#slide svg text")?.textContent)) === "Как протича изводът", "skip: synced to server slide 3");
+await phone.click("#display summary"); await phone.click("#disp-reset"); await sleep(900);
+ok(await proj2.evaluate(() => document.getElementById("stage").style.filter === ""), "display reset from phone");
+await phone.screenshot({ path: "tests/out/dashboard.png", fullPage: true });
+await cmd("reset");
 
 ok(errors.length === 0, "no page errors " + errors.join(" | "));
 await browser.close();
