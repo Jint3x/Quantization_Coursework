@@ -127,4 +127,4 @@ python3 build.py                              # → Kvantizatsiya_LLM.pptx, svg/
 - Live: https://quantd12.jintexgaming.workers.dev — control path (`control-…`) and password are Cloudflare secrets; the user rotates them before the talk.
 - Earbuds: Redmi Buds 8 Lite, user set 1 tap = play/pause, 2 = next, 3 = previous. Phone: Galaxy A57.
 - `export_web.py` writes `web/public/deck/` (SVGs with live-text titles, manifest, woff2 fonts) from the same slide functions.
-- **Animations dropped (user decision).** Instead: continuous highlight loops on slides 2, 3, 16, 21, 23 (`presentation/demos/make_loops.py` → `web/src/loops.gen.ts`). No animate command anywhere; earbuds 2 taps = next, 3 taps = prev, 1 tap = nothing.
+- **Animations dropped (user decision).** Instead: continuous highlight loops on slides 2, 3, 11, 13, 15, 16, 21, 23 (`presentation/demos/make_loops.py` → `web/src/loops.gen.ts`). No animate command anywhere; earbuds 2 taps = next, 3 taps = prev, 1 tap = nothing.

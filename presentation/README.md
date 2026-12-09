@@ -32,7 +32,7 @@ Earbuds (Redmi Buds 8 Lite, set in the Xiaomi Earbuds app): **2 taps = next trac
 **Checklist:** 6 checks (Screen = fullscreen only), each gesture once: dashboard Next → Prev → Reset; earbuds 2 → 2 → 3 taps;
 keys Ctrl+Q → → → ← → Ctrl+E. **Skip all checks** closes it and follows the server (e.g. after a reload mid-talk).
 
-**Loops (no animation commands):** slides 2, 3, 16, 21 and 23 (PPTX numbering) have a soft highlight loop that runs
+**Loops (no animation commands):** slides 2, 3, 11, 13, 15, 16, 21 and 23 (PPTX numbering) have a soft highlight loop that runs
 the whole time the slide is shown; the full diagram is always visible. There is no animate command, button or tap.
 Source: `demos/make_loops.py` (writes the `demos/slideNN_loop.html` previews and `web/src/loops.gen.ts`; edit there and
 run `python3 demos/make_loops.py`). Slide changes use a gentle 450 ms fade.
