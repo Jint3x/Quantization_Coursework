@@ -3,7 +3,7 @@
 import fs from "fs";
 import path from "path";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png" };
+  ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp" };
 const files = {};
 (function walk(dir) {
   for (const f of fs.readdirSync(dir)) {

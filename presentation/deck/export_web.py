@@ -6,9 +6,10 @@ Same source as the PPTX (slides.py + slides345.py), so the two never drift apart
   background.svg          the shared background
   NN.svg                  one per slide (01 = title slide), title as live text + the diagram (same lift as the PPTX)
   manifest.json           [{n, num, title, file}] in presentation order
+  31.svg + necklace.webp  website-only closing meme slide (not in the PPTX); GIF from Tenor, converted to animated WebP
   fonts/*.woff2           Sofia Sans, self-hosted
 """
-import json, os, sys
+import json, os, shutil, sys
 from fontTools.ttLib import TTFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +35,21 @@ def title_slide():
         '</g>')
 
 
+MEME_TITLE = "Conclusion"
+
+
+def meme_slide():
+    """Website-only last slide: title + looping animated image (web_extra/necklace.webp, 494x210, 14 frames, 1.4 s)."""
+    w, h = 1500, round(1500 * 210 / 494)
+    x, y = (1920 - w) // 2, 260
+    title = (f'<text class="slide-title" x="140" y="{200 - (110 - B.TITLE_Y)}" font-family="Sofia Sans" '
+             f'font-size="80" font-weight="800" fill="{P["text"]}">{esc(MEME_TITLE)}</text>')
+    return svg_doc(
+        f'{title}<g id="diagram"><defs><clipPath id="meme-clip"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="28"/></clipPath></defs>'
+        f'<image id="meme" href="/deck/necklace.webp" x="{x}" y="{y}" width="{w}" height="{h}" clip-path="url(#meme-clip)" preserveAspectRatio="xMidYMid slice"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="28" fill="none" stroke="#8CB8FF" stroke-width="3"/></g>')
+
+
 def main():
     os.makedirs(f"{OUT}/fonts", exist_ok=True)
     open(f"{OUT}/background.svg", "w").write(B.background_svg())
@@ -47,6 +63,10 @@ def main():
         name = f"{i:02d}.svg"
         open(f"{OUT}/{name}", "w").write(svg_doc(body))
         man.append(dict(n=i, num=sp["num"], title=sp["title"], file=name))
+    n = len(man) + 1
+    open(f"{OUT}/{n:02d}.svg", "w").write(meme_slide())
+    man.append(dict(n=n, num="meme", title=MEME_TITLE, file=f"{n:02d}.svg"))
+    shutil.copy(os.path.join(ROOT, "web_extra", "necklace.webp"), f"{OUT}/necklace.webp")
     json.dump(man, open(f"{OUT}/manifest.json", "w"), ensure_ascii=False, indent=1)
     for n in ("Regular", "SemiBold", "Bold", "ExtraBold"):
         ft = TTFont(f"{ROOT}/fonts/SofiaSans-{n}.ttf")

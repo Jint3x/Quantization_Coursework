@@ -12,7 +12,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { FILES } from "./files.gen";
 
-const SLIDE_COUNT = 30;    // slides in public/deck/manifest.json
+const SLIDE_COUNT = 31;    // slides in public/deck/manifest.json
 const REPEAT_MS = 500;          // identical command within this window is ignored
 
 interface Env {
