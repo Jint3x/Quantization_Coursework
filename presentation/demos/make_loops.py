@@ -29,6 +29,20 @@ function glowOver(target, color, pad = 6, rx = 14) {   // soft overlay on top of
   const b = target.getBBox();
   return el('rect', { x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad, rx, fill: color, opacity: 0 });
 }
+
+function dotEl(r, fill, stroke) { return el('circle', { r, cx: 0, cy: 0, fill, stroke: stroke || 'none', 'stroke-width': stroke ? 4 : 0, opacity: 0 }); }
+function along(tl, dot, pts, dur, at) {        // move a dot along straight segments
+  tl.set(dot, { x: pts[0][0], y: pts[0][1], opacity: 0.95 }, at)
+    .to(dot, { motionPath: { path: pts.map(([x, y]) => ({ x, y })), curviness: 0 }, duration: dur, ease: 'none' }, at)
+    .to(dot, { opacity: 0, duration: 0.15 }, '>');
+}
+function alongPath(tl, dot, path, dur, at) {   // move a dot along an existing SVG path
+  tl.set(dot, { opacity: 0.95 }, at)
+    .to(dot, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, duration: dur, ease: 'sine.inOut' }, at)
+    .to(dot, { opacity: 0, duration: 0.15 }, '>');
+}
+function box(x, y, w, h, color, rx = 10) { return el('rect', { x, y, width: w, height: h, rx, fill: color, opacity: 0 }); }
+const pulse = (tl, t, at, op = 0.35, d = 0.25) => tl.to(t, { opacity: op, duration: d, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at);
 function fit() { const k = Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); document.getElementById('stage').style.transform = `scale(${k})`; }
 addEventListener('resize', fit); fit();
 """
@@ -104,6 +118,84 @@ for (let k = 0; k < 3; k++) {
 }
 """
 
+SLIDE02 = r"""
+const WH = '#FFFFFF', MINT = '#7CFFB2', CORAL = '#FF6B6B';
+// training: data -> W -> loss, gradient flows back, W changes (mint cells flash). One step per 3.2 s.
+const tW = [...svg.querySelectorAll('#train-W rect')].map((r) => glowOver(r, WH, 0, 4));
+const upd = [1, 7, 8, 10, 13].map((i) => glowOver(svg.querySelectorAll('#train-W rect')[i], MINT, 3, 6));
+const loss = glowOver(svg.querySelector('#train-loss'), CORAL, 0, 72);
+const tDot = dotEl(11, WH), gDot = dotEl(12, CORAL);
+const tt = gsap.timeline({ repeat: -1 });
+along(tt, tDot, [[300, 520], [385, 520]], 0.45, 0);
+pulse(tt, tW, 0.45, 0.25);
+along(tt, tDot, [[605, 520], [690, 520]], 0.45, 0.9);
+pulse(tt, loss, 1.3, 0.3);
+alongPath(tt, gDot, svg.querySelector('#train-back path'), 1.0, 1.55);
+tt.to(upd, { opacity: 0.85, duration: 0.25, stagger: 0.05, yoyo: true, repeat: 1 }, 2.55)
+  .set({}, {}, 3.4);
+// inference: prompt -> locked W -> token -> back into the input; W never changes. One token per 1.7 s.
+const iW = glowOver(svg.querySelector('#infer-W'), WH, 0, 6);
+const lock = glowOver(svg.querySelector('#infer-lock'), WH, 4, 14);
+const tok = glowOver(svg.querySelector('#infer-token rect'), WH, 0, 14);
+const iDot = dotEl(11, WH), lDot = dotEl(10, '#C3D6F7');
+const it = gsap.timeline({ repeat: -1 });
+along(it, iDot, [[1180, 520], [1265, 520]], 0.3, 0);
+pulse(it, iW, 0.3, 0.15, 0.2);
+pulse(it, lock, 0.3, 0.2, 0.2);
+along(it, iDot, [[1485, 520], [1570, 520]], 0.3, 0.6);
+pulse(it, tok, 0.9, 0.3, 0.2);
+alongPath(it, lDot, svg.querySelector('#infer-loop path'), 0.65, 1.0);
+it.set({}, {}, 1.7);
+"""
+
+SLIDE21 = r"""
+const OR = '#FFB020', CY = '#9AF2FF', DARK = '#0B2A63';
+// direct line: the original is evaluated as it is (cyan dashes flow continuously)
+const d = svg.querySelector('#direct line') || svg.querySelector('#direct');
+const flow = el('line', { x1: d.getAttribute('x1'), y1: d.getAttribute('y1'), x2: d.getAttribute('x2'), y2: d.getAttribute('y2'),
+  stroke: '#FFFFFF', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '8 52', opacity: 0.5 });
+gsap.to(flow, { strokeDashoffset: -60, duration: 0.7, ease: 'none', repeat: -1 });
+const rows = ['PPL', 'KLD', 'тестове'].map((t, i) => box(1555, 535 + i * 100, 240, 64, '#FFFFFF', 14));
+function branch(kind, forkId, cy, joinFrom, joinTo, dwell, delay) {
+  const dot = kind === 'awq' ? dotEl(13, OR) : dotEl(11, DARK, OR);
+  const gpu = box(512, cy - 40, 88, 88, '#FFFFFF', 14);
+  const stack = box(895, cy - 80, 190, 160, OR, 12);
+  const tl = gsap.timeline({ repeat: -1, delay });
+  alongPath(tl, dot, svg.querySelector(`#${forkId} path`), 0.6, 0);
+  pulse(tl, gpu, 0.6, 0.2, dwell / 2);
+  along(tl, dot, [[800, cy], [880, cy]], 0.35, 0.6 + dwell);
+  pulse(tl, stack, 0.95 + dwell, 0.15, 0.3);
+  along(tl, dot, [joinFrom, joinTo], 0.45, 1.3 + dwell);
+  tl.to(rows, { opacity: 0.14, duration: 0.2, stagger: 0.15, yoyo: true, repeat: 1 }, 1.75 + dwell)
+    .set({}, {}, 4.0);
+}
+branch('awq', 'fork-awq', 455, [1405, 455], [1520, 510], 1.2, 0);   // GPU + calibration: slower
+branch('q4', 'fork-q4', 845, [1405, 845], [1520, 720], 0.3, 2.0);   // CPU, no data: faster
+"""
+
+SLIDE23 = r"""
+const WH = '#FFFFFF', MINT = '#7CFFB2';
+// one layer per cycle: data -> current layer -> search over 20 scales -> minimum kept -> 4-bit result -> next layer
+const slabs = [3, 4, 5, 6, 7].map((i) => box(400, 300 + i * 58, 220, 46, WH, 8));
+const bars = [...Array(20).keys()].map((i) => { const h = 50 + 200 * ((i - 12) / 12) ** 2; return box(766 + i * 24, 650 - h - 4, 24, h + 8, WH, 5); });
+const best = box(770 + 12 * 24 - 8, 650 - 50 - 8, 32, 66, MINT, 6);
+const check = glowOver(svg.querySelector('#search').lastElementChild, MINT, 8, 30);
+const result = box(1390, 464, 240, 66, '#FFB020', 12);
+const dot = dotEl(11, WH), back = dotEl(10, '#C3D6F7');
+let layer = 0;
+const tl = gsap.timeline({ repeat: -1, onRepeat: () => { layer = (layer + 1) % slabs.length; } });
+along(tl, dot, [[290, 497], [385, 497]], 0.35, 0);
+tl.add(() => { gsap.fromTo(slabs[layer], { opacity: 0.4 }, { opacity: 0, duration: 3.3, ease: 'sine.in' }); }, 0.35);
+along(tl, dot, [[640, 497], [720, 497]], 0.35, 0.5);
+tl.to(bars, { opacity: 0.25, duration: 0.12, stagger: 0.06, yoyo: true, repeat: 1 }, 0.85)
+  .to(best, { opacity: 0.55, duration: 0.3, yoyo: true, repeat: 1 }, 2.15)
+  .to(check, { opacity: 0.3, duration: 0.3, yoyo: true, repeat: 1 }, 2.15);
+along(tl, dot, [[1305, 497], [1385, 497]], 0.35, 2.6);
+pulse(tl, result, 2.95, 0.3);
+alongPath(tl, back, svg.querySelector('#loop path'), 1.0, 3.2);
+tl.set({}, {}, 4.4);
+"""
+
 
 def page(n, title, js):
     svg = open(os.path.join(deck, f"{n:02d}.svg")).read()
@@ -122,8 +214,11 @@ html,body{{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sof
 {js} }});</script></body></html>"""
 
 
-for n, title, js, name in ((3, "Как протича изводът", SLIDE03, "slide03_loop.html"),
-                           (16, "Хардуерна и софтуерна квантизация", SLIDE16, "slide16_loop.html")):
+for n, title, js, name in ((2, "Обучение и извод", SLIDE02, "slide02_loop.html"),
+                           (3, "Как протича изводът", SLIDE03, "slide03_loop.html"),
+                           (16, "Хардуерна и софтуерна квантизация", SLIDE16, "slide16_loop.html"),
+                           (21, "Последователност на работа", SLIDE21, "slide21_loop.html"),
+                           (23, "Квантизиране с AWQ", SLIDE23, "slide23_loop.html")):
     out = os.path.join(H, name)
     open(out, "w").write(page(n, title, js))
     print(out)

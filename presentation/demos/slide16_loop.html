@@ -45,6 +45,20 @@ function glowOver(target, color, pad = 6, rx = 14) {   // soft overlay on top of
   const b = target.getBBox();
   return el('rect', { x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad, rx, fill: color, opacity: 0 });
 }
+
+function dotEl(r, fill, stroke) { return el('circle', { r, cx: 0, cy: 0, fill, stroke: stroke || 'none', 'stroke-width': stroke ? 4 : 0, opacity: 0 }); }
+function along(tl, dot, pts, dur, at) {        // move a dot along straight segments
+  tl.set(dot, { x: pts[0][0], y: pts[0][1], opacity: 0.95 }, at)
+    .to(dot, { motionPath: { path: pts.map(([x, y]) => ({ x, y })), curviness: 0 }, duration: dur, ease: 'none' }, at)
+    .to(dot, { opacity: 0, duration: 0.15 }, '>');
+}
+function alongPath(tl, dot, path, dur, at) {   // move a dot along an existing SVG path
+  tl.set(dot, { opacity: 0.95 }, at)
+    .to(dot, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, duration: dur, ease: 'sine.inOut' }, at)
+    .to(dot, { opacity: 0, duration: 0.15 }, '>');
+}
+function box(x, y, w, h, color, rx = 10) { return el('rect', { x, y, width: w, height: h, rx, fill: color, opacity: 0 }); }
+const pulse = (tl, t, at, op = 0.35, d = 0.25) => tl.to(t, { opacity: op, duration: d, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at);
 function fit() { const k = Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); document.getElementById('stage').style.transform = `scale(${k})`; }
 addEventListener('resize', fit); fit();
 
