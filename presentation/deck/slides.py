@@ -238,36 +238,45 @@ def s_sym_asym():
 
 # ------------------------------------------------------------------ 2.2.4
 def s_granularity():
+    # Same layout as the doc's Figure 7: a 6 x 16 matrix; group = half a row (8), block = 4 cells.
+    # Same shade = shares one scale; one orange dot in the middle of each region = that region's scale.
+    # The bit values below use the real g (doc: 512 x 4096 layer), the drawing only shows the pattern.
     b = []
-    rows, cols, cell, gap = 8, 12, 24, 3
-    W_, H_ = cols * (cell + gap) - gap, rows * (cell + gap) - gap
-    specs = [("tensor", lambda r, k: 0, r"g = M \cdot N", "4,000"),
-             ("row", lambda r, k: r, r"g = N", "4,004"),   # doc: 512 x 4096 matrix -> 4 + 16/4096
-             ("group", lambda r, k: r * 2 + k // 6, r"g = 128", "4,125"),
-             ("block", lambda r, k: r * 4 + k // 3, r"g = 16", "5,000")]
-    for i, (name, reg, glab, bits) in enumerate(specs):
-        x0 = 400 + i * 372
-        y0 = 320
+    rows, cols, cw, ch, gap = 6, 16, 19, 30, 3
+    W_, H_ = cols * (cw + gap) - gap, rows * (ch + gap) - gap
+    specs = [("tensor", cols * rows, r"g = M \cdot N", "4,000"),
+             ("row", cols, r"g = N", "4,004"),   # doc: 512 x 4096 layer -> 4 + 16/4096
+             ("group", 8, r"g = 128", "4,125"),
+             ("block", 4, r"g = 16", "5,000")]
+    for i, (name, span, glab, bits) in enumerate(specs):
+        x0, y0 = 390 + i * 375, 300
+        per_row = max(1, cols // span) if span <= cols else 0
 
-        def colfn(r, k, reg=reg):
-            rid = reg(r, k)
-            par = (rid + (r if name in ("group", "block") else 0)) % 2
-            return (P["orig"], 0.9 if par == 0 else 0.42)
-        parts = [grid_cells(x0, y0, rows, cols, cell, gap, colfn, rx=3)]
-        # one scale marker per region (at region's last cell)
-        seen = {}
+        def region(r, k):
+            return 0 if span > cols else r * per_row + k // span
+
+        parts = []
         for r in range(rows):
             for k in range(cols):
-                seen[reg(r, k)] = (r, k)
-        for rid, (r, k) in seen.items():
-            parts.append(C(x0 + k * (cell + gap) + cell / 2, y0 + r * (cell + gap) + cell / 2, 7, P["quant"], P["dark"], 2))
+                rid = region(r, k)
+                par = (k // span + r) % 2 if span <= cols else 0
+                parts.append(R(x0 + k * (cw + gap), y0 + r * (ch + gap), cw, ch, P["orig"], rx=3, op=0.9 if par == 0 else 0.4))
+        # one scale per region, drawn in the region's centre
+        if span > cols:
+            centres = [(x0 + W_ / 2, y0 + H_ / 2)]
+        else:
+            centres = [(x0 + (j * span + span / 2) * (cw + gap) - gap / 2, y0 + r * (ch + gap) + ch / 2)
+                       for r in range(rows) for j in range(per_row)]
+        rad = 9 if span >= 8 else 7
+        for cx, cy in centres:
+            parts.append(C(cx, cy, rad, P["quant"], P["dark"], 2.5))
         parts += [tex(glab, x0 + W_ / 2, 630, 56, P["text"], "middle"),
                   T(x0 + W_ / 2, 770, bits, 72, 800, P["quant"], "middle")]
         b.append(G(f"gran-{name}", *parts))
     b.append(tex(r"4 + \frac{16}{g}", 100, 770, 64, P["quant"], id="f-bits"))
     b.append(G("legend-s", C(130, 420, 12, P["quant"], P["dark"], 2), tex("s", 160, 438, 64, P["quant"])))
     b.append(tex(r"\varepsilon", 140, 920, 80, P["err"], "middle", id="lbl-eps"))
-    xa, xb = 400, 400 + 3 * 372 + W_
+    xa, xb = 390, 390 + 3 * 375 + W_
     b.append(PATH(f"M{xa},{875} L{xb},{898} L{xb},{904} L{xa},{927} Z", fill=P["err"], op=0.9, id="eps-wedge"))
     return dict(num="2.2.4", title="Гранулярност и споделяне на мащаба", body="".join(b))
 
