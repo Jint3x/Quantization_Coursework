@@ -21,16 +21,6 @@
     <button data-cmd="next">Next slide ▶</button>
     <button data-cmd="reset" class="reset">Reset all</button>
   </div>
-  <details id="display">
-    <summary>Display (projector picture)</summary>
-    <div class="disp">
-      <span>Contrast <b id="v-contrast">1.00</b></span><button data-d="contrast" data-step="-0.1">−</button><button data-d="contrast" data-step="0.1">+</button>
-      <span>Brightness <b id="v-brightness">1.00</b></span><button data-d="brightness" data-step="-0.1">−</button><button data-d="brightness" data-step="0.1">+</button>
-      <span>Zoom <b id="v-zoom">1.00</b></span><button data-d="zoom" data-step="-0.05">−</button><button data-d="zoom" data-step="0.05">+</button>
-      <span>Background <b id="v-bg">grad</b></span><button data-d="bg" class="wide">Next background</button>
-    </div>
-    <button id="disp-reset" class="dreset">Reset display</button>
-  </details>
   <p id="log"></p>
   <audio id="loop" loop preload="auto"></audio>
   <script type="module" src="/src/control.ts"></script>

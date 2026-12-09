@@ -79,12 +79,9 @@ ok(await proj2.evaluate(() => document.querySelector("#checks li").classList.con
 ok(await proj2.evaluate(() => document.getElementById("start").disabled), "checklist: start locked");
 await proj2.click("#checks li[data-i='2']");
 await cmd("next"); await sleep(700);  // step 1
-await (await fetch(BASE + "/api/cmd", { method: "POST", body: JSON.stringify({ cmd: "display", display: { contrast: 1.2 }, password: PW }) })).json();
-await sleep(700);  // a display change in between must not break the sequence
 for (const c of ["animate", "prev", "reset"]) { await cmd(c); await sleep(700); }
 await sleep(1200);
 ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='2']").classList.contains("pass")), "checklist: dashboard sequence detected");
-ok(await proj2.evaluate(() => document.getElementById("stage").style.filter.includes("contrast(1.2)")), "display: contrast applied on projector");
 await proj2.click("#checks li[data-i='5']");
 for (const k of ["Control+q", "ArrowRight", "ArrowLeft", "Space", "Control+e"]) { await proj2.keyboard.press(k); await sleep(150); }
 await sleep(1200);
@@ -97,8 +94,6 @@ await cmd("next"); await sleep(600); await cmd("next"); await sleep(600);
 await proj2.click("#skip"); await sleep(1200);
 ok(await proj2.evaluate(() => document.getElementById("checklist").hidden), "skip: checklist closed");
 ok((await proj2.evaluate(() => document.querySelector("#slide svg text")?.textContent)) === "Как протича изводът", "skip: synced to server slide 3");
-await phone.click("#display summary"); await phone.click("#disp-reset"); await sleep(900);
-ok(await proj2.evaluate(() => document.getElementById("stage").style.filter === ""), "display reset from phone");
 await phone.screenshot({ path: "tests/out/dashboard.png", fullPage: true });
 await cmd("reset");
 

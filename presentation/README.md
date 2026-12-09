@@ -25,19 +25,17 @@ laptop keyboard: Ctrl+Q / Ctrl+E = manual mode (no server)
 | `/?skip` | Projector page without the checklist (emergency / testing) |
 | `/<CONTROL_PATH>` | Phone dashboard (secret path, password built in at serve time) |
 | `GET /api/state` | `{slide, animate}` |
-| `POST /api/cmd` | `{"cmd": "next"\|"prev"\|"animate"\|"reset", "password": "…"}` or `{"cmd": "display", "display": {contrast?, brightness?, zoom?, bg?}, …}` (`{}` = reset display) |
+| `POST /api/cmd` | `{"cmd": "next"\|"prev"\|"animate"\|"reset", "password": "…"}` |
 
 Earbuds (Redmi Buds 8 Lite, set in the Xiaomi Earbuds app): **1 tap = play/pause → animate, 2 taps = next track → next, 3 taps = previous track → prev**.
 
-**Live display tuning (phone → Display panel):** contrast 0.7–1.8, brightness 0.6–1.5, zoom 1.00–1.25
-(enlarges the slide content, anchored high so the bottom is not pushed down), background gradient / dark / black.
-Stored on the server, so a reload keeps it; works during the talk.
-
-**Checklist:** 7 checks, each gesture once: dashboard Next → Start animation → Prev → Reset; earbuds 1 → 2 → 1 → 2 → 3 taps;
+**Checklist:** 7 checks (Screen = fullscreen only), each gesture once: dashboard Next → Start animation → Prev → Reset; earbuds 1 → 2 → 1 → 2 → 3 taps;
 keys Ctrl+Q → → → ← → Space → Ctrl+E. **Skip all checks** closes it and follows the server (e.g. after a reload mid-talk).
 
 **Animations:** one soft fade of the diagram (no step-by-step builds) on the 10 slides in `src/anims.ts`;
 set `ANIMATED = []` to drop them. Slide changes use a gentle 450 ms fade.
+
+**Animation previews** (not on the site yet): `demos/` — `python3 demos/make_demo.py` builds `demos/slide06_animation.html`.
 
 **Deploy note:** after `wrangler deploy`, a Durable Object that is busy (projector polling) keeps running the old
 code until it goes idle for about a minute. Don't deploy during the talk.

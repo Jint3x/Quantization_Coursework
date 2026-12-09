@@ -5,8 +5,7 @@ import type { gsap } from "gsap";
 import { ANIMS, SAMPLE_SLIDE } from "./anims";
 import { runChecklist, ChecklistHooks } from "./checklist";
 
-type Display = { contrast: number; brightness: number; zoom: number; bg: "grad" | "dark" | "black" };
-type State = { slide: number; animate: boolean; display?: Display; n?: number; cmd?: string };
+type State = { slide: number; animate: boolean; n?: number; cmd?: string };
 type Slide = { n: number; num: string; title: string; file: string };
 
 const POLL_MS = 500;            // open item in the doc: 500 or 250 ms, decided after rehearsal
@@ -32,28 +31,9 @@ let onState: ((s: State, prev: State | null) => void) | null = null;   // checkl
 let onKey: ((k: string) => void) | null = null;
 
 // ---------------------------------------------------------------- stage scaling (fixed 1920x1080)
-let zoom = 1;
 function fit() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
   stage.style.transform = `scale(${k})`;
-  // zoom enlarges the slide content (not the checklist); anchored high so the bottom is not pushed down
-  slideEl.style.transform = zoom === 1 ? "" : `scale(${zoom})`;
-  slideEl.style.transformOrigin = "50% 30%";
-}
-
-/** Picture settings from the phone: contrast, brightness, zoom, background. */
-let lastDisplay = "";
-function applyDisplay(d?: Display) {
-  if (!d) return;
-  const key = JSON.stringify(d);
-  if (key === lastDisplay) return;
-  lastDisplay = key;
-  stage.style.filter = d.contrast === 1 && d.brightness === 1 ? "" : `contrast(${d.contrast}) brightness(${d.brightness})`;
-  const bg = document.getElementById("bg") as HTMLImageElement;
-  bg.style.visibility = d.bg === "grad" ? "" : "hidden";
-  stage.style.background = d.bg === "black" ? "#000" : "#0B2A63";
-  zoom = d.zoom;
-  fit();
 }
 addEventListener("resize", fit);
 fit();
@@ -101,7 +81,6 @@ async function poll(): Promise<boolean> {
     const r = await fetch("/api/state", { cache: "no-store" });
     if (!r.ok) throw new Error(String(r.status));
     const s: State = await r.json();
-    applyDisplay(s.display);
     const changed = !last || s.slide !== last.slide || s.animate !== last.animate || s.n !== last.n;
     if (changed) {
       lastChange = Date.now();

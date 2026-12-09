@@ -43,9 +43,3 @@ body.checklist-open { cursor: default; }
 .actions { display: flex; justify-content: space-between; align-items: center; }
 #start { background: #FFB020 !important; color: #0B2A63 !important; border-color: #FFB020 !important; }
 #start:disabled { opacity: .35; cursor: not-allowed; }
-.swatches { display: flex; gap: 14px; margin: 10px 0; }
-.swatches i { width: 110px; height: 56px; border-radius: 8px; display: block; }
-.frame-edge { position: absolute; inset: 0; border: 6px solid #FFB020; pointer-events: none; box-sizing: border-box; }
-.frame-edge::before, .frame-edge::after { content: ""; position: absolute; width: 60px; height: 60px; border: 6px solid #7CFFB2; }
-.frame-edge::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
-.frame-edge::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }

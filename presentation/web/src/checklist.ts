@@ -25,7 +25,7 @@ const LABEL: Record<string, string> = {
 
 /** The command behind this state change (server reports it; fallback: infer from the change). */
 function cmdsFor(prev: State, s: State): Cmd[] {
-  if (s.n !== undefined && s.n !== prev.n) return s.cmd === "display" ? [] : [s.cmd as Cmd];
+  if (s.n !== undefined && s.n !== prev.n) return [s.cmd as Cmd];
   const out: Cmd[] = [];
   if (s.slide === prev.slide + 1 && !s.animate) out.push("next");
   if (s.slide === prev.slide - 1 && !s.animate) out.push("prev");
@@ -73,28 +73,17 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   };
 
   // 2 screen
-  const screenOk = { fullscreen: false, edges: false, text: false, contrast: false };
   const c2: Check = {
     title: "Screen", pass: false,
     render: () => `
-      <div class="frame-edge"></div>
-      <button data-k="fullscreen" class="${document.fullscreenElement ? "on" : ""}">Fullscreen</button>
-      <button data-k="edges" class="${screenOk.edges ? "on" : ""}">All 4 frame edges visible</button>
-      <button data-k="text" class="${screenOk.text ? "on" : ""}">Sample text readable</button>
-      <button data-k="contrast" class="${screenOk.contrast ? "on" : ""}">Swatches distinct</button>
-      <div style="margin-top:14px;font-size:48px">Примерен текст: 24 pt се чете от последния ред.</div>
-      <div class="swatches">${["#9AF2FF", "#FFB020", "#FF6B6B", "#7CFFB2", "#C3D6F7", "#B5CCF2", "#0D3577"]
-        .map((c) => `<i style="background:${c}"></i>`).join("")}</div>`,
+      <div>Put the page in fullscreen (button or F11).</div>
+      <button data-k="fullscreen" class="${document.fullscreenElement ? "on" : ""}">Fullscreen</button>`,
     bind: () => {
-      document.querySelectorAll<HTMLButtonElement>("#check-detail button[data-k]").forEach((b) => {
-        b.onclick = async () => {
-          const k = b.dataset.k as keyof typeof screenOk;
-          if (k === "fullscreen") {
-            try { await document.documentElement.requestFullscreen(); } catch { /* user can press F11 */ }
-          } else screenOk[k] = !screenOk[k];
-          draw();
-        };
-      });
+      const b = document.querySelector<HTMLButtonElement>('#check-detail button[data-k="fullscreen"]');
+      if (b) b.onclick = async () => {
+        try { await document.documentElement.requestFullscreen(); } catch { /* user can press F11 */ }
+        draw();
+      };
     },
   };
   document.addEventListener("fullscreenchange", () => draw());
@@ -154,7 +143,7 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   h.onState((s, prev) => {
     if (!prev) { draw(); return; }
     const ev = cmdsFor(prev, s);
-    if (!ev.length) { draw(); return; }            // e.g. a display change: not a navigation command
+    if (!ev.length) { draw(); return; }
     if (active === 2) c3.feed(ev);
     else if (active === 3) c4.feed(ev);
     else draw();
@@ -175,8 +164,7 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
 
   function draw() {
     c1.pass = h.serverOk();
-    screenOk.fullscreen = !!document.fullscreenElement;
-    c2.pass = Object.values(screenOk).every(Boolean);
+    c2.pass = !!document.fullscreenElement || (innerHeight === screen.height && innerWidth === screen.width);
     const s = h.state();
     const before = checks.slice(0, 6).every((c) => c.pass);
     c8.pass = before && s?.slide === 1 && !s.animate;

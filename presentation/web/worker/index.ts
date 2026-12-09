@@ -4,9 +4,7 @@
 //   GET  /<CONTROL_PATH>     phone dashboard, with the password inserted at serve time
 //   GET  /api/state          {slide, animate}
 //   POST /api/cmd            {"cmd": "next"|"prev"|"animate"|"reset", "password": "..."}
-//                            {"cmd": "display", "display": {contrast?, brightness?, zoom?, bg?}, "password": "..."}
-// State also carries `display` (projector picture settings, changed live from the phone) and
-// `n` / `cmd` (count and name of the last accepted command; the checklist uses them to recognise commands).
+// State also carries `n` / `cmd` (count and name of the last accepted command; the checklist uses them).
 //
 // Secrets (Cloudflare dashboard or `wrangler secret put`): CMD_PASSWORD, CONTROL_PATH.
 // The repo is public, so neither value is ever written in the code.
@@ -22,21 +20,18 @@ interface Env {
   CMD_PASSWORD: string;
   CONTROL_PATH: string;
 }
-type Cmd = "next" | "prev" | "animate" | "reset" | "display";
-type Display = { contrast: number; brightness: number; zoom: number; bg: "grad" | "dark" | "black" };
-type State = { slide: number; animate: boolean; display: Display; n: number; cmd: string };
-const DEFAULT_DISPLAY: Display = { contrast: 1, brightness: 1, zoom: 1, bg: "grad" };
-const clamp = (v: unknown, lo: number, hi: number, d: number) =>
-  typeof v === "number" && isFinite(v) ? Math.round(Math.min(hi, Math.max(lo, v)) * 100) / 100 : d;
+type Cmd = "next" | "prev" | "animate" | "reset";
+type State = { slide: number; animate: boolean; n: number; cmd: string };
 
 export class DeckState extends DurableObject<Env> {
-  private state: State = { slide: 1, animate: false, display: DEFAULT_DISPLAY, n: 0, cmd: "" };
+  private state: State = { slide: 1, animate: false, n: 0, cmd: "" };
   private last = { cmd: "", at: 0 };
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
-      this.state = { ...this.state, ...((await ctx.storage.get<State>("state")) ?? {}) };
+      const { slide, animate, n, cmd } = { ...this.state, ...((await ctx.storage.get<State>("state")) ?? {}) };
+      this.state = { slide, animate, n, cmd };
     });
   }
 
@@ -44,21 +39,8 @@ export class DeckState extends DurableObject<Env> {
     return this.state;
   }
 
-  async apply(cmd: Cmd, disp?: Partial<Display>): Promise<State & { ignored: boolean }> {
+  async apply(cmd: Cmd): Promise<State & { ignored: boolean }> {
     const now = Date.now();
-    if (cmd === "display") {
-      const d = this.state.display;
-      const bg = disp?.bg === "grad" || disp?.bg === "dark" || disp?.bg === "black" ? disp.bg : d.bg;
-      const display: Display = disp && Object.keys(disp).length === 0 ? DEFAULT_DISPLAY : {
-        contrast: clamp(disp?.contrast, 0.7, 1.8, d.contrast),
-        brightness: clamp(disp?.brightness, 0.6, 1.5, d.brightness),
-        zoom: clamp(disp?.zoom, 1, 1.25, d.zoom),
-        bg,
-      };
-      this.state = { ...this.state, display, n: this.state.n + 1, cmd };
-      await this.ctx.storage.put("state", this.state);
-      return { ...this.state, ignored: false };
-    }
     if (cmd === this.last.cmd && now - this.last.at < REPEAT_MS) return { ...this.state, ignored: true };
     this.last = { cmd, at: now };
     const s = { ...this.state };
@@ -113,11 +95,11 @@ export default {
 
     if (path === "/api/cmd") {
       if (req.method !== "POST") return json({ error: "POST only" }, 405);
-      let body: { cmd?: string; password?: string; display?: Partial<Display> };
+      let body: { cmd?: string; password?: string };
       try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
       if (!safeEqual(body.password ?? "", env.CMD_PASSWORD ?? "")) return json({ error: "unauthorized" }, 401);
-      if (!["next", "prev", "animate", "reset", "display"].includes(body.cmd ?? "")) return json({ error: "unknown cmd" }, 400);
-      return json(await stub.apply(body.cmd as Cmd, body.display));
+      if (!["next", "prev", "animate", "reset"].includes(body.cmd ?? "")) return json({ error: "unknown cmd" }, 400);
+      return json(await stub.apply(body.cmd as Cmd));
     }
 
     // Phone dashboard: only at the secret path; the built page is never served under its own name.
