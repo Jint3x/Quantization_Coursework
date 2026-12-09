@@ -2,8 +2,8 @@
 //
 //   GET  /                   projector page + checklist (public, read-only)
 //   GET  /<CONTROL_PATH>     phone dashboard, with the password inserted at serve time
-//   GET  /api/state          {slide, animate}
-//   POST /api/cmd            {"cmd": "next"|"prev"|"animate"|"reset", "password": "..."}
+//   GET  /api/state          {slide}
+//   POST /api/cmd            {"cmd": "next"|"prev"|"reset", "password": "..."}
 // State also carries `n` / `cmd` (count and name of the last accepted command; the checklist uses them).
 //
 // Secrets (Cloudflare dashboard or `wrangler secret put`): CMD_PASSWORD, CONTROL_PATH.
@@ -20,18 +20,18 @@ interface Env {
   CMD_PASSWORD: string;
   CONTROL_PATH: string;
 }
-type Cmd = "next" | "prev" | "animate" | "reset";
-type State = { slide: number; animate: boolean; n: number; cmd: string };
+type Cmd = "next" | "prev" | "reset";
+type State = { slide: number; n: number; cmd: string };
 
 export class DeckState extends DurableObject<Env> {
-  private state: State = { slide: 1, animate: false, n: 0, cmd: "" };
+  private state: State = { slide: 1, n: 0, cmd: "" };
   private last = { cmd: "", at: 0 };
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
-      const { slide, animate, n, cmd } = { ...this.state, ...((await ctx.storage.get<State>("state")) ?? {}) };
-      this.state = { slide, animate, n, cmd };
+      const { slide, n, cmd } = { ...this.state, ...((await ctx.storage.get<State>("state")) ?? {}) };
+      this.state = { slide, n, cmd };
     });
   }
 
@@ -44,13 +44,9 @@ export class DeckState extends DurableObject<Env> {
     if (cmd === this.last.cmd && now - this.last.at < REPEAT_MS) return { ...this.state, ignored: true };
     this.last = { cmd, at: now };
     const s = { ...this.state };
-    if (cmd === "next") { s.slide = Math.min(SLIDE_COUNT, s.slide + 1); s.animate = false; }
-    else if (cmd === "prev") { s.slide = Math.max(1, s.slide - 1); s.animate = false; }
-    else if (cmd === "reset") { s.slide = 1; s.animate = false; }
-    else if (cmd === "animate") {
-      if (s.animate) return { ...this.state, ignored: true };
-      s.animate = true;
-    }
+    if (cmd === "next") s.slide = Math.min(SLIDE_COUNT, s.slide + 1);
+    else if (cmd === "prev") s.slide = Math.max(1, s.slide - 1);
+    else s.slide = 1;
     s.n += 1;
     s.cmd = cmd;
     this.state = s;
@@ -98,7 +94,7 @@ export default {
       let body: { cmd?: string; password?: string };
       try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
       if (!safeEqual(body.password ?? "", env.CMD_PASSWORD ?? "")) return json({ error: "unauthorized" }, 401);
-      if (!["next", "prev", "animate", "reset"].includes(body.cmd ?? "")) return json({ error: "unknown cmd" }, 400);
+      if (!["next", "prev", "reset"].includes(body.cmd ?? "")) return json({ error: "unknown cmd" }, 400);
       return json(await stub.apply(body.cmd as Cmd));
     }
 

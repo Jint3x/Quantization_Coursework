@@ -34,6 +34,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sofi
 </script><script>document.fonts.ready.then(() => { 
 gsap.registerPlugin(MotionPathPlugin);
 const svg = document.querySelector('#slide svg');
+function fit() { const k = Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); document.getElementById('stage').style.transform = `scale(${k})`; }
+addEventListener('resize', fit); fit();
+
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent = D, before = null) {
@@ -59,8 +62,6 @@ function alongPath(tl, dot, path, dur, at) {   // move a dot along an existing S
 }
 function box(x, y, w, h, color, rx = 10) { return el('rect', { x, y, width: w, height: h, rx, fill: color, opacity: 0 }); }
 const pulse = (tl, t, at, op = 0.35, d = 0.25) => tl.to(t, { opacity: op, duration: d, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at);
-function fit() { const k = Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); document.getElementById('stage').style.transform = `scale(${k})`; }
-addEventListener('resize', fit); fit();
 
 
 const OR = '#FFB020', CY = '#9AF2FF';

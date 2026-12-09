@@ -1,11 +1,10 @@
-// Projector page: shows the slide the server says, plays its animation, runs the pre-talk checklist.
+// Projector page: shows the slide the server says (slides with a loop keep it running), runs the pre-talk checklist.
 // Server control (default): polls GET /api/state; keys do nothing. Ctrl+Q / Ctrl+E: manual mode (local keys).
 
-import type { gsap } from "gsap";
-import { ANIMS, SAMPLE_SLIDE } from "./anims";
+import { startLoop } from "./loops.gen";
 import { runChecklist, ChecklistHooks } from "./checklist";
 
-type State = { slide: number; animate: boolean; n?: number; cmd?: string };
+type State = { slide: number; n?: number; cmd?: string };
 type Slide = { n: number; num: string; title: string; file: string };
 
 const POLL_MS = 500;            // open item in the doc: 500 or 250 ms, decided after rehearsal
@@ -21,7 +20,7 @@ const badge = document.getElementById("manual-badge")!;
 let manifest: Slide[] = [];
 const svgText = new Map<number, string>();
 let shown = 0;                       // slide number on screen
-let tl: gsap.core.Timeline | null = null;
+let stopLoop: () => void = () => {};   // stops the running slide loop
 let last: State | null = null;       // last server state seen
 let lastChange = Date.now();
 let manual = false;
@@ -47,32 +46,14 @@ async function loadDeck() {
 
 function show(n: number) {
   n = Math.max(1, Math.min(manifest.length, n));
-  tl?.kill();
-  tl = null;
+  stopLoop();
   slideEl.innerHTML = svgText.get(n) ?? "";
   slideEl.classList.remove("fade");
   void slideEl.offsetWidth;
   slideEl.classList.add("fade");
   shown = n;
   const svg = slideEl.querySelector("svg");
-  const make = ANIMS[n];
-  if (svg && make) tl = make(svg);      // built paused; the slide stays full until `play`
-}
-
-function play() {
-  if (!tl) return;
-  tl.restart();
-}
-
-/** Server state -> screen, following the table in the architecture document. */
-function applyState(s: State, firstLoad: boolean) {
-  if (s.slide !== shown) {
-    show(s.slide);
-    if (s.animate && !firstLoad) play();          // new slide with animate true: show, then play
-  } else if (s.animate && last && !last.animate) {
-    play();                                        // same slide, animate false -> true
-  }
-  // page just loaded with animate true: slide is already full = the finished animation
+  stopLoop = svg ? startLoop(n, svg) : () => {};   // highlight loop, runs until the slide changes
 }
 
 // ---------------------------------------------------------------- polling
@@ -81,11 +62,11 @@ async function poll(): Promise<boolean> {
     const r = await fetch("/api/state", { cache: "no-store" });
     if (!r.ok) throw new Error(String(r.status));
     const s: State = await r.json();
-    const changed = !last || s.slide !== last.slide || s.animate !== last.animate || s.n !== last.n;
+    const changed = !last || s.slide !== last.slide || s.n !== last.n;
     if (changed) {
       lastChange = Date.now();
       const prev = last;
-      if (!manual && !checklistOpen) applyState(s, prev === null);
+      if (!manual && !checklistOpen && s.slide !== shown) show(s.slide);
       if (checklistOpen && prev === null) show(s.slide);
       last = s;
       onState?.(s, prev);
@@ -130,15 +111,13 @@ addEventListener("keydown", (e) => {
     }
     return;
   }
-  if (!["ArrowRight", "ArrowLeft", " ", "PageDown", "PageUp"].includes(e.key)) return;
+  if (!["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) return;
   e.preventDefault();
   if (!manual || e.repeat) return;                 // server mode: a bumped key changes nothing
-  const key = e.key === " " ? "space" : e.key === "ArrowRight" || e.key === "PageDown" ? "right" : "left";
+  const key = e.key === "ArrowRight" || e.key === "PageDown" ? "right" : "left";
   onKey?.(key);
   if (checklistOpen) return;                       // checklist only records the key
-  if (key === "right") show(shown + 1);
-  else if (key === "left") show(shown - 1);
-  else play();
+  show(key === "right" ? shown + 1 : shown - 1);
 }, { capture: true });
 
 // ---------------------------------------------------------------- start
@@ -149,12 +128,6 @@ const hooks: ChecklistHooks = {
   onKey: (f) => { onKey = f; },
   isManual: () => manual,
   setBadge: () => { badge.hidden = !(manual && checklistOpen); },
-  playSample: async () => {
-    show(SAMPLE_SLIDE);
-    await new Promise((r) => setTimeout(r, 400));
-    play();
-    await new Promise((r) => setTimeout(r, (tl?.duration() ?? 3) * 1000 + 600));
-  },
   slideCount: () => manifest.length,
 };
 
@@ -163,7 +136,7 @@ async function start() {
   await poll();
   if (params.has("skip")) {                        // emergency / testing: /?skip
     checklistOpen = false;
-    if (last) applyState(last, true); else show(1);
+    show(last?.slide ?? 1);
     schedule();
     return;
   }
@@ -172,7 +145,7 @@ async function start() {
   show(last?.slide ?? 1);
   schedule();
   await runChecklist(hooks);
-  // Start presentation: server is at slide 1 / animate false (checked by the checklist).
+  // Start presentation: server is at slide 1 (checked by the checklist).
   checklistOpen = false;
   document.body.classList.remove("checklist-open");
   badge.hidden = true;

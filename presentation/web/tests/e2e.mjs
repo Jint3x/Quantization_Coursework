@@ -35,14 +35,11 @@ await proj.waitForFunction(() => document.querySelector("#slide svg"));
 ok((await shownTitle())?.startsWith("Квантизация"), "slide 1 shown");
 await cmd("next"); await sleep(900);
 ok((await shownTitle()) === "Обучение и извод", "next -> slide 2 on projector");
-await cmd("animate");
-const playing = await proj.waitForFunction(() => getComputedStyle(document.querySelector("#diagram")).opacity !== "1", null, { timeout: 2000, polling: 20 }).then(() => true, () => false);
-ok(playing, "animate -> animation plays on slide 2");
-await sleep(2500);
-await proj.screenshot({ path: "tests/out/slide2_after_anim.png" });
-const full = await proj.evaluate(() => document.querySelector("#diagram").style.opacity === "");
-ok(full, "animation ends on the full diagram");
-ok((await cmd("animate"))[1].ignored === true, "second animate ignored");
+const snap = () => proj.evaluate(() => document.querySelector("#slide svg").outerHTML);
+const s1 = await snap(); await sleep(400); const s2 = await snap();
+ok(s1 !== s2, "slide 2 loop runs on its own (SVG changes over time)");
+await proj.screenshot({ path: "tests/out/slide2_loop.png" });
+ok((await cmd("animate"))[0] === 400, "animate command no longer exists");
 await cmd("next"); await sleep(100); const r2 = await cmd("next");
 ok(r2[1].ignored === true, "repeat filter: identical command within 500 ms ignored");
 await sleep(900);
@@ -79,13 +76,13 @@ ok(await proj2.evaluate(() => document.querySelector("#checks li").classList.con
 ok(await proj2.evaluate(() => document.getElementById("start").disabled), "checklist: start locked");
 await proj2.click("#checks li[data-i='2']");
 await cmd("next"); await sleep(700);  // step 1
-for (const c of ["animate", "prev", "reset"]) { await cmd(c); await sleep(700); }
+for (const c of ["prev", "reset"]) { await cmd(c); await sleep(700); }
 await sleep(1200);
 ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='2']").classList.contains("pass")), "checklist: dashboard sequence detected");
-await proj2.click("#checks li[data-i='5']");
-for (const k of ["Control+q", "ArrowRight", "ArrowLeft", "Space", "Control+e"]) { await proj2.keyboard.press(k); await sleep(150); }
+await proj2.click("#checks li[data-i='4']");
+for (const k of ["Control+q", "ArrowRight", "ArrowLeft", "Control+e"]) { await proj2.keyboard.press(k); await sleep(150); }
 await sleep(1200);
-ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='5']").classList.contains("pass")), "checklist: manual mode keys detected");
+ok(await proj2.evaluate(() => document.querySelector("#checks li[data-i='4']").classList.contains("pass")), "checklist: manual mode keys detected");
 await proj2.click("#checks li[data-i='1']"); await sleep(300);
 await proj2.screenshot({ path: "tests/out/checklist.png" });
 

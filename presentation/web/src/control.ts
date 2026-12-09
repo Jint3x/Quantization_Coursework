@@ -1,9 +1,9 @@
 // Phone dashboard. Buttons send commands; "Arm remote" turns the earbuds into a remote:
 // a near-silent audio loop keeps the page the active media session, and the Media Session API
-// delivers the earbud taps: play/pause -> animate, nexttrack -> next, previoustrack -> prev.
+// delivers the earbud taps: nexttrack -> next, previoustrack -> prev; play/pause only keeps the audio going.
 
-type Cmd = "next" | "prev" | "animate" | "reset";
-type State = { slide: number; animate: boolean; ignored?: boolean };
+type Cmd = "next" | "prev" | "reset";
+type State = { slide: number; ignored?: boolean };
 
 const PASSWORD = document.querySelector<HTMLMetaElement>('meta[name="cmd-password"]')!.content;
 const $ = (id: string) => document.getElementById(id)!;
@@ -37,10 +37,10 @@ const ignoredTick = () => tone(900, 0, 0.05, 0.15);
 
 // ---------------------------------------------------------------- state display
 function showState(s: State) {
-  slideEl.textContent = `Slide ${s.slide} / ${total}${s.animate ? " ▶" : ""}`;
+  slideEl.textContent = `Slide ${s.slide} / ${total}`;
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: `Slide ${s.slide} / ${total}`, artist: s.animate ? "animation started" : "ready", album: "Presentation",
+      title: `Slide ${s.slide} / ${total}`, artist: "ready", album: "Presentation",
     });
   }
 }
@@ -63,7 +63,7 @@ async function send(cmd: Cmd, via: string) {
     showState(s);
     setStatus("online");
     if (s.ignored) ignoredTick(); else okTick();
-    logEl.textContent = `${via}: ${cmd}${s.ignored ? " (ignored: repeat / already started)" : ""}`;
+    logEl.textContent = `${via}: ${cmd}${s.ignored ? " (ignored: repeat)" : ""}`;
   } catch (e) {
     failTone();
     setStatus(`failed: ${(e as Error).message}`, true);
@@ -137,8 +137,8 @@ $("arm").onclick = async () => {
   }
   if ("mediaSession" in navigator) {
     const ms = navigator.mediaSession;
-    ms.setActionHandler("play", () => fromEarbuds("animate", "play"));
-    ms.setActionHandler("pause", () => fromEarbuds("animate", "pause"));
+    ms.setActionHandler("play", () => keepPlaying());     // single tap: no command
+    ms.setActionHandler("pause", () => keepPlaying());
     ms.setActionHandler("nexttrack", () => fromEarbuds("next", "next track"));
     ms.setActionHandler("previoustrack", () => fromEarbuds("prev", "previous track"));
     for (const a of ["stop", "seekbackward", "seekforward", "seekto"] as MediaSessionAction[]) {

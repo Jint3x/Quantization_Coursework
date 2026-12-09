@@ -1,9 +1,9 @@
 // Pre-presentation checklist (architecture document, section "Pre-presentation checklist").
 // "Start presentation" unlocks only after every check passes. Server commands are recognised from the
-// change in {slide, animate} the projector sees while polling.
+// change in the state the projector sees while polling.
 
-type State = { slide: number; animate: boolean; n?: number; cmd?: string };
-type Cmd = "next" | "prev" | "animate" | "reset";
+type State = { slide: number; n?: number; cmd?: string };
+type Cmd = "next" | "prev" | "reset";
 
 export interface ChecklistHooks {
   serverOk(): boolean;
@@ -12,25 +12,23 @@ export interface ChecklistHooks {
   onKey(f: (k: string) => void): void;
   isManual(): boolean;
   setBadge(): void;
-  playSample(): Promise<void>;
   slideCount(): number;
 }
 
 const $ = (id: string) => document.getElementById(id)!;
 const LABEL: Record<string, string> = {
-  next: "Next", prev: "Prev", animate: "Start animation", reset: "Reset all",
+  next: "Next", prev: "Prev", reset: "Reset all",
   "tap1": "1 tap", "tap2": "2 taps", "tap3": "3 taps",
-  "ctrl+q": "Ctrl+Q", "ctrl+e": "Ctrl+E", right: "→", left: "←", space: "Space",
+  "ctrl+q": "Ctrl+Q", "ctrl+e": "Ctrl+E", right: "→", left: "←",
 };
 
 /** The command behind this state change (server reports it; fallback: infer from the change). */
 function cmdsFor(prev: State, s: State): Cmd[] {
   if (s.n !== undefined && s.n !== prev.n) return [s.cmd as Cmd];
   const out: Cmd[] = [];
-  if (s.slide === prev.slide + 1 && !s.animate) out.push("next");
-  if (s.slide === prev.slide - 1 && !s.animate) out.push("prev");
-  if (s.slide === prev.slide && s.animate && !prev.animate) out.push("animate");
-  if (s.slide === 1 && !s.animate && (prev.slide !== 1 || prev.animate)) out.push("reset");
+  if (s.slide === prev.slide + 1) out.push("next");
+  if (s.slide === prev.slide - 1) out.push("prev");
+  if (s.slide === 1 && prev.slide !== 1) out.push("reset");
   return out;
 }
 
@@ -89,41 +87,18 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   document.addEventListener("fullscreenchange", () => draw());
 
   // 3 dashboard buttons
-  const c3 = sequence(["next", "animate", "prev", "reset"],
-    ["Next", "Start animation", "Prev", "Reset all"],
+  const c3 = sequence(["next", "prev", "reset"],
+    ["Next", "Prev", "Reset all"],
     "On the phone dashboard press, one at a time and in this order:");
-  // 4 earbuds animate + next
-  const c4 = sequence(["animate", "next", "animate", "next", "prev"],
-    ["1 tap", "2 taps", "1 tap", "2 taps", "3 taps"],
+  // 4 earbuds: next, next, prev (a single tap does nothing)
+  const c4 = sequence(["next", "next", "prev"],
+    ["2 taps", "2 taps", "3 taps"],
     "Arm remote on the dashboard, lock the phone. Then on the earbuds:");
-
-  // 6 animation playback
-  let played = false;
-  const c6: Check = {
-    title: "Animation playback", pass: false,
-    render: () => `
-      <div>Plays a sample animation on the projector. Watch from the back of the room.</div>
-      <button data-k="play">Play sample</button>
-      ${played ? `<button data-k="smooth">It runs smoothly</button>` : ""}`,
-    bind: () => {
-      document.querySelectorAll<HTMLButtonElement>("#check-detail button[data-k]").forEach((b) => {
-        b.onclick = async () => {
-          if (b.dataset.k === "play") {
-            box.hidden = true;
-            await h.playSample();
-            box.hidden = false;
-            played = true;
-          } else c6.pass = true;
-          draw();
-        };
-      });
-    },
-  };
 
   // 7 manual mode
   const c7 = sequence(
-    ["ctrl+q", "right", "left", "space", "ctrl+e"],
-    ["Ctrl+Q", "→", "←", "Space", "Ctrl+E"],
+    ["ctrl+q", "right", "left", "ctrl+e"],
+    ["Ctrl+Q", "→", "←", "Ctrl+E"],
     "On the laptop keyboard (the orange MANUAL badge shows manual mode):");
 
   // 8 start
@@ -131,14 +106,14 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
     title: "Start presentation", pass: false,
     render: () => {
       const s = h.state();
-      const ready = s?.slide === 1 && !s.animate;
+      const ready = s?.slide === 1;
       return `<div>Press <b>Reset all</b> on the dashboard. Start unlocks when every check is ✓ and the server is at slide 1.</div>
-        <div class="${ready ? "ok" : "warn"}">Server: slide ${s?.slide ?? "?"}, animate ${s?.animate ?? "?"}</div>`;
+        <div class="${ready ? "ok" : "warn"}">Server: slide ${s?.slide ?? "?"}</div>`;
     },
   };
 
-  const checks: Check[] = [c1, c2, c3, c4, c6, c7, c8];
-  ["Server reachable", "Screen", "Dashboard buttons", "Earbuds", "Animation playback", "Manual mode", "Start presentation"].forEach((t, i) => (checks[i].title = t));
+  const checks: Check[] = [c1, c2, c3, c4, c7, c8];
+  ["Server reachable", "Screen", "Dashboard buttons", "Earbuds", "Manual mode", "Start presentation"].forEach((t, i) => (checks[i].title = t));
 
   h.onState((s, prev) => {
     if (!prev) { draw(); return; }
@@ -150,7 +125,7 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
   });
   h.onKey((k) => {
     h.setBadge();
-    if (active === 5) c7.feed([k]);
+    if (active === 4) c7.feed([k]);
     else draw();
   });
 
@@ -166,8 +141,8 @@ export function runChecklist(h: ChecklistHooks): Promise<void> {
     c1.pass = h.serverOk();
     c2.pass = !!document.fullscreenElement || (innerHeight === screen.height && innerWidth === screen.width);
     const s = h.state();
-    const before = checks.slice(0, 6).every((c) => c.pass);
-    c8.pass = before && s?.slide === 1 && !s.animate;
+    const before = checks.slice(0, 5).every((c) => c.pass);
+    c8.pass = before && s?.slide === 1;
     list.innerHTML = checks.map((c, i) =>
       `<li data-i="${i}" class="${c.pass ? "pass" : ""} ${i === active ? "active" : ""}">${i + 1}. ${c.title}</li>`).join("");
     list.querySelectorAll("li").forEach((li) => (li.onclick = () => { active = Number(li.dataset.i); draw(); }));
