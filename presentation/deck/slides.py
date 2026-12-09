@@ -241,10 +241,10 @@ def s_granularity():
     b = []
     rows, cols, cell, gap = 8, 12, 24, 3
     W_, H_ = cols * (cell + gap) - gap, rows * (cell + gap) - gap
-    specs = [("tensor", lambda r, k: 0, r"g = M \cdot N", "4,0"),
-             ("row", lambda r, k: r, r"g = N", "4,0"),
+    specs = [("tensor", lambda r, k: 0, r"g = M \cdot N", "4,000"),
+             ("row", lambda r, k: r, r"g = N", "4,004"),   # doc: 512 x 4096 matrix -> 4 + 16/4096
              ("group", lambda r, k: r * 2 + k // 6, r"g = 128", "4,125"),
-             ("block", lambda r, k: r * 4 + k // 3, r"g = 16", "5,0")]
+             ("block", lambda r, k: r * 4 + k // 3, r"g = 16", "5,000")]
     for i, (name, reg, glab, bits) in enumerate(specs):
         x0 = 400 + i * 372
         y0 = 320
