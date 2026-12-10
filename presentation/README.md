@@ -40,9 +40,10 @@ run `python3 demos/make_loops.py`). Slide changes use a gentle 450 ms fade.
 **Website-only last slide (30, "Заключение"):** looping meme (Tenor GIF converted to animated WebP, `deck/web_extra/necklace.webp`),
 added by `deck/export_web.py`. It is not in the PPTX (29 slides); the server allows slides 1–30 (`SLIDE_COUNT`).
 
-**Slide order changed on 2026-12-10:** hardware/software quantization moved to slide 7, granularity before symmetric/asymmetric,
+**Slide order changed on 2026-12-10:** hardware/software quantization moved to slide 7, W×A right after it (slide 8), granularity before symmetric/asymmetric,
 calibration before static/dynamic, "Равномерна и неравномерна квантизация" removed (order in `deck/slides.py` → `SLIDES`).
-The previous 30-slide PPTX is kept as `deck/Kvantizatsiya_LLM_old_order.pptx`; the previous website is commit `14604c2`.
+The original 30-slide PPTX is kept as `deck/Kvantizatsiya_LLM_old_order.pptx` (website: commit `14604c2`); the first 29-slide order
+(W×A at 10) as `deck/Kvantizatsiya_LLM_previous_29.pptx` (website: commit `a5db075`).
 Loops follow their slide by title (`demos/make_loops.py` reads the manifest), so reordering never needs loop changes.
 
 Old step-by-step preview (not used): `python3 demos/make_demo.py` → `demos/slide06_animation.html`.
