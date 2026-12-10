@@ -122,7 +122,7 @@ tl.to(slabs, { opacity: 0.35, duration: 0.25, stagger: 0.12, yoyo: true, repeat:
   .set({}, {}, CYCLE);
 
   },
-  16: (svg) => { // Хардуерна и софтуерна квантизация
+  7: (svg) => { // Хардуерна и софтуерна квантизация
 
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';
@@ -190,7 +190,7 @@ for (let k = 0; k < 3; k++) {
 }
 
   },
-  21: (svg) => { // Последователност на работа
+  20: (svg) => { // Последователност на работа
 
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';
@@ -243,7 +243,7 @@ branch('awq', 'fork-awq', 455, [1405, 455], [1520, 510], 1.2, 0);   // GPU + cal
 branch('q4', 'fork-q4', 845, [1405, 845], [1520, 720], 0.3, 2.0);   // CPU, no data: faster
 
   },
-  23: (svg) => { // Квантизиране с AWQ
+  22: (svg) => { // Квантизиране с AWQ
 
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';
@@ -294,7 +294,7 @@ alongPath(tl, back, svg.querySelector('#loop path'), 1.0, 3.2);
 tl.set({}, {}, 4.4);
 
   },
-  11: (svg) => { // Статична и динамична квантизация
+  12: (svg) => { // Статична и динамична квантизация
 
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';
@@ -352,7 +352,7 @@ for (let i = 0; i < N; i++) {
 tl.set({}, {}, END + 0.8);
 
   },
-  13: (svg) => { // Калибриране
+  11: (svg) => { // Калибриране
 
 const D = svg.querySelector('#diagram');
 const NS = 'http://www.w3.org/2000/svg';

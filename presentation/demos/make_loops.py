@@ -3,7 +3,7 @@ The full diagram is always visible; only soft highlights move on top of it, fore
   slide03_loop.html  Как протича изводът: weights stream from VRAM for every token, token by token
   slide16_loop.html  Хардуерна и софтуерна квантизация: software lane stalls to unpack, hardware flows straight
 """
-import base64, os
+import base64, json, os
 
 H = os.path.dirname(os.path.abspath(__file__))
 W = os.path.join(H, "..", "web")
@@ -304,6 +304,9 @@ LOOPS = ((2, "Обучение и извод", SLIDE02, "slide02_loop.html"),
                            (11, "Статична и динамична квантизация", SLIDE11, "slide11_loop.html"),
                            (13, "Калибриране", SLIDE13, "slide13_loop.html"),
                            (15, "Квантизиране на KV кеша", SLIDE15, "slide15_loop.html"))
+# Loops follow their slide by TITLE (slide numbers change when the deck is reordered).
+_NUM = {s["title"]: s["n"] for s in json.load(open(os.path.join(deck, "manifest.json")))}
+LOOPS = tuple((_NUM[title], title, js, f"slide{_NUM[title]:02d}_loop.html") for _, title, js, _ in LOOPS)
 for n, title, js, name in LOOPS:
     out = os.path.join(H, name)
     open(out, "w").write(page(n, title, js))

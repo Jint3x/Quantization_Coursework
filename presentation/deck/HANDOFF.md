@@ -7,7 +7,7 @@ University coursework presentation on **LLM quantization**, author **Алекс�
 The source document is `source/LLM_Quantization_Coursework_Draft_BG_6_6.docx`. A Markdown copy is `source/coursework.md`, and its figures are in `source/media/`.
 
 Two deliverables, in this order:
-1. **PPTX**: the fallback for the talk and the file handed to the professor. ✅ **done (30 slides), user's final edits applied**
+1. **PPTX**: the fallback for the talk and the file handed to the professor. ✅ **done (29 slides after the 2026-12-10 reorder; old 30-slide order kept as `Kvantizatsiya_LLM_old_order.pptx`)**
 2. **Live website presentation**, if time allows. It animates the same SVG diagrams (plan in `ANIMATIONS.md`). ← **next part**
 
 ## Status (as of 2026-12-09, end of the PPTX phase)
@@ -127,4 +127,4 @@ python3 build.py                              # → Kvantizatsiya_LLM.pptx, svg/
 - Live: https://quantd12.jintexgaming.workers.dev — control path (`control-…`) and password are Cloudflare secrets; the user rotates them before the talk.
 - Earbuds: Redmi Buds 8 Lite, user set 1 tap = play/pause, 2 = next, 3 = previous. Phone: Galaxy A57.
 - `export_web.py` writes `web/public/deck/` (SVGs with live-text titles, manifest, woff2 fonts) from the same slide functions.
-- **Animations dropped (user decision).** Instead: continuous highlight loops on slides 2, 3, 11, 13, 15, 16, 21, 23 (`presentation/demos/make_loops.py` → `web/src/loops.gen.ts`). No animate command anywhere; earbuds 2 taps = next, 3 taps = prev, 1 tap = nothing.
+- **Animations dropped (user decision).** Instead: continuous highlight loops on slides 2, 3, 7, 11, 12, 15, 20, 22 (new order; loops follow titles) (`presentation/demos/make_loops.py` → `web/src/loops.gen.ts`). No animate command anywhere; earbuds 2 taps = next, 3 taps = prev, 1 tap = nothing.

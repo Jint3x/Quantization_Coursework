@@ -530,8 +530,11 @@ def s_names():
     return dict(num="2.2.13", title="Формати и имена в практиката", body="".join(b))
 
 
-SLIDES = [s_train_infer, s_inference, s_why, s_formats, s_basic_step, s_sym_asym, s_granularity, s_uniform,
-          s_wa, s_static_dynamic, s_when, s_calib, s_mixed, s_kv, s_hw_sw, s_names]
+# Order changed on 2026-12-10 (owner): hardware/software right after the basic step, granularity before
+# symmetric/asymmetric, calibration before static/dynamic; s_uniform removed from the talk (function kept).
+# The previous order is in Kvantizatsiya_LLM_old_order.pptx.
+SLIDES = [s_train_infer, s_inference, s_why, s_formats, s_basic_step, s_hw_sw, s_granularity, s_sym_asym,
+          s_wa, s_calib, s_static_dynamic, s_when, s_mixed, s_kv, s_names]
 
 # Sections 3-5 (merged practical part) live in slides345.py
 from slides345 import SLIDES345
